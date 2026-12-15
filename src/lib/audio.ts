@@ -100,7 +100,10 @@ export async function speak(text: string, { rate = 0.9, onStart, onEnd }: SpeakO
 
 /* ----------------------------- Nhận dạng giọng nói ----------------------------- */
 
-type RecognitionCtor = new () => {
+/** Một kết quả nhận dạng: các phương án + đã chốt hay còn tạm */
+type RecognitionResult = ArrayLike<{ transcript: string; confidence: number }> & { isFinal: boolean };
+
+export type Recognition = {
   lang: string;
   interimResults: boolean;
   maxAlternatives: number;
@@ -108,27 +111,17 @@ type RecognitionCtor = new () => {
   start(): void;
   stop(): void;
   abort(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }>> }) => void) | null;
+  onresult: ((e: { resultIndex: number; results: ArrayLike<RecognitionResult> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onaudiostart: (() => void) | null;
+  onspeechstart: (() => void) | null;
 };
+
+type RecognitionCtor = new () => Recognition;
 
 export function getRecognition(): RecognitionCtor | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-}
-
-const stripPunct = (s: string) => s.replace(/[\s\p{P}\p{S}]/gu, "");
-
-/** Độ giống nhau 0..1 giữa câu nói được và câu mẫu (theo dãy con chung dài nhất) */
-export function similarity(said: string, target: string): number {
-  const a = [...stripPunct(said)];
-  const b = [...stripPunct(target)];
-  if (!a.length || !b.length) return 0;
-  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
-  for (let i = 1; i <= a.length; i++)
-    for (let j = 1; j <= b.length; j++)
-      dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
-  return dp[a.length][b.length] / Math.max(a.length, b.length);
 }
