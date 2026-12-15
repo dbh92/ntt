@@ -18,12 +18,16 @@ npm run build          # prebuild: copy hanzi data + content check; fails on con
 npm start              # serve the build (only way to test the service worker / offline mode)
 npm run typecheck      # tsc --noEmit
 npm run lint           # eslint (next core-web-vitals + typescript)
+npm test               # node:test via tsx, runs src/**/*.test.ts (pure logic in src/lib)
+npx tsx --test src/lib/mock-exam.test.ts   # a single test file
 npm run content:check  # validate lesson content (pinyin vs pinyin-pro, syllable/Hán Việt counts, duplicate ids, arrange tokens)
 npm run pinyin:build   # regenerate src/content/generated/*.json (pinyin chart, syllables)
 npm run db:generate    # drizzle-kit: new migration in drizzle/ after editing src/server/db/schema.ts
 ```
 
-There is no test runner. Verify changes with `typecheck`, `lint`, `content:check`, and by running the app.
+Tests use Node's built-in `node:test` + `node:assert` (no Vitest/Jest). They cover only pure modules in `src/lib/`; anything importing `server-only` (`src/server/*`) can't be imported in tests. Generators are random, so tests assert invariants over many runs. Verify other changes with `typecheck`, `lint`, `content:check`, and by running the app.
+
+After adding a route, run `npx next typegen` (or start `next dev`) before `tsc`, otherwise `PageProps<"/new/[param]">` fails to type-check.
 
 Local login: `admin@nghientiengtrung.local` / `matkhau123` (admin because it is in `ADMIN_EMAILS` in `.env.local`).
 
@@ -58,11 +62,16 @@ Route groups pick the layout: `(site)` marketing/legal pages, `(app)` the app sh
 - `public/sw.js` is a hand-written service worker (disabled in `next dev`). It caches static assets and visited pages and never caches `NO_STORE` routes (admin, auth, account, checkout, api). Bump `VERSION` when changing caching behaviour. Its pages cache name must match `PAGES_CACHE` in `src/lib/offline.ts`.
 - `src/lib/offline.ts` holds the client-side queue: `saveOrQueue(name, ...args)` calls the server action, or stores it in localStorage with the study time and replays it later. When adding a learning action that should work offline, register it in `ACTIONS`, `Args` and `ARITY` there, and give the server action a trailing `at?: string` parameter.
 
+### Mock HSK exams (`/thi-thu`)
+- `src/lib/mock-exam.ts` generates HSK 1/2 mock exams from lesson content (words, dialogue Q→A pairs, example sentences): Listening L1–L3 and Reading R1–R3, each section scaled to 100, pass at 120/200 like the real test. `EXAMS` holds question counts and time limits.
+- Fill-in-the-blank (R3) avoids ambiguous answers heuristically: distractors must differ in part of speech from the answer and exclude loose categories (`LOOSE_POS`), and no blank at sentence start or before 们. It is not airtight; check new rules against sampled exams.
+- Exams are built on the server in `(focus)/thi-thu/[level]` (after `io()`, since they're random) and by the `newMockExam` action for retries. `saveMockExam` recomputes the score from per-section correct counts and stores every attempt in `mock_exams`. Premium-only via `canAccessExam`.
+
 ### Other notable libs (`src/lib/`)
 - `srs.ts`: FSRS scheduler and card (de)serialization.
 - `lesson-steps.ts`: step ids per lesson kind (HSK: vocab/dialogue/grammar/hanzi/practice; Pinyin: learn/drill).
 - `quiz.ts` (`PASS_SCORE`, unit-test generation), `dictation.ts` (pinyin answer grading, accepts tone sandhi), `tone-drill.ts`, `achievements.ts`.
-- `audio.ts`: browser speech synthesis, preferring recorded mp3s listed in `public/audio/manifest.json`.
+- `audio.ts`: browser speech synthesis, preferring recorded mp3s listed in `public/audio/manifest.json`. Real recordings come later from the owner; for now improve the browser-TTS path. `components/chinese/voice-check.tsx` warns learners whose device has no Chinese voice.
 
 ### Config
 `src/config/site.ts` holds pricing, plan benefits, daily goals, legal/operator info, and `siteUrl`.

@@ -100,7 +100,7 @@ function PathNode({ lesson, state, pct, ring, score }: { lesson: Lesson; state: 
     <Link href={`/hoc/${lesson.slug}`} className="group flex flex-col items-center gap-2 outline-none">
       <div className="relative">
         {state === "current" && (
-          <div className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 animate-float rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-extrabold whitespace-nowrap text-brand shadow-card">
+          <div className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 origin-bottom animate-sticker rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-extrabold whitespace-nowrap text-brand shadow-card transition-[scale] duration-200 [--tilt:-3deg] [animation-delay:0.3s] group-hover:scale-110">
             {pct > 0 ? "HỌC TIẾP" : "BẮT ĐẦU"}
             <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-line bg-card" />
           </div>
@@ -153,7 +153,7 @@ function CheckpointNode({ unit, test, locked, ready }: { unit: Unit; test?: Unit
     <Link href={`/hoc/kiem-tra/${unit.id}`} className="group flex flex-col items-center gap-2 outline-none">
       <div className="relative">
         {ready && !passed && !locked && (
-          <div className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 animate-float rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-extrabold whitespace-nowrap text-gold shadow-card">
+          <div className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 origin-bottom animate-sticker rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-extrabold whitespace-nowrap text-gold shadow-card transition-[scale] duration-200 [--tilt:3deg] [animation-delay:0.3s] group-hover:scale-110">
             KIỂM TRA
             <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-line bg-card" />
           </div>

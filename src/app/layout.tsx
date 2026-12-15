@@ -32,7 +32,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} h-full antialiased`}>
+    // suppressHydrationWarning: tiện ích trình duyệt hay chèn class/thuộc tính vào <html> (ví dụ "mdl-js") trước khi
+    // React chạy → báo lệch HTML dù web không sai. Chỉ bỏ qua thuộc tính của chính thẻ <html>, không ảnh hưởng thẻ con.
+    <html lang="vi" className={`${beVietnam.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full font-sans">
         {children}
         <OfflineStatus />

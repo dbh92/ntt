@@ -65,12 +65,12 @@ export function HeroDemo() {
         </div>
       </div>
 
-      {/* Huy hiệu nổi */}
-      <div className="absolute -top-5 -left-4 flex animate-float items-center gap-2 rounded-2xl border border-line bg-card px-3 py-2 shadow-card sm:-left-10">
+      {/* Huy hiệu: bật ra như dán sticker một lần rồi đứng yên, rê chuột thì phóng nhẹ */}
+      <div className="absolute -top-5 -left-4 flex animate-sticker items-center gap-2 rounded-2xl border border-line bg-card px-3 py-2 shadow-card transition-[scale] duration-200 [--tilt:-4deg] [animation-delay:0.4s] hover:scale-110 sm:-left-10">
         <Flame className="size-5 fill-gold text-gold" />
         <span className="text-sm font-extrabold">12 ngày liên tiếp</span>
       </div>
-      <div className="absolute -right-3 -bottom-6 flex animate-float items-center gap-2 rounded-2xl border border-line bg-card px-3 py-2 shadow-card [animation-delay:-3s] sm:-right-8">
+      <div className="absolute -right-3 -bottom-6 flex animate-sticker items-center gap-2 rounded-2xl border border-line bg-card px-3 py-2 shadow-card transition-[scale] duration-200 [--tilt:3deg] [animation-delay:0.75s] hover:scale-110 sm:-right-8">
         <ToneContour tone={3} className="h-7 w-12" />
         <span className="text-sm leading-tight font-bold">
           Thanh 3<span className="block text-xs font-medium text-ink-soft">≈ dấu hỏi</span>
