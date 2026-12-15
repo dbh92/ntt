@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import { ArrowRight, BookOpenCheck, Crown, Layers } from "lucide-react";
+import { Suspense } from "react";
+import { allLessons, lessonLabel, totalWords, units } from "@/content";
+import { firstUnfinished, PathMap } from "@/components/path/path-map";
+import { canAccess, canAccessUnit, getCurrentUser, getProgressMap, getStats, getUnitTestMap } from "@/server/data";
+import { OfflineDownload } from "@/components/offline/offline-download";
+import { LinkButton } from "@/components/ui/button";
+import { Card, ProgressRing, Skeleton } from "@/components/ui/primitives";
+import { Hanzi } from "@/components/chinese/pinyin";
+
+export const metadata: Metadata = { title: "Lộ trình học" };
+
+export default function LearnPage() {
+  return (
+    <div className="space-y-10">
+      <Suspense fallback={<HeroSkeleton />}>
+        <PersonalHero />
+      </Suspense>
+      <Suspense fallback={<PathMap progress={{}} isPremium={false} />}>
+        <PersonalPath />
+      </Suspense>
+      <Suspense>
+        <OfflinePanel />
+      </Suspense>
+    </div>
+  );
+}
+
+async function PersonalPath() {
+  const me = await getCurrentUser();
+  const [progress, tests] = me ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id)]) : [{}, {}];
+  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} />;
+}
+
+/** Các trang ôn luyện lưu kèm khi tải bài về máy */
+const OFFLINE_TOOLS = ["/hoc", "/on-tap", "/luyen-tap", "/nghe-chep", "/luyen-thanh", "/pinyin", "/tu-vung", "/luyen-viet", "/tien-do"];
+
+async function OfflinePanel() {
+  const me = await getCurrentUser();
+  const lessons = allLessons.filter((l) => canAccess(l, me));
+  const tests = units.filter((u) => canAccessUnit(u, me));
+  const chars = new Set(lessons.flatMap((l) => (l.kind === "hsk" ? l.characters.map((c) => c.char) : [])));
+  const pages = [...OFFLINE_TOOLS, ...lessons.map((l) => `/hoc/${l.slug}`), ...tests.map((u) => `/hoc/kiem-tra/${u.id}`)];
+  // Mọi chữ Hán trong các bài → nạp trước đúng phần font chứa chúng
+  const fontText = [...new Set(JSON.stringify(lessons).match(/[\u3400-\u9fff]/g) ?? [])].join("");
+  const extras = ["/offline", "/audio/manifest.json", ...[...chars].map((c) => `/hanzi/${encodeURIComponent(c)}.json`)];
+  return <OfflineDownload pages={pages} extras={extras} fontText={fontText} lessonCount={lessons.length} />;
+}
+
+async function PersonalHero() {
+  const me = await getCurrentUser();
+  const progress = me ? await getProgressMap(me.id) : {};
+  const stats = me ? await getStats(me.id) : null;
+  const next = firstUnfinished(progress, !!me?.isPremium);
+  const completed = Object.values(progress).filter((p) => p.completedAt).length;
+  const pct = (completed / allLessons.length) * 100;
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[1fr_auto]">
+      <Card className="relative overflow-hidden p-6 sm:p-7">
+        <p className="text-sm font-semibold text-ink-soft">{me ? `Chào ${me.name.split(" ").at(-1)} 👋` : "Chào bạn 👋"}</p>
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          {next ? (
+            <>
+              Tiếp theo: <span className="text-brand">{next.title}</span>
+            </>
+          ) : completed === allLessons.length ? (
+            "Bạn đã học hết lộ trình! 🎉"
+          ) : (
+            "Mở khoá toàn bộ lộ trình"
+          )}
+        </h1>
+        <p className="mt-1 text-ink-soft">{next ? `${lessonLabel(next)} · ${next.description}` : "Nâng cấp Premium để học tiếp các bài HSK 1 và HSK 2 còn lại."}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {next ? (
+            <LinkButton href={`/hoc/${next.slug}`} size="lg">
+              {progress[next.slug] ? "Học tiếp" : "Bắt đầu học"} <ArrowRight />
+            </LinkButton>
+          ) : (
+            <LinkButton href="/nang-cap" size="lg" variant="gold">
+              <Crown /> Nâng cấp Premium
+            </LinkButton>
+          )}
+          {stats && stats.dueCount > 0 && (
+            <LinkButton href="/on-tap" size="lg" variant="secondary">
+              <Layers /> Ôn {stats.dueCount} thẻ
+            </LinkButton>
+          )}
+        </div>
+        <Hanzi className="pointer-events-none absolute -right-4 -bottom-10 text-[10rem] leading-none text-brand opacity-[0.07]">{next?.icon ?? "学"}</Hanzi>
+      </Card>
+      <Card className="flex items-center gap-5 p-6 md:flex-col md:justify-center md:px-8">
+        <ProgressRing value={pct} size={104} stroke={9}>
+          <div className="text-center">
+            <p className="text-2xl font-extrabold tabular-nums">{Math.round(pct)}%</p>
+            <p className="text-[10px] font-bold tracking-wide text-ink-faint uppercase">lộ trình</p>
+          </div>
+        </ProgressRing>
+        <div className="space-y-1 text-sm md:text-center">
+          <p className="flex items-center gap-1.5 font-semibold md:justify-center">
+            <BookOpenCheck className="size-4 text-jade" /> {completed}/{allLessons.length} bài
+          </p>
+          <p className="text-ink-soft">
+            {stats?.wordsLearned ?? 0}/{totalWords} từ vựng
+          </p>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function HeroSkeleton() {
+  return (
+    <div className="grid gap-4 md:grid-cols-[1fr_auto]">
+      <Skeleton className="h-52 rounded-3xl" />
+      <Skeleton className="h-52 rounded-3xl md:w-48" />
+    </div>
+  );
+}

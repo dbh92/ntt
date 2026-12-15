@@ -1,0 +1,51 @@
+{
+  "name": "nghien_tieng_trung",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "predev": "tsx scripts/copy-hanzi-data.ts",
+    "prebuild": "tsx scripts/copy-hanzi-data.ts && tsx scripts/check-content.ts",
+    "content:check": "tsx scripts/check-content.ts",
+    "pinyin:build": "tsx scripts/build-pinyin-data.ts",
+    "db:generate": "drizzle-kit generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "better-auth": "^1.7.30",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
+    "lucide-react": "^1.91.0",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "pinyin-pro": "^3.29.5",
+    "postgres": "^4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "ts-fsrs": "^5.4.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}
