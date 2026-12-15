@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpenCheck, Crown, Layers } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers } from "lucide-react";
 import { Suspense } from "react";
 import { allLessons, lessonLabel, totalWords, units } from "@/content";
+import { EXAM_LEVELS } from "@/lib/mock-exam";
 import { firstUnfinished, PathMap } from "@/components/path/path-map";
-import { canAccess, canAccessUnit, getCurrentUser, getProgressMap, getStats, getUnitTestMap } from "@/server/data";
+import { canAccess, canAccessExam, canAccessUnit, getCurrentUser, getProgressMap, getStats, getUnitTestMap } from "@/server/data";
 import { OfflineDownload } from "@/components/offline/offline-download";
 import { LinkButton } from "@/components/ui/button";
 import { Card, ProgressRing, Skeleton } from "@/components/ui/primitives";
@@ -20,6 +21,18 @@ export default function LearnPage() {
       <Suspense fallback={<PathMap progress={{}} isPremium={false} />}>
         <PersonalPath />
       </Suspense>
+      <Card className="flex flex-wrap items-center gap-4 p-5 sm:p-6">
+        <span className="grid size-12 place-items-center rounded-2xl bg-indigo-soft text-indigo">
+          <GraduationCap className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-extrabold">Thi thử HSK 1 và HSK 2</p>
+          <p className="text-sm text-ink-soft">Đề theo cấu trúc thật: Nghe và Đọc, chấm trên 200 điểm, chỉ ra phần còn yếu.</p>
+        </div>
+        <LinkButton href="/thi-thu" variant="secondary">
+          Xem đề thi <ArrowRight />
+        </LinkButton>
+      </Card>
       <Suspense>
         <OfflinePanel />
       </Suspense>
@@ -34,14 +47,15 @@ async function PersonalPath() {
 }
 
 /** Các trang ôn luyện lưu kèm khi tải bài về máy */
-const OFFLINE_TOOLS = ["/hoc", "/on-tap", "/luyen-tap", "/nghe-chep", "/luyen-thanh", "/pinyin", "/tu-vung", "/luyen-viet", "/tien-do"];
+const OFFLINE_TOOLS = ["/hoc", "/on-tap", "/luyen-tap", "/nghe-chep", "/luyen-thanh", "/pinyin", "/tu-vung", "/luyen-viet", "/tien-do", "/thi-thu"];
 
 async function OfflinePanel() {
   const me = await getCurrentUser();
   const lessons = allLessons.filter((l) => canAccess(l, me));
   const tests = units.filter((u) => canAccessUnit(u, me));
   const chars = new Set(lessons.flatMap((l) => (l.kind === "hsk" ? l.characters.map((c) => c.char) : [])));
-  const pages = [...OFFLINE_TOOLS, ...lessons.map((l) => `/hoc/${l.slug}`), ...tests.map((u) => `/hoc/kiem-tra/${u.id}`)];
+  const exams = EXAM_LEVELS.filter((level) => canAccessExam(level, me));
+  const pages = [...OFFLINE_TOOLS, ...lessons.map((l) => `/hoc/${l.slug}`), ...tests.map((u) => `/hoc/kiem-tra/${u.id}`), ...exams.map((level) => `/thi-thu/${level}`)];
   // Mọi chữ Hán trong các bài → nạp trước đúng phần font chứa chúng
   const fontText = [...new Set(JSON.stringify(lessons).match(/[\u3400-\u9fff]/g) ?? [])].join("");
   const extras = ["/offline", "/audio/manifest.json", ...[...chars].map((c) => `/hanzi/${encodeURIComponent(c)}.json`)];

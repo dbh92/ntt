@@ -7,7 +7,8 @@
  *   đã mở khoá. Tên cache phải khớp với public/sw.js.
  */
 import type { Grade } from "ts-fsrs";
-import { reviewWord, saveLessonStep, savePractice, saveToneDrill, saveUnitTest } from "@/server/actions";
+import { reviewWord, saveLessonStep, saveMockExam, savePractice, saveToneDrill, saveUnitTest } from "@/server/actions";
+import type { ExamLevel } from "./mock-exam";
 
 export const PAGES_CACHE = "ntt-pages-v1";
 const QUEUE_KEY = "ntt-offline-queue-v1";
@@ -15,7 +16,7 @@ const DOWNLOAD_KEY = "ntt-offline-download-v1";
 const CHANGE_EVENT = "ntt-offline-change";
 const MAX_TRIES = 5;
 
-const ACTIONS = { saveLessonStep, saveUnitTest, savePractice, saveToneDrill, reviewWord };
+const ACTIONS = { saveLessonStep, saveUnitTest, savePractice, saveToneDrill, reviewWord, saveMockExam };
 type Name = keyof typeof ACTIONS;
 
 /** Tham số của từng action, không gồm tham số cuối `at` (thời điểm học) do hàng đợi tự thêm. */
@@ -25,8 +26,9 @@ type Args = {
   savePractice: [correct: number, wrongWordIds: string[], kind?: "quiz" | "dictation"];
   saveToneDrill: [correct: number, mode?: "single" | "pair"];
   reviewWord: [wordId: string, grade: Grade];
+  saveMockExam: [level: ExamLevel, listeningCorrect: number, readingCorrect: number, seconds: number, wrongWordIds: string[]];
 };
-const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2 };
+const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2, saveMockExam: 5 };
 
 export type Queued = { ok: false; reason: "queued" };
 type Job = { id: string; name: Name; args: unknown[]; at: string; tries?: number };

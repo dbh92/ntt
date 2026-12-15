@@ -221,3 +221,23 @@ export const unitTests = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.unitId] })],
 );
+
+/** Mỗi lượt thi thử HSK (giữ cả lịch sử để học viên thấy mình tiến bộ) */
+export const mockExams = pgTable(
+  "mock_exams",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** "hsk1" | "hsk2" */
+    level: text("level").notNull(),
+    /** Điểm theo thang đề thật: mỗi phần 0–100, tổng 0–200 */
+    listening: integer("listening").notNull(),
+    reading: integer("reading").notNull(),
+    total: integer("total").notNull(),
+    seconds: integer("seconds").notNull(),
+    takenAt: timestamp("taken_at").defaultNow().notNull(),
+  },
+  (t) => [index("mock_exams_user_level_idx").on(t.userId, t.level)],
+);

@@ -6,9 +6,10 @@ import { redirect } from "next/navigation";
 import { and, asc, count, desc, eq, gte, inArray, lte, notInArray, sql, type AnyColumn } from "drizzle-orm";
 import { getAuth } from "./auth";
 import { getDb } from "./db";
-import { account, activityDays, lessonProgress, membership, orders, reviewCards, session, unitTests, user, userStats } from "./db/schema";
+import { account, activityDays, lessonProgress, membership, mockExams, orders, reviewCards, session, unitTests, user, userStats } from "./db/schema";
 import { addDays, vnDay } from "@/lib/dates";
-import { allLessons, getLesson, getWord, hskLessons, FREE_HSK_LESSONS, isFreeLesson, units, type Lesson, type Unit } from "@/content";
+import { allLessons, getLesson, getWord, hskLessons, FREE_HSK_LESSONS, isFreeLesson, levelLessons, units, type Lesson, type Unit } from "@/content";
+import type { ExamLevel } from "@/lib/mock-exam";
 import { stepsFor } from "@/lib/lesson-steps";
 
 export type CurrentUser = {
@@ -100,6 +101,30 @@ export const getUnitTestMap = cache(async (userId: string): Promise<Record<strin
   return Object.fromEntries(
     rows.map((r) => [r.unitId, { bestScore: r.bestScore, lastScore: r.lastScore, attempts: r.attempts, passedAt: r.passedAt ? r.passedAt.toISOString() : null }]),
   );
+});
+
+/* --------------------------------- Thi thử --------------------------------- */
+
+/** Thi thử một cấp khi mở được mọi bài của cấp đó (đề hỏi cả cấp) */
+export function canAccessExam(level: ExamLevel, u: CurrentUser | null): boolean {
+  return levelLessons(level).every((l) => canAccess(l, u));
+}
+
+export type MockExamEntry = { id: string; level: ExamLevel; listening: number; reading: number; total: number; seconds: number; takenAt: string };
+
+/** Các lượt thi thử gần nhất, mới nhất trước */
+export const getMockExams = cache(async (userId: string): Promise<MockExamEntry[]> => {
+  const db = await getDb();
+  const rows = await db.select().from(mockExams).where(eq(mockExams.userId, userId)).orderBy(desc(mockExams.takenAt)).limit(60);
+  return rows.map((r) => ({
+    id: r.id,
+    level: r.level as ExamLevel,
+    listening: r.listening,
+    reading: r.reading,
+    total: r.total,
+    seconds: r.seconds,
+    takenAt: r.takenAt.toISOString(),
+  }));
 });
 
 /* ------------------------- Chuỗi ngày & thống kê ------------------------- */

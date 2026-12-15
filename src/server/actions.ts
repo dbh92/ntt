@@ -4,12 +4,13 @@ import { revalidatePath } from "next/cache";
 import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import type { Grade } from "ts-fsrs";
 import { getDb } from "./db";
-import { lessonProgress, membership, orders, reviewCards, unitTests, user, userStats } from "./db/schema";
+import { lessonProgress, membership, mockExams, orders, reviewCards, unitTests, user, userStats } from "./db/schema";
 import { sendEmail } from "./email";
 import { sendStreakReminders, setRemindEmail, verifyUnsubscribe, type ReminderResult } from "./reminders";
 import { formatDateVi, formatVnd, vnDay } from "@/lib/dates";
-import { canAccess, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
-import { getLesson, getUnit, getWord } from "@/content";
+import { canAccess, canAccessExam, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
+import { buildMockExam, EXAMS, isExamLevel, scoreExam, sectionSize, type ExamItem, type ExamLevel } from "@/lib/mock-exam";
+import { getLesson, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
 import { PASS_SCORE, PRACTICE_SIZE } from "@/lib/quiz";
 import { DRILL_SIZE } from "@/lib/tone-drill";
 import { isStepValid, stepsFor } from "@/lib/lesson-steps";
@@ -130,6 +131,72 @@ export async function saveUnitTest(
   await recordActivity(me.id, xp, vnDay(time));
   revalidatePath("/", "layout");
   return { ok: true, xp, passed, firstPass, best };
+}
+
+/* ---------------------------------- Thi thử ---------------------------------- */
+
+/** Đề thi thử mới (nút "Làm đề khác") */
+export async function newMockExam(level: ExamLevel): Promise<Result<{ items: ExamItem[] }>> {
+  const me = await getCurrentUser();
+  if (!me) return { ok: false, reason: "auth" };
+  if (!isExamLevel(level)) return { ok: false, reason: "notfound" };
+  if (!canAccessExam(level, me)) return { ok: false, reason: "locked" };
+  return { ok: true, items: buildMockExam(level, levelLessons(level), levelWordPool(level)) };
+}
+
+/**
+ * Lưu một lượt thi thử. Điểm tính lại trên máy chủ từ số câu đúng mỗi phần.
+ * +1 XP cho mỗi 10 điểm (tối đa 20 XP). Từ trả lời sai được đưa về hàng ôn tập ngay.
+ */
+export async function saveMockExam(
+  level: ExamLevel,
+  listeningCorrect: number,
+  readingCorrect: number,
+  seconds: number,
+  wrongWordIds: string[],
+  at?: string,
+): Promise<Result<{ xp: number; listening: number; reading: number; total: number; passed: boolean; best: number }>> {
+  const me = await getCurrentUser();
+  const time = studiedAt(at);
+  if (!me) return { ok: false, reason: "auth" };
+  if (!isExamLevel(level)) return { ok: false, reason: "notfound" };
+  if (!canAccessExam(level, me)) return { ok: false, reason: "locked" };
+  const nL = sectionSize(level, "listening");
+  const nR = sectionSize(level, "reading");
+  const okCount = (n: unknown, max: number) => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
+  if (!okCount(listeningCorrect, nL) || !okCount(readingCorrect, nR) || !Array.isArray(wrongWordIds)) return { ok: false, reason: "invalid" };
+  const secs = Number.isFinite(seconds) ? Math.max(0, Math.min(Math.round(seconds), EXAMS[level].minutes * 60 + 120)) : 0;
+  const score = scoreExam(level, listeningCorrect, readingCorrect);
+
+  const db = await getDb();
+  const [{ best }] = await db
+    .select({ best: sql<number>`coalesce(max(${mockExams.total}), 0)` })
+    .from(mockExams)
+    .where(and(eq(mockExams.userId, me.id), eq(mockExams.level, level)));
+  await db.insert(mockExams).values({
+    id: crypto.randomUUID(),
+    userId: me.id,
+    level,
+    listening: score.listening,
+    reading: score.reading,
+    total: score.total,
+    seconds: secs,
+    takenAt: time,
+  });
+
+  const ids = [...new Set(wrongWordIds.filter((id) => typeof id === "string" && getWord(id)))].slice(0, nL + nR);
+  if (ids.length > 0) {
+    const now = new Date();
+    await db
+      .update(reviewCards)
+      .set({ due: now })
+      .where(and(eq(reviewCards.userId, me.id), inArray(reviewCards.wordId, ids), gt(reviewCards.due, now)));
+  }
+
+  const xp = Math.round(score.total / 10);
+  await recordActivity(me.id, xp, vnDay(time));
+  revalidatePath("/", "layout");
+  return { ok: true, xp, ...score, best: Math.max(Number(best), score.total) };
 }
 
 /* ------------------------------ Luyện tập nhanh ------------------------------ */

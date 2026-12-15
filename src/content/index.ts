@@ -30,6 +30,16 @@ export const hskLessons: HskLesson[] = [...hsk1, ...hsk2];
 export const hsk1Lessons: HskLesson[] = hsk1;
 export const hsk2Lessons: HskLesson[] = hsk2;
 
+/** Bài của một cấp HSK (nguồn câu hỏi thi thử) */
+export function levelLessons(level: "hsk1" | "hsk2"): HskLesson[] {
+  return level === "hsk1" ? hsk1 : hsk2;
+}
+
+/** Từ làm phương án nhiễu khi thi thử: HSK 2 gồm cả từ HSK 1 */
+export function levelWordPool(level: "hsk1" | "hsk2"): Word[] {
+  return (level === "hsk1" ? hsk1 : [...hsk1, ...hsk2]).flatMap((l) => l.words);
+}
+
 const bySlug = new Map(allLessons.map((l) => [l.slug, l]));
 
 export function getLesson(slug: string): Lesson | undefined {

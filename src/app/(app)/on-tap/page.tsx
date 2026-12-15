@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BookA, CalendarClock, Layers, Zap, Ear, AudioLines } from "lucide-react";
+import { BookA, CalendarClock, Layers, Zap, Ear, AudioLines, GraduationCap } from "lucide-react";
 import { Suspense } from "react";
 import { getLesson, getWord, lessonLabel } from "@/content";
 import { canAccess, getCurrentUser, getDueCards, getNextDue, getStats } from "@/server/data";
@@ -32,6 +32,9 @@ export default function ReviewPage() {
             </LinkButton>
             <LinkButton href="/tu-vung" variant="secondary">
               <BookA /> Sổ từ vựng
+            </LinkButton>
+            <LinkButton href="/thi-thu" variant="secondary">
+              <GraduationCap className="text-indigo" /> Thi thử HSK
             </LinkButton>
           </div>
         }
