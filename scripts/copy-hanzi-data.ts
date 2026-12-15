@@ -31,4 +31,14 @@ for (const ch of chars) {
 }
 
 fs.copyFileSync(path.join(src, "ARPHICPL.TXT"), path.join(out, "LICENSE-ARPHICPL.txt"));
-console.log(`Đã chép dữ liệu nét của ${copied} chữ → public/hanzi${missing.length ? ` (thiếu: ${missing.join("")})` : ""}`);
+// Chữ có ô tập viết (phần Chữ Hán của bài, trang Luyện viết) hoặc nằm trong từ vựng: thiếu dữ liệu là lỗi thật.
+// Chữ khác (bộ thủ trong phần giải thích cấu tạo như 𠂇 ⻊, số 〇 trong câu) không cần dữ liệu nét.
+const practiced = new Set<string>();
+for (const l of allLessons) {
+  if (l.kind !== "hsk") continue;
+  for (const c of l.characters) practiced.add(c.char);
+  for (const w of l.words) for (const ch of w.hanzi) practiced.add(ch);
+}
+const important = missing.filter((ch) => practiced.has(ch));
+console.log(`Đã chép dữ liệu nét của ${copied} chữ → public/hanzi`);
+if (important.length) console.warn(`⚠ Thiếu dữ liệu nét cho chữ cần tập viết: ${important.join(" ")}`);

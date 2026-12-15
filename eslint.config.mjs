@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Công cụ bên ngoài, không phải mã của dự án
+    ".github/**",
   ]),
 ]);
 
