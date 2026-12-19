@@ -43,6 +43,7 @@ Local login: `admin@nghientiengtrung.local` / `matkhau123` (admin because it is 
 - `index.ts` is the registry: `units` (4 lessons per unit, each with a `level` label), `allLessons`, `getLesson`, `getWord`, and the paywall rule `isFreeLesson` (pinyin lessons are always free; HSK lessons with `number <= FREE_HSK_LESSONS`).
 - Word `id`s must be unique across the whole course: review cards and stats are keyed by them.
 - Vocabulary book, quick practice, dictation, unit tests, and tone drills derive their items from lesson content automatically. Nothing extra to register.
+- Short reading stories (`stories.ts`, route `/truyen`) sit after a lesson (`afterLesson`) and share its paywall rule. `src/lib/story.ts` segments sentences by longest match against the words of lessons up to `afterLesson` plus the story's `glossary`; `content:check` fails on any character outside that set. Segmentation runs on the server (`readyStory`), so the client gets tokens, not the whole word list.
 - `scripts/copy-hanzi-data.ts` copies stroke data for every Han character in the content to `public/hanzi/<char>.json` (self-hosted, for offline use).
 
 ### Server layer (`src/server/`)

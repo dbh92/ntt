@@ -51,7 +51,7 @@ Web có sẵn manifest và biểu tượng app. Trên điện thoại: Chrome �
 
 ## Học offline
 
-- Trang **Lộ trình** có thẻ **Học offline** → **Tải về máy**: lưu mọi bài học viên đã mở khoá, bài kiểm tra chặng, các trang ôn luyện (Ôn tập, Luyện tập, Nghe chép, Luyện thanh, Bảng pinyin, Sổ từ vựng, Luyện viết, Tiến độ) và dữ liệu nét chữ. Trang nào đã mở khi có mạng cũng tự được lưu.
+- Trang **Lộ trình** có thẻ **Học offline** → **Tải về máy**: lưu mọi bài học viên đã mở khoá, truyện đọc, bài kiểm tra chặng, các trang ôn luyện (Ôn tập, Luyện tập, Nghe chép, Luyện thanh, Bảng pinyin, Sổ từ vựng, Luyện viết, Tiến độ) và dữ liệu nét chữ. Trang nào đã mở khi có mạng cũng tự được lưu.
 - Mất mạng: bài đã lưu vẫn mở và học được. Kết quả học (bước bài, ôn thẻ, luyện tập, kiểm tra) được ghi tạm trên máy kèm thời điểm học, rồi tự gửi lên khi có mạng lại, nên chuỗi ngày vẫn tính đúng (chấp nhận kết quả trong 3 ngày). Góc dưới màn hình có nhãn "Đang offline · N kết quả sẽ lưu khi có mạng".
 - Trang chưa lưu → hiện trang **/offline** với danh sách bài đã có trên máy.
 - Không lưu: trang quản trị, tài khoản, thanh toán, đăng nhập. Đăng xuất hoặc đăng nhập tài khoản khác thì trang đã lưu bị xoá.
@@ -68,7 +68,15 @@ Bài học là file TypeScript trong `src/content/`:
 
 Thêm chặng mới: soạn bài theo mẫu có sẵn, rồi khai báo trong `units` ở `src/content/index.ts` (mỗi chặng 4 bài, có `level` để hiện nhãn cấp độ trên lộ trình).
 
-Mỗi chặng (`units` trong `src/content/index.ts`) có một **bài kiểm tra cuối chặng** 20 câu, tự sinh từ từ vựng và hội thoại của các bài trong chặng; đạt từ 80% (`PASS_SCORE` trong `src/lib/quiz.ts`) thì được huy hiệu trên lộ trình. Chặng có bài Premium thì chỉ tài khoản Premium mới làm được bài kiểm tra. **Sổ từ vựng** (`/tu-vung`) và **Luyện tập nhanh** (`/luyen-tap`, 10 câu từ các từ đã học, ưu tiên từ hay quên) tự lấy từ trong bài, không cần khai báo thêm. **Nghe chép** (`/nghe-chep`) đọc từ đã học và câu hội thoại ngắn (tối đa 7 âm tiết) của các bài đã học phần Hội thoại; học viên gõ pinyin bằng số thanh (`ni3 hao3`) hoặc có dấu. Cách chấm nằm ở `src/lib/dictation.ts`: chấp nhận biến điệu thanh 3 và 不/一, không tính lỗi thanh nhẹ. **Luyện tai thanh điệu** (`/luyen-thanh`, mở cho cả khách) có 2 cấp: nghe một âm tiết chọn thanh (dùng 77 âm tiết có đủ 4 chữ thông dụng trong bảng pinyin), và nghe từ hai âm tiết chọn cặp thanh (từ HSK 1 – HSK 2, bỏ từ có thanh nhẹ, 3+3, 不, 一). Thống kê nhầm lẫn lưu trên trình duyệt của học viên; thanh hay nhầm được hỏi nhiều hơn. Mẹo phân biệt từng cặp thanh nằm ở `src/lib/tone-drill.ts`. Danh sách thành tích trên trang Tiến độ (16 thành tích, gồm 3 thành tích luyện nghe: *Thính tai*, *Tai chuẩn*, *Chép chuẩn*) nằm ở `src/lib/achievements.ts`.
+Mỗi chặng (`units` trong `src/content/index.ts`) có một **bài kiểm tra cuối chặng** 20 câu, tự sinh từ từ vựng và hội thoại của các bài trong chặng; đạt từ 80% (`PASS_SCORE` trong `src/lib/quiz.ts`) thì được huy hiệu trên lộ trình. Chặng có bài Premium thì chỉ tài khoản Premium mới làm được bài kiểm tra. **Sổ từ vựng** (`/tu-vung`) và **Luyện tập nhanh** (`/luyen-tap`, 10 câu từ các từ đã học, ưu tiên từ hay quên) tự lấy từ trong bài, không cần khai báo thêm. **Nghe chép** (`/nghe-chep`) đọc từ đã học và câu hội thoại ngắn (tối đa 7 âm tiết) của các bài đã học phần Hội thoại; học viên gõ pinyin bằng số thanh (`ni3 hao3`) hoặc có dấu. Cách chấm nằm ở `src/lib/dictation.ts`: chấp nhận biến điệu thanh 3 và 不/一, không tính lỗi thanh nhẹ. **Luyện tai thanh điệu** (`/luyen-thanh`, mở cho cả khách) có 2 cấp: nghe một âm tiết chọn thanh (dùng 77 âm tiết có đủ 4 chữ thông dụng trong bảng pinyin), và nghe từ hai âm tiết chọn cặp thanh (từ HSK 1 – HSK 2, bỏ từ có thanh nhẹ, 3+3, 不, 一). Thống kê nhầm lẫn lưu trên trình duyệt của học viên; thanh hay nhầm được hỏi nhiều hơn. Mẹo phân biệt từng cặp thanh nằm ở `src/lib/tone-drill.ts`. Danh sách thành tích trên trang Tiến độ (17 thành tích, gồm 3 thành tích luyện nghe: *Thính tai*, *Tai chuẩn*, *Chép chuẩn*, và *Ham đọc* khi đọc xong 3 truyện) nằm ở `src/lib/achievements.ts`.
+
+### Truyện đọc ngắn
+
+`src/content/stories.ts`: mỗi chặng HSK một truyện, hiện trên lộ trình ngay sau bài ghi ở `afterLesson` và ở trang **/truyen**. Truyện miễn phí khi bài đó miễn phí (hiện Truyện 1, sau Bài 3), còn lại cần Premium.
+
+- **Chỉ dùng từ đã học:** máy tự tách từ trong câu theo từ vựng của các bài đến `afterLesson`. Tên riêng và từ chưa học phải khai báo trong `glossary` (hiện ở mục "Từ mới trong truyện"). `npm run content:check` báo lỗi nếu truyện có chữ nằm ngoài phạm vi đó, ví dụ 天 đứng một mình (chỉ có trong 今天, 天气…).
+- **Máy tách từ sai:** chèn dấu `|` vào câu chữ Hán để ép ranh giới, ví dụ `"中|国人"`. Dấu này không hiện ra.
+- Học viên đọc với pinyin trên từng từ, bấm từ để xem nghĩa, nghe cả truyện, rồi trả lời câu hỏi đọc hiểu (`questions`, `answer` là vị trí đáp án đúng, máy tự xáo). Đọc xong lần đầu +15 XP, đọc lại +5 XP, mỗi câu đúng +2 XP. Kết quả lưu ở bảng `story_reads`.
 
 Sau khi sửa nội dung, chạy:
 

@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers } from "lucide-react";
 import { Suspense } from "react";
-import { allLessons, lessonLabel, totalWords, units } from "@/content";
+import { allLessons, allStories, lessonLabel, totalWords, units } from "@/content";
 import { EXAM_LEVELS } from "@/lib/mock-exam";
 import { firstUnfinished, PathMap } from "@/components/path/path-map";
-import { canAccess, canAccessExam, canAccessUnit, getCurrentUser, getProgressMap, getStats, getUnitTestMap } from "@/server/data";
+import {
+  canAccess,
+  canAccessExam,
+  canAccessStory,
+  canAccessUnit,
+  getCurrentUser,
+  getProgressMap,
+  getStats,
+  getStoryMap,
+  getUnitTestMap,
+} from "@/server/data";
 import { OfflineDownload } from "@/components/offline/offline-download";
 import { LinkButton } from "@/components/ui/button";
 import { Card, ProgressRing, Skeleton } from "@/components/ui/primitives";
@@ -42,22 +52,29 @@ export default function LearnPage() {
 
 async function PersonalPath() {
   const me = await getCurrentUser();
-  const [progress, tests] = me ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id)]) : [{}, {}];
-  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} />;
+  const [progress, tests, stories] = me ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id), getStoryMap(me.id)]) : [{}, {}, {}];
+  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} stories={stories} />;
 }
 
 /** Các trang ôn luyện lưu kèm khi tải bài về máy */
-const OFFLINE_TOOLS = ["/hoc", "/on-tap", "/luyen-tap", "/nghe-chep", "/luyen-thanh", "/pinyin", "/tu-vung", "/luyen-viet", "/tien-do", "/thi-thu"];
+const OFFLINE_TOOLS = ["/hoc", "/on-tap", "/luyen-tap", "/nghe-chep", "/luyen-thanh", "/pinyin", "/tu-vung", "/luyen-viet", "/tien-do", "/thi-thu", "/truyen"];
 
 async function OfflinePanel() {
   const me = await getCurrentUser();
   const lessons = allLessons.filter((l) => canAccess(l, me));
   const tests = units.filter((u) => canAccessUnit(u, me));
+  const stories = allStories.filter((s) => canAccessStory(s, me));
   const chars = new Set(lessons.flatMap((l) => (l.kind === "hsk" ? l.characters.map((c) => c.char) : [])));
   const exams = EXAM_LEVELS.filter((level) => canAccessExam(level, me));
-  const pages = [...OFFLINE_TOOLS, ...lessons.map((l) => `/hoc/${l.slug}`), ...tests.map((u) => `/hoc/kiem-tra/${u.id}`), ...exams.map((level) => `/thi-thu/${level}`)];
-  // Mọi chữ Hán trong các bài → nạp trước đúng phần font chứa chúng
-  const fontText = [...new Set(JSON.stringify(lessons).match(/[\u3400-\u9fff]/g) ?? [])].join("");
+  const pages = [
+    ...OFFLINE_TOOLS,
+    ...lessons.map((l) => `/hoc/${l.slug}`),
+    ...stories.map((s) => `/truyen/${s.slug}`),
+    ...tests.map((u) => `/hoc/kiem-tra/${u.id}`),
+    ...exams.map((level) => `/thi-thu/${level}`),
+  ];
+  // Mọi chữ Hán trong các bài và truyện → nạp trước đúng phần font chứa chúng
+  const fontText = [...new Set(JSON.stringify([lessons, stories]).match(/[\u3400-\u9fff]/g) ?? [])].join("");
   const extras = ["/offline", "/audio/manifest.json", ...[...chars].map((c) => `/hanzi/${encodeURIComponent(c)}.json`)];
   return <OfflineDownload pages={pages} extras={extras} fontText={fontText} lessonCount={lessons.length} />;
 }

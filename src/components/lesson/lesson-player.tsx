@@ -36,6 +36,8 @@ type NextInfo = {
   locked: boolean;
 } | null;
 
+type StoryInfo = { slug: string; title: string; label: string } | null;
+
 export function LessonPlayer({
   lesson,
   label,
@@ -44,6 +46,7 @@ export function LessonPlayer({
   next,
   toneChars = {},
   extraWords = [],
+  story = null,
 }: {
   lesson: Lesson;
   label: string;
@@ -52,6 +55,8 @@ export function LessonPlayer({
   next: NextInfo;
   toneChars?: ToneChars;
   extraWords?: Word[];
+  /** Truyện đọc đứng ngay sau bài này */
+  story?: StoryInfo;
 }) {
   const steps = stepsFor(lesson);
   const [done, setDone] = useState<Set<string>>(() => new Set(initialDone));
@@ -288,6 +293,7 @@ export function LessonPlayer({
                 result={result}
                 newWords={newWords}
                 next={next}
+                story={story}
                 guest={guest}
                 onRetry={() => {
                   setQuizKey((k) => k + 1);
@@ -430,6 +436,7 @@ function Complete({
   result,
   newWords,
   next,
+  story,
   guest,
   onRetry,
 }: {
@@ -438,6 +445,7 @@ function Complete({
   result: QuizResult | null;
   newWords: number;
   next: NextInfo;
+  story: StoryInfo;
   guest: boolean;
   onRetry: () => void;
 }) {
@@ -520,6 +528,11 @@ function Complete({
             <Crown /> Mở khoá {next.label} với Premium
           </LinkButton>
         ) : null}
+        {story && (
+          <LinkButton href={`/truyen/${story.slug}`} variant="secondary" size="lg" className="border-indigo/40 text-indigo">
+            <BookOpen /> Đọc {story.label}: {story.title}
+          </LinkButton>
+        )}
         <div className="grid grid-cols-2 gap-3">
           {lesson.kind === "hsk" && !guest ? (
             <LinkButton href="/on-tap" variant="secondary" size="lg">

@@ -222,6 +222,28 @@ export const unitTests = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.unitId] })],
 );
 
+/** Truyện đọc ngắn đã đọc xong (làm xong câu hỏi đọc hiểu) */
+export const storyReads = pgTable(
+  "story_reads",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    storySlug: text("story_slug").notNull(),
+    /** Số câu đọc hiểu đúng nhiều nhất / tổng số câu */
+    bestCorrect: integer("best_correct").default(0).notNull(),
+    total: integer("total").default(0).notNull(),
+    reads: integer("reads").default(0).notNull(),
+    /** Lần đầu đọc xong */
+    completedAt: timestamp("completed_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.storySlug] })],
+);
+
 /** Mỗi lượt thi thử HSK (giữ cả lịch sử để học viên thấy mình tiến bộ) */
 export const mockExams = pgTable(
   "mock_exams",

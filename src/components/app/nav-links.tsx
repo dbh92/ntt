@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, BookA, Crown, GraduationCap, Grid3x3, Layers, Map, PenLine } from "lucide-react";
+import { BarChart3, BookA, BookOpen, Crown, GraduationCap, Grid3x3, Layers, Map, PenLine } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ export const NAV = [
   { href: "/hoc", label: "Lộ trình", icon: Map },
   { href: "/on-tap", label: "Ôn tập", icon: Layers },
   { href: "/tu-vung", label: "Sổ từ vựng", icon: BookA },
+  { href: "/truyen", label: "Truyện đọc", icon: BookOpen },
   { href: "/luyen-viet", label: "Luyện viết", icon: PenLine },
   { href: "/pinyin", label: "Bảng pinyin", icon: Grid3x3 },
   { href: "/thi-thu", label: "Thi thử HSK", icon: GraduationCap },
@@ -64,8 +65,8 @@ export function BottomNav() {
 }
 
 export function BottomNavView({ pathname }: { pathname: string }) {
-  // Điện thoại chỉ đủ chỗ 5 mục; Sổ từ vựng, Bảng pinyin, Thi thử mở từ trang Ôn tập / Lộ trình
-  const items = NAV.filter((n) => n.href !== "/pinyin" && n.href !== "/tu-vung" && n.href !== "/thi-thu");
+  // Điện thoại chỉ đủ chỗ 5 mục; Sổ từ vựng, Truyện đọc, Bảng pinyin, Thi thử mở từ trang Ôn tập / Lộ trình
+  const items = NAV.filter((n) => n.href !== "/pinyin" && n.href !== "/tu-vung" && n.href !== "/truyen" && n.href !== "/thi-thu");
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
       <div className="mx-auto grid max-w-lg grid-cols-5">

@@ -4,13 +4,14 @@ import { revalidatePath } from "next/cache";
 import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import type { Grade } from "ts-fsrs";
 import { getDb } from "./db";
-import { lessonProgress, membership, mockExams, orders, reviewCards, unitTests, user, userStats } from "./db/schema";
+import { lessonProgress, membership, mockExams, orders, reviewCards, storyReads, unitTests, user, userStats } from "./db/schema";
 import { sendEmail } from "./email";
 import { sendStreakReminders, setRemindEmail, verifyUnsubscribe, type ReminderResult } from "./reminders";
 import { formatDateVi, formatVnd, vnDay } from "@/lib/dates";
-import { canAccess, canAccessExam, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
+import { canAccess, canAccessExam, canAccessStory, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
 import { buildMockExam, EXAMS, isExamLevel, scoreExam, sectionSize, type ExamItem, type ExamLevel } from "@/lib/mock-exam";
-import { getLesson, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
+import { getLesson, getStory, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
+import { storyXp } from "@/lib/story";
 import { PASS_SCORE, PRACTICE_SIZE } from "@/lib/quiz";
 import { DRILL_SIZE } from "@/lib/tone-drill";
 import { isStepValid, stepsFor } from "@/lib/lesson-steps";
@@ -131,6 +132,45 @@ export async function saveUnitTest(
   await recordActivity(me.id, xp, vnDay(time));
   revalidatePath("/", "layout");
   return { ok: true, xp, passed, firstPass, best };
+}
+
+/* -------------------------------- Truyện đọc -------------------------------- */
+
+/** Lưu một lượt đọc truyện (đã làm câu hỏi đọc hiểu). XP xem `storyXp`. */
+export async function saveStory(
+  slug: string,
+  correct: number,
+  at?: string,
+): Promise<Result<{ xp: number; firstTime: boolean; bestCorrect: number }>> {
+  const me = await getCurrentUser();
+  const time = studiedAt(at);
+  if (!me) return { ok: false, reason: "auth" };
+  const story = getStory(slug);
+  if (!story) return { ok: false, reason: "notfound" };
+  if (!canAccessStory(story, me)) return { ok: false, reason: "locked" };
+  const total = story.questions.length;
+  if (!Number.isInteger(correct) || correct < 0 || correct > total) return { ok: false, reason: "invalid" };
+
+  const db = await getDb();
+  const [row] = await db
+    .select()
+    .from(storyReads)
+    .where(and(eq(storyReads.userId, me.id), eq(storyReads.storySlug, slug)))
+    .limit(1);
+  const firstTime = !row;
+  const bestCorrect = Math.max(row?.bestCorrect ?? 0, correct);
+  await db
+    .insert(storyReads)
+    .values({ userId: me.id, storySlug: slug, bestCorrect, total, reads: 1, completedAt: time })
+    .onConflictDoUpdate({
+      target: [storyReads.userId, storyReads.storySlug],
+      set: { bestCorrect, total, reads: sql`${storyReads.reads} + 1` },
+    });
+
+  const xp = storyXp(correct, firstTime);
+  await recordActivity(me.id, xp, vnDay(time));
+  revalidatePath("/", "layout");
+  return { ok: true, xp, firstTime, bestCorrect };
 }
 
 /* ---------------------------------- Thi thử ---------------------------------- */

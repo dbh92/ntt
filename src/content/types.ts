@@ -124,6 +124,47 @@ export type PinyinLesson = {
 
 export type Lesson = HskLesson | PinyinLesson;
 
+/* --------------------------- Truyện đọc ngắn --------------------------- */
+
+/** Từ chỉ có trong truyện (tên riêng, từ chưa học): hiện ở mục "Từ mới trong truyện" */
+export type StoryGloss = {
+  hanzi: string;
+  pinyin: string;
+  hanViet: string;
+  meaning: string;
+};
+
+/** Câu hỏi đọc hiểu: `answer` là vị trí đáp án đúng trong `options` (máy tự xáo khi hiển thị) */
+export type StoryQuestion = {
+  q: string;
+  options: string[];
+  answer: number;
+};
+
+export type Story = {
+  slug: string;
+  number: number;
+  title: string;
+  titleZh: string;
+  titlePinyin: string;
+  /** Tóm tắt một câu, hiện ở danh sách truyện */
+  summary: string;
+  /** Chữ Hán đại diện */
+  icon: string;
+  /**
+   * Truyện đứng sau bài này trên lộ trình và chỉ dùng từ của bài này trở về trước (cộng `glossary`).
+   * Truyện miễn phí khi bài này miễn phí.
+   */
+  afterLesson: string;
+  glossary: StoryGloss[];
+  /**
+   * Các đoạn, mỗi đoạn gồm các câu. Pinyin viết như hội thoại (mỗi chữ Hán một âm tiết).
+   * Dấu "|" trong `zh` (không hiện ra) ép ranh giới từ khi máy tách từ sai.
+   */
+  paragraphs: Sentence[][];
+  questions: StoryQuestion[];
+};
+
 export type Unit = {
   id: string;
   /** Nhãn cấp độ hiện trên lộ trình: "Khởi động", "HSK 1", "HSK 2" */

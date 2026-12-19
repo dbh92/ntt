@@ -6,9 +6,22 @@ import { redirect } from "next/navigation";
 import { and, asc, count, desc, eq, gte, inArray, lte, notInArray, sql, type AnyColumn } from "drizzle-orm";
 import { getAuth } from "./auth";
 import { getDb } from "./db";
-import { account, activityDays, lessonProgress, membership, mockExams, orders, reviewCards, session, unitTests, user, userStats } from "./db/schema";
+import { account, activityDays, lessonProgress, membership, mockExams, orders, reviewCards, session, storyReads, unitTests, user, userStats } from "./db/schema";
 import { addDays, vnDay } from "@/lib/dates";
-import { allLessons, getLesson, getWord, hskLessons, FREE_HSK_LESSONS, isFreeLesson, levelLessons, units, type Lesson, type Unit } from "@/content";
+import {
+  allLessons,
+  getLesson,
+  getWord,
+  hskLessons,
+  FREE_HSK_LESSONS,
+  isFreeLesson,
+  levelLessons,
+  storyLesson,
+  units,
+  type Lesson,
+  type Story,
+  type Unit,
+} from "@/content";
 import type { ExamLevel } from "@/lib/mock-exam";
 import { stepsFor } from "@/lib/lesson-steps";
 
@@ -100,6 +113,23 @@ export const getUnitTestMap = cache(async (userId: string): Promise<Record<strin
   const rows = await db.select().from(unitTests).where(eq(unitTests.userId, userId));
   return Object.fromEntries(
     rows.map((r) => [r.unitId, { bestScore: r.bestScore, lastScore: r.lastScore, attempts: r.attempts, passedAt: r.passedAt ? r.passedAt.toISOString() : null }]),
+  );
+});
+
+/* -------------------------------- Truyện đọc -------------------------------- */
+
+/** Đọc được truyện khi mở được bài mà truyện đứng sau */
+export function canAccessStory(story: Story, u: CurrentUser | null): boolean {
+  return canAccess(storyLesson(story), u);
+}
+
+export type StoryEntry = { bestCorrect: number; total: number; reads: number; completedAt: string };
+
+export const getStoryMap = cache(async (userId: string): Promise<Record<string, StoryEntry>> => {
+  const db = await getDb();
+  const rows = await db.select().from(storyReads).where(eq(storyReads.userId, userId));
+  return Object.fromEntries(
+    rows.map((r) => [r.storySlug, { bestCorrect: r.bestCorrect, total: r.total, reads: r.reads, completedAt: r.completedAt.toISOString() }]),
   );
 });
 

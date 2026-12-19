@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { allLessons, getLesson, hskLessons, lessonLabel, nextLesson, type Lesson, type Word } from "@/content";
+import { allLessons, getLesson, hskLessons, lessonLabel, nextLesson, storiesAfter, storyLabel, type Lesson, type Word } from "@/content";
 import chart from "@/content/generated/pinyin-chart.json";
 import { canAccess, getCurrentUser, getProgressMap } from "@/server/data";
 import { LessonPlayer } from "@/components/lesson/lesson-player";
@@ -55,6 +55,8 @@ async function LessonGate({ params }: { params: Promise<{ slug: string }> }) {
 
   const progress = user ? (await getProgressMap(user.id))[lesson.slug] : undefined;
   const next = nextLesson(lesson.slug);
+  // Bài mở được thì truyện sau bài cũng mở được (cùng quy tắc Premium)
+  const [story] = storiesAfter(lesson.slug);
 
   return (
     <LessonPlayer
@@ -64,6 +66,7 @@ async function LessonGate({ params }: { params: Promise<{ slug: string }> }) {
       loggedIn={!!user}
       toneChars={toneCharsFor(lesson)}
       extraWords={distractorsFor(lesson)}
+      story={story ? { slug: story.slug, title: story.title, label: storyLabel(story) } : null}
       next={next ? { slug: next.slug, title: next.title, label: lessonLabel(next), locked: !canAccess(next, user) } : null}
     />
   );

@@ -4,7 +4,9 @@ import { hsk2Part1 } from "./hsk2-part1";
 import { hsk2Part2 } from "./hsk2-part2";
 import { hsk2Part3 } from "./hsk2-part3";
 import { pinyinLessons } from "./pinyin-course";
-import type { HskLesson, Lesson, Unit, Word } from "./types";
+import { stories } from "./stories";
+import type { HskLesson, Lesson, Story, Unit, Word } from "./types";
+import { prepareStory, type ReadyStory } from "@/lib/story";
 
 export * from "./types";
 
@@ -82,4 +84,44 @@ export const totalWords = wordIndex.size;
 
 export function lessonLabel(lesson: Lesson): string {
   return lesson.kind === "pinyin" ? `Pinyin ${lesson.number}` : `Bài ${lesson.number}`;
+}
+
+/* ------------------------------- Truyện đọc ------------------------------- */
+
+export const allStories: Story[] = stories;
+
+const storyBySlug = new Map(stories.map((s) => [s.slug, s]));
+
+export function getStory(slug: string): Story | undefined {
+  return storyBySlug.get(slug);
+}
+
+/** Bài mà truyện đứng sau trên lộ trình */
+export function storyLesson(story: Story): HskLesson {
+  const lesson = getLesson(story.afterLesson);
+  if (lesson?.kind !== "hsk") throw new Error(`Truyện ${story.slug}: afterLesson "${story.afterLesson}" không phải bài HSK`);
+  return lesson;
+}
+
+/** Truyện miễn phí khi bài nó đứng sau miễn phí */
+export function isFreeStory(story: Story): boolean {
+  return isFreeLesson(storyLesson(story));
+}
+
+/** Các truyện đứng ngay sau một bài */
+export function storiesAfter(slug: string): Story[] {
+  return stories.filter((s) => s.afterLesson === slug);
+}
+
+/** Truyện đã tách từ, tra nghĩa bằng từ của các bài đến bài của truyện */
+export function readyStory(story: Story): ReadyStory {
+  const upTo = storyLesson(story).number;
+  return prepareStory(
+    story,
+    hskLessons.filter((l) => l.number <= upTo),
+  );
+}
+
+export function storyLabel(story: Story): string {
+  return `Truyện ${story.number}`;
 }

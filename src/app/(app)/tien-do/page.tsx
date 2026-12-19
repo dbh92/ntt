@@ -10,6 +10,7 @@ import {
   getCurrentUser,
   getProgressMap,
   getStats,
+  getStoryMap,
   getUnitTestMap,
   type ProgressEntry,
   type UnitTestEntry,
@@ -45,7 +46,13 @@ async function ProgressContent() {
       </GuestPrompt>
     );
   }
-  const [stats, progress, cards, tests] = await Promise.all([getStats(me.id), getProgressMap(me.id), getCardsByLesson(me.id), getUnitTestMap(me.id)]);
+  const [stats, progress, cards, tests, stories] = await Promise.all([
+    getStats(me.id),
+    getProgressMap(me.id),
+    getCardsByLesson(me.id),
+    getUnitTestMap(me.id),
+    getStoryMap(me.id),
+  ]);
   const today = vnDay();
   const mastered = cards.filter((c) => c.reps >= 3 && c.lapses <= c.reps / 2).length;
   const passedTests = Object.values(tests).filter((t) => t.passedAt);
@@ -65,6 +72,7 @@ async function ProgressContent() {
     toneCorrect: stats.toneCorrect,
     tonePerfectPair: stats.tonePerfectPair,
     dictationCorrect: stats.dictationCorrect,
+    storiesRead: Object.keys(stories).length,
   });
 
   return (

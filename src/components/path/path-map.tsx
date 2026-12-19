@@ -1,7 +1,8 @@
-import { Check, Crown, Lock, Star, Trophy } from "lucide-react";
+import { BookOpen, Check, Crown, Lock, Star, Trophy } from "lucide-react";
 import Link from "next/link";
-import { isFreeLesson, lessonLabel, units, type Lesson, type Unit } from "@/content";
-import type { ProgressEntry, UnitTestEntry } from "@/server/data";
+import { Fragment } from "react";
+import { isFreeLesson, lessonLabel, storiesAfter, storyLabel, units, type Lesson, type Story, type Unit } from "@/content";
+import type { ProgressEntry, StoryEntry, UnitTestEntry } from "@/server/data";
 import { stepsFor } from "@/lib/lesson-steps";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/primitives";
@@ -32,10 +33,12 @@ export function PathMap({
   progress,
   isPremium,
   tests = {},
+  stories = {},
 }: {
   progress: Record<string, ProgressEntry>;
   isPremium: boolean;
   tests?: Record<string, UnitTestEntry>;
+  stories?: Record<string, StoryEntry>;
 }) {
   const current = firstUnfinished(progress, isPremium);
   let index = 0;
@@ -71,9 +74,16 @@ export function PathMap({
                 const pct = ((p?.stepsDone.length ?? 0) / total) * 100;
                 const offset = OFFSETS[index++ % OFFSETS.length];
                 return (
-                  <li key={lesson.slug} style={{ transform: `translateX(${offset}px)` }} className="animate-fade-up">
-                    <PathNode lesson={lesson} state={state} pct={pct} ring={style.ring} score={p?.bestScore} />
-                  </li>
+                  <Fragment key={lesson.slug}>
+                    <li style={{ transform: `translateX(${offset}px)` }} className="animate-fade-up">
+                      <PathNode lesson={lesson} state={state} pct={pct} ring={style.ring} score={p?.bestScore} />
+                    </li>
+                    {storiesAfter(lesson.slug).map((story) => (
+                      <li key={story.slug} style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
+                        <StoryNode story={story} read={stories[story.slug]} locked={locked} ready={!!p?.completedAt} />
+                      </li>
+                    ))}
+                  </Fragment>
                 );
               })}
               <li style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
@@ -141,6 +151,44 @@ function PathNode({ lesson, state, pct, ring, score }: { lesson: Lesson; state: 
             <Crown className="size-3" /> Premium
           </Badge>
         )}
+      </div>
+    </Link>
+  );
+}
+
+/** Truyện đọc ngắn đứng sau một bài: hình cuốn sách nhỏ */
+function StoryNode({ story, read, locked, ready }: { story: Story; read?: StoryEntry; locked: boolean; ready: boolean }) {
+  return (
+    <Link href={`/truyen/${story.slug}`} className="group flex flex-col items-center gap-2 outline-none">
+      <div className="relative">
+        {ready && !read && !locked && (
+          <div className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 origin-bottom animate-sticker rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-extrabold whitespace-nowrap text-indigo shadow-card transition-[scale] duration-200 [--tilt:-3deg] [animation-delay:0.3s] group-hover:scale-110">
+            ĐỌC TRUYỆN
+            <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-line bg-card" />
+          </div>
+        )}
+        <div
+          className={cn(
+            "relative grid size-[64px] -rotate-6 place-items-center rounded-2xl font-kai text-[28px] transition-transform duration-200 group-hover:rotate-0 group-hover:scale-105 group-active:scale-95",
+            read && "bg-indigo text-white shadow-[0_5px_0_color-mix(in_oklab,var(--indigo)_65%,black)]",
+            !read && !locked && "border-2 border-indigo/50 bg-indigo-soft text-indigo shadow-[0_5px_0_color-mix(in_oklab,var(--indigo)_40%,transparent)]",
+            locked && "bg-paper-2 text-ink-faint shadow-[0_5px_0_var(--line)]",
+          )}
+        >
+          {story.icon}
+          <span
+            className={cn(
+              "absolute -right-1.5 -bottom-1.5 grid size-6 rotate-6 place-items-center rounded-full border-2 border-card text-white",
+              read ? "bg-gold" : locked ? "bg-gold" : "bg-indigo",
+            )}
+          >
+            {read ? <Check className="size-3.5" strokeWidth={3} /> : locked ? <Lock className="size-3" strokeWidth={3} /> : <BookOpen className="size-3" strokeWidth={3} />}
+          </span>
+        </div>
+      </div>
+      <div className="max-w-44 text-center">
+        <p className="text-[11px] font-bold tracking-wide text-ink-faint uppercase">{storyLabel(story)}</p>
+        <p className={cn("text-sm leading-snug font-bold", locked ? "text-ink-faint" : "text-ink")}>{story.title}</p>
       </div>
     </Link>
   );

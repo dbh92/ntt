@@ -17,6 +17,8 @@ export type AchievementInput = {
   toneCorrect: number;
   tonePerfectPair: boolean;
   dictationCorrect: number;
+  /** Số truyện đọc ngắn đã đọc xong */
+  storiesRead: number;
 };
 
 export type Achievement = {
@@ -46,6 +48,7 @@ const DEFS: Def[] = [
   { id: "tone-100", char: "聪", hv: "thông", title: "Thính tai", desc: "Nghe đúng 100 câu luyện tai thanh điệu", target: 100, tone: "jade", value: (i) => i.toneCorrect },
   { id: "tone-perfect", char: "准", hv: "chuẩn", title: "Tai chuẩn", desc: "Đúng 15/15 một lượt luyện thanh cấp 2 (từ hai âm tiết)", target: 1, tone: "jade", value: (i) => (i.tonePerfectPair ? 1 : 0) },
   { id: "dictation-50", char: "写", hv: "tả", title: "Chép chuẩn", desc: "Nghe chép đúng 50 câu", target: 50, tone: "indigo", value: (i) => i.dictationCorrect },
+  { id: "stories-3", char: "读", hv: "độc", title: "Ham đọc", desc: "Đọc xong 3 truyện ngắn", target: 3, tone: "indigo", value: (i) => i.storiesRead },
   { id: "xp-500", char: "进", hv: "tiến", title: "Tiến bộ", desc: "Đạt 500 XP", target: 500, tone: "brand", value: (i) => i.xp },
   { id: "test-1", char: "考", hv: "khảo", title: "Qua cửa", desc: "Đạt một bài kiểm tra chặng", target: 1, tone: "jade", value: (i) => i.testsPassed },
   { id: "test-perfect", char: "满", hv: "mãn", title: "Điểm tuyệt đối", desc: "Đạt 100% một bài kiểm tra chặng", target: 1, tone: "jade", value: (i) => (i.perfectTest ? 1 : 0) },

@@ -1,13 +1,13 @@
 /**
  * Học offline – phía trình duyệt.
  *
- * - Hàng đợi: khi mất mạng, kết quả học (bước bài học, ôn thẻ, luyện tập, kiểm tra) được giữ trong
+ * - Hàng đợi: khi mất mạng, kết quả học (bước bài học, ôn thẻ, luyện tập, kiểm tra, đọc truyện) được giữ trong
  *   localStorage kèm thời điểm học, rồi tự gửi lại theo đúng thứ tự khi có mạng.
  * - Bộ nhớ trang: service worker (public/sw.js) lưu các trang đã mở; nút "Tải về" lưu trước các bài
  *   đã mở khoá. Tên cache phải khớp với public/sw.js.
  */
 import type { Grade } from "ts-fsrs";
-import { reviewWord, saveLessonStep, saveMockExam, savePractice, saveToneDrill, saveUnitTest } from "@/server/actions";
+import { reviewWord, saveLessonStep, saveMockExam, savePractice, saveStory, saveToneDrill, saveUnitTest } from "@/server/actions";
 import type { ExamLevel } from "./mock-exam";
 
 export const PAGES_CACHE = "ntt-pages-v1";
@@ -16,7 +16,7 @@ const DOWNLOAD_KEY = "ntt-offline-download-v1";
 const CHANGE_EVENT = "ntt-offline-change";
 const MAX_TRIES = 5;
 
-const ACTIONS = { saveLessonStep, saveUnitTest, savePractice, saveToneDrill, reviewWord, saveMockExam };
+const ACTIONS = { saveLessonStep, saveUnitTest, savePractice, saveToneDrill, reviewWord, saveMockExam, saveStory };
 type Name = keyof typeof ACTIONS;
 
 /** Tham số của từng action, không gồm tham số cuối `at` (thời điểm học) do hàng đợi tự thêm. */
@@ -27,8 +27,9 @@ type Args = {
   saveToneDrill: [correct: number, mode?: "single" | "pair"];
   reviewWord: [wordId: string, grade: Grade];
   saveMockExam: [level: ExamLevel, listeningCorrect: number, readingCorrect: number, seconds: number, wrongWordIds: string[]];
+  saveStory: [slug: string, correct: number];
 };
-const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2, saveMockExam: 5 };
+const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2, saveMockExam: 5, saveStory: 2 };
 
 export type Queued = { ok: false; reason: "queued" };
 type Job = { id: string; name: Name; args: unknown[]; at: string; tries?: number };
