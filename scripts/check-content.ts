@@ -44,6 +44,7 @@ function checkLine(where: string, zh: string, py: string) {
     if (ch === "〇") return;
     if (ch === "了" && mine === "le") return; // trợ từ 了 đọc nhẹ "le", pinyin-pro đôi khi gợi ý "liǎo"
     if (ch === "一" && mine === "yao") return; // đọc số điện thoại, số phòng: 一 là yāo
+    if (ch === "地" && mine === "de") return; // trợ từ kết cấu 地 (高兴地说), pinyin-pro hay gợi ý "dì"
     if (ch === "谁" && mine === "shei") return; // shéi / shuí đều đúng, giáo trình dùng shéi
     if (theirs && mine !== theirs) warn(`${where}: ${ch} viết "${syl[i]}", pinyin-pro gợi ý "${ref[i]}"`);
   });

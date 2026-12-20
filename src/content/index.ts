@@ -4,6 +4,7 @@ import { hsk1Chang3 } from "./hsk1-chang-3";
 import { hsk1Part1 } from "./hsk1-part1";
 import { hsk1Part2 } from "./hsk1-part2";
 import { hsk2Chang1 } from "./hsk2-chang-1";
+import { hsk2Chang2 } from "./hsk2-chang-2";
 import { hsk2Part1 } from "./hsk2-part1";
 import { hsk2Part2 } from "./hsk2-part2";
 import { hsk2Part3 } from "./hsk2-part3";
@@ -23,7 +24,7 @@ export const FREE_HSK_LESSONS = 3;
  * đã chuyển sang bài mới; bài cũ còn dưới 4 từ thì bỏ hẳn. Xoá phần "bài cũ" khi đã làm xong HSK 2 theo chuẩn mới.
  */
 const hsk1New = [...hsk1Chang1, ...hsk1Chang2, ...hsk1Chang3];
-const hsk2New = [...hsk2Chang1];
+const hsk2New = [...hsk2Chang1, ...hsk2Chang2];
 const moved = new Set([...hsk1New, ...hsk2New].flatMap((l) => l.words.map((w) => w.id)));
 const trimmed = (lessons: HskLesson[]) =>
   lessons.map((l) => ({ ...l, words: l.words.filter((w) => !moved.has(w.id)) })).filter((l) => l.words.length >= 4);
@@ -57,6 +58,7 @@ export const units: Unit[] = [
   { id: "hsk1-3", level: "HSK 1", title: "Chặng 3 · Bạn bè & đi lại", subtitle: "Đại học, thời tiết, gọi món, cuối tuần, đón người thân", color: "vermilion", lessons: hsk1New.slice(10, 15) },
   ...legacyUnits.filter((u) => u.id.startsWith("hsk1")),
   { id: "hsk2-1", level: "HSK 2", title: "Chặng 4 · Đi chơi & thăm nhà", subtitle: "Mời ăn, đi lại, kỳ nghỉ, mua quần áo, thăm nhà bạn", color: "jade", lessons: hsk2New.slice(0, 5) },
+  { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Sở thích & so sánh", subtitle: "Sinh nhật, thể thao, quán ăn, trà sữa, ôn thi", color: "indigo", lessons: hsk2New.slice(5, 10) },
   ...legacyHsk2Units,
 ];
 

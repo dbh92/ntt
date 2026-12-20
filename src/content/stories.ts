@@ -130,40 +130,40 @@ export const stories: Story[] = [
     slug: "truyen-4-chiec-ao-do",
     number: 4,
     title: "Chiếc áo đỏ",
-    titleZh: "一件红衣服",
-    titlePinyin: "Yí jiàn hóng yīfu",
-    summary: "Lan cần một chiếc áo mới để đi nhảy, Vương Minh đi chọn cùng.",
+    titleZh: "一件红色的衣服",
+    titlePinyin: "Yí jiàn hóngsè de yīfu",
+    summary: "Lan cần một chiếc áo mới để đi hát với bạn, Vương Minh đi chọn cùng.",
     icon: "红",
-    afterLesson: "bai-16-quan-ao-mau-sac",
+    afterLesson: "hsk2-bai-5-den-nha-ban",
     glossary: [LAN, MINH, g("每天", "měi tiān", "mỗi thiên", "mỗi ngày")],
     paragraphs: [
       [
         s("阮兰在一个公司工作。", "Ruǎn Lán zài yí ge gōngsī gōngzuò.", "Nguyễn Lan làm việc ở một công ty."),
         s("她每天早上七点起床，八点上班。", "Tā měi tiān zǎoshang qī diǎn qǐchuáng, bā diǎn shàngbān.", "Mỗi ngày cô ấy dậy lúc bảy giờ sáng, tám giờ đi làm."),
-        s("公司离她家很远，她坐公共汽车上班。", "Gōngsī lí tā jiā hěn yuǎn, tā zuò gōnggòng qìchē shàngbān.", "Công ty cách nhà cô ấy rất xa, cô ấy đi xe buýt đi làm."),
+        s("公司很远，她坐公交车上班。", "Gōngsī hěn yuǎn, tā zuò gōngjiāochē shàngbān.", "Công ty ở xa, cô ấy đi xe buýt đi làm."),
         s("她工作非常忙，晚上很累。", "Tā gōngzuò fēicháng máng, wǎnshang hěn lèi.", "Công việc của cô ấy rất bận, buổi tối rất mệt."),
       ],
       [
         s("星期六，王明和阮兰一起去商店。", "Xīngqīliù, Wáng Míng hé Ruǎn Lán yìqǐ qù shāngdiàn.", "Thứ Bảy, Vương Minh và Nguyễn Lan cùng đi cửa hàng."),
-        s("明天晚上阮兰要和朋友去跳舞，她想买一件新衣服。", "Míngtiān wǎnshang Ruǎn Lán yào hé péngyou qù tiàowǔ, tā xiǎng mǎi yí jiàn xīn yīfu.", "Tối mai Lan sẽ đi nhảy với bạn, cô ấy muốn mua một chiếc áo mới."),
+        s("明天晚上阮兰要和朋友去唱歌，她想买一件新衣服。", "Míngtiān wǎnshang Ruǎn Lán yào hé péngyou qù chàng gē, tā xiǎng mǎi yí jiàn xīn yīfu.", "Tối mai Lan sẽ đi hát với bạn, cô ấy muốn mua một chiếc áo mới."),
         s("商店里的衣服非常多。", "Shāngdiàn li de yīfu fēicháng duō.", "Quần áo trong cửa hàng rất nhiều."),
       ],
       [
-        s("“这件白的怎么样？我可以穿一下吗？”", "“Zhè jiàn bái de zěnmeyàng? Wǒ kěyǐ chuān yíxià ma?”", "“Chiếc màu trắng này thế nào? Tôi mặc thử một chút được không?”"),
-        s("王明觉得白的不太好：“这件红的比白的好！”", "Wáng Míng juéde bái de bú tài hǎo: “Zhè jiàn hóng de bǐ bái de hǎo!”", "Vương Minh thấy chiếc trắng không đẹp lắm: “Chiếc đỏ này đẹp hơn chiếc trắng!”"),
-        s("“这件红的多少钱？”", "“Zhè jiàn hóng de duōshao qián?”", "“Chiếc đỏ này bao nhiêu tiền?”"),
+        s("“这件白色的怎么样？我可以穿一下吗？”", "“Zhè jiàn báisè de zěnmeyàng? Wǒ kěyǐ chuān yíxià ma?”", "“Chiếc màu trắng này thế nào? Tôi mặc thử một chút được không?”"),
+        s("王明觉得白色的不太好：“这件红色的更好看！”", "Wáng Míng juéde báisè de bú tài hǎo: “Zhè jiàn hóngsè de gèng hǎokàn!”", "Vương Minh thấy chiếc trắng không đẹp lắm: “Chiếc đỏ này đẹp hơn!”"),
+        s("“这件红色的多少钱？”", "“Zhè jiàn hóngsè de duōshao qián?”", "“Chiếc đỏ này bao nhiêu tiền?”"),
         s("“四百五十块。”", "“Sìbǎi wǔshí kuài.”", "“Bốn trăm năm mươi tệ.”"),
         s("“太贵！有便宜一点儿的吗？”", "“Tài guì! Yǒu piányi yìdiǎnr de ma?”", "“Đắt quá! Có chiếc nào rẻ hơn một chút không?”"),
-        s("“这件三百块，也是红的。”", "“Zhè jiàn sānbǎi kuài, yě shì hóng de.”", "“Chiếc này ba trăm tệ, cũng màu đỏ.”"),
+        s("“这件三百块，也是红色的。”", "“Zhè jiàn sānbǎi kuài, yě shì hóngsè de.”", "“Chiếc này ba trăm tệ, cũng màu đỏ.”"),
       ],
       [
-        s("阮兰非常喜欢这件红衣服。", "Ruǎn Lán fēicháng xǐhuan zhè jiàn hóng yīfu.", "Lan rất thích chiếc áo đỏ này."),
-        s("她觉得这件最好。", "Tā juéde zhè jiàn zuì hǎo.", "Cô ấy thấy chiếc này đẹp nhất."),
+        s("阮兰非常喜欢这件红色的衣服。", "Ruǎn Lán fēicháng xǐhuan zhè jiàn hóngsè de yīfu.", "Lan rất thích chiếc áo đỏ này."),
+        s("她觉得这件很好看，就买了。", "Tā juéde zhè jiàn hěn hǎokàn, jiù mǎi le.", "Cô ấy thấy chiếc này đẹp, thế là mua luôn."),
       ],
     ],
     questions: [
       { q: "Lan đi làm bằng gì?", options: ["Xe buýt", "Taxi", "Đi bộ", "Máy bay"], answer: 0 },
-      { q: "Vì sao Lan muốn mua áo mới?", options: ["Tối mai cô ấy đi nhảy với bạn", "Mai là sinh nhật cô ấy", "Cô ấy sắp làm ở công ty mới", "Trời rất lạnh"], answer: 0 },
+      { q: "Vì sao Lan muốn mua áo mới?", options: ["Tối mai cô ấy đi hát với bạn", "Mai là sinh nhật cô ấy", "Cô ấy sắp làm ở công ty mới", "Trời rất lạnh"], answer: 0 },
       { q: "Vương Minh thấy chiếc áo nào đẹp hơn?", options: ["Áo đỏ", "Áo trắng", "Áo đen", "Không nói trong truyện"], answer: 0 },
       { q: "Chiếc áo Lan chọn giá bao nhiêu?", options: ["300 tệ", "450 tệ", "350 tệ", "540 tệ"], answer: 0 },
     ],
@@ -178,8 +178,8 @@ export const stories: Story[] = [
     titlePinyin: "Qù Shànghǎi",
     summary: "Vương Minh lần đầu đi máy bay, và mang về một món quà.",
     icon: "飞",
-    afterLesson: "bai-20-qua-tang-loi-chuc",
-    glossary: [LAN, MINH, g("生日", "shēngrì", "sinh nhật", "sinh nhật")],
+    afterLesson: "hsk2-bai-10-sap-thi",
+    glossary: [LAN, MINH, g("上海", "Shànghǎi", "Thượng Hải", "Thượng Hải (thành phố)")],
     paragraphs: [
       [
         s("去年十二月，王明第一次坐飞机去上海旅游。", "Qùnián shí'èr yuè, Wáng Míng dì yī cì zuò fēijī qù Shànghǎi lǚyóu.", "Tháng 12 năm ngoái, Vương Minh lần đầu tiên đi máy bay đến Thượng Hải du lịch."),
@@ -190,7 +190,7 @@ export const stories: Story[] = [
       [
         s("一月五号是阮兰的生日，王明想给她买一个礼物。", "Yī yuè wǔ hào shì Ruǎn Lán de shēngrì, Wáng Míng xiǎng gěi tā mǎi yí ge lǐwù.", "Ngày 5 tháng 1 là sinh nhật Lan, Vương Minh muốn mua cho cô ấy một món quà."),
         s("他在商店找了很长时间。", "Tā zài shāngdiàn zhǎo le hěn cháng shíjiān.", "Cậu ấy tìm trong cửa hàng rất lâu."),
-        s("他觉得这个白手表最好。", "Tā juéde zhège bái shǒubiǎo zuì hǎo.", "Cậu ấy thấy chiếc đồng hồ trắng này là đẹp nhất."),
+        s("他觉得这个白色的手表很好看。", "Tā juéde zhège báisè de shǒubiǎo hěn hǎokàn.", "Cậu ấy thấy chiếc đồng hồ màu trắng này rất đẹp."),
       ],
       [
         s("一月五号，王明送给阮兰这个手表。", "Yī yuè wǔ hào, Wáng Míng sòng gěi Ruǎn Lán zhège shǒubiǎo.", "Ngày 5 tháng 1, Vương Minh tặng Lan chiếc đồng hồ này."),
@@ -218,7 +218,13 @@ export const stories: Story[] = [
     summary: "Lan chuyển nhà và mời đồng nghiệp đến ăn cơm.",
     icon: "门",
     afterLesson: "bai-24-dong-nghiep",
-    glossary: [LAN],
+    glossary: [
+      LAN,
+      // Từ của bài cũ đã bỏ, tạm khai báo đến khi viết HSK 2 chặng 6
+      g("欢迎", "huānyíng", "hoan nghênh", "chào mừng"),
+      g("进", "jìn", "tiến", "vào"),
+      g("着", "zhe", "trước", "(trợ từ: đang, vừa… vừa…)"),
+    ],
     paragraphs: [
       [
         s("阮兰有一个新家。", "Ruǎn Lán yǒu yí ge xīn jiā.", "Nguyễn Lan có một ngôi nhà mới."),

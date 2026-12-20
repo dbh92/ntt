@@ -64,7 +64,7 @@ Bài học là file TypeScript trong `src/content/`:
 
 - `pinyin-course.ts`: 4 bài Pinyin.
 - `hsk1-chang-1.ts`, `hsk1-chang-2.ts`, `hsk1-chang-3.ts`: 15 bài HSK 1 theo chuẩn HSK 3.0 (Chặng 1–3, mỗi chặng 5 bài). Bài số N khớp bài N của giáo trình 《新HSK教程 1》 và có trường `hsk3`.
-- `hsk2-chang-1.ts`: HSK 2 theo chuẩn HSK 3.0, chặng 4 (bài 1–5 của sách HSK 2, số 16–20 trên lộ trình). Các chặng sau viết tiếp vào `hsk2-chang-2.ts`, `hsk2-chang-3.ts`.
+- `hsk2-chang-1.ts`, `hsk2-chang-2.ts`: HSK 2 theo chuẩn HSK 3.0, chặng 4 và 5 (bài 1–10 của sách HSK 2, số 16–25 trên lộ trình). Chặng 6 sẽ viết vào `hsk2-chang-3.ts`. Một chữ có nghĩa thứ hai thì thẻ thứ hai đặt mã riêng (`{ ...w(...), id: "w-过-qua" }`) để không trùng thẻ ôn tập.
 - `hsk2-part1.ts`, `hsk2-part2.ts`, `hsk2-part3.ts`: bài HSK 2 cũ (chuẩn HSK 2.0), hiện sau bài HSK 2 mới với tên "Chặng cũ". `index.ts` tự bỏ những từ đã chuyển sang bài mới; bài còn dưới 4 từ thì bỏ hẳn.
 - `hsk1-part1.ts`, `hsk1-part2.ts`: bài HSK 1 cũ, không còn hiện trên lộ trình (mọi bài đều bị bỏ vì từ đã chuyển hết sang bài mới). Giữ lại đến khi xong HSK 2 rồi xoá.
 
