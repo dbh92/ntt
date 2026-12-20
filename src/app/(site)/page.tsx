@@ -205,7 +205,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-bold tracking-wide text-brand uppercase">Phương pháp</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Gộp điểm mạnh nhất của các app học tiếng Trung hàng đầu</h2>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Nội dung độc quyền, viết riêng cho người Việt</h2>
+            <p className="mt-3 text-lg text-ink-soft">
+              48 bài theo chuẩn HSK 3.0, 9 truyện đọc và đề thi thử dạng mới, đều do Nghiện Tiếng Trung tự biên soạn, có âm Hán Việt cho mọi từ.
+            </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
