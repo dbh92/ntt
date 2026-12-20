@@ -22,6 +22,8 @@ export function loadCharData(char: string) {
 /**
  * Ô chữ Hán: xem hoạt hình thứ tự nét, tập viết có chấm từng nét.
  * Dữ liệu nét lấy từ /hanzi/<chữ>.json (script copy-hanzi-data tạo sẵn).
+ *
+ * `exam`: dùng trong đề thi – không hiện chữ mờ, không gợi ý nét, không có nút; bắt đầu viết ngay.
  */
 export function HanziWriterBox({
   char,
@@ -29,6 +31,7 @@ export function HanziWriterBox({
   autoAnimate = false,
   controls = true,
   onQuizComplete,
+  exam = false,
   className,
 }: {
   char: string;
@@ -36,6 +39,7 @@ export function HanziWriterBox({
   autoAnimate?: boolean;
   controls?: boolean;
   onQuizComplete?: (mistakes: number) => void;
+  exam?: boolean;
   className?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -64,7 +68,8 @@ export function HanziWriterBox({
         width: size,
         height: size,
         padding: Math.round(size * 0.06),
-        showOutline: true,
+        showOutline: !exam,
+        showCharacter: !exam,
         strokeColor: cssVar("--ink", "#1f1a17"),
         radicalColor: cssVar("--brand", "#c8372d"),
         outlineColor: cssVar("--line-strong", "#d9ccb9"),
@@ -73,7 +78,7 @@ export function HanziWriterBox({
         drawingWidth: Math.max(14, size / 14),
         strokeAnimationSpeed: 1.1,
         delayBetweenStrokes: 180,
-        showHintAfterMisses: 2,
+        showHintAfterMisses: exam ? false : 2,
         charDataLoader: (c, onLoad, onError) => {
           loadCharData(c)
             .then(onLoad)
@@ -84,7 +89,16 @@ export function HanziWriterBox({
         },
       });
       writer.current = w;
-      if (autoAnimate) {
+      if (exam) {
+        setMode("quiz");
+        void w.quiz({
+          onMistake: (d) => setMistakes(d.totalMistakes),
+          onComplete: (d) => {
+            setMode("done");
+            onCompleteRef.current?.(d.totalMistakes);
+          },
+        });
+      } else if (autoAnimate) {
         setMode("animating");
         void w.animateCharacter({ onComplete: () => !cancelled && setMode("idle") });
       }
@@ -94,7 +108,7 @@ export function HanziWriterBox({
       cancelled = true;
       writer.current = null;
     };
-  }, [char, size, autoAnimate]);
+  }, [char, size, autoAnimate, exam]);
 
   const animate = useCallback(() => {
     const w = writer.current;
@@ -134,12 +148,18 @@ export function HanziWriterBox({
     <div className={cn("flex flex-col items-center gap-3", className)}>
       <div className="mi-grid relative rounded-2xl border-2 border-brand-muted bg-card" style={{ width: size, height: size }}>
         <div ref={host} className="absolute inset-0 touch-none" />
-        {failed && (
+        {failed && !exam && (
           <div className="absolute inset-0 grid place-items-center font-kai text-[8rem] text-ink-faint" style={{ fontSize: size * 0.6 }}>
             {char}
           </div>
         )}
-        {mode === "done" && (
+        {failed && exam && <div className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-ink-faint">Không tải được dữ liệu nét chữ.</div>}
+        {mode === "done" && exam && (
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 animate-pop rounded-full bg-indigo px-3 py-1 text-xs font-bold whitespace-nowrap text-white shadow-card">
+            Đã viết xong
+          </div>
+        )}
+        {mode === "done" && !exam && (
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 animate-pop rounded-full bg-jade px-3 py-1 text-xs font-bold whitespace-nowrap text-white shadow-card">
             {mistakes === 0 ? "Hoàn hảo! 🎉" : `Xong · ${mistakes} lỗi`}
           </div>
@@ -150,7 +170,7 @@ export function HanziWriterBox({
           </div>
         )}
       </div>
-      {controls && !failed && (
+      {controls && !exam && !failed && (
         <div className="flex items-center gap-2">
           <button type="button" onClick={animate} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-card px-3 text-sm font-semibold hover:bg-paper-2">
             <Play className="size-4 text-brand" /> Xem nét

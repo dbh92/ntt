@@ -254,9 +254,11 @@ export const mockExams = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
     /** "hsk1" | "hsk2" | "hsk3" */
     level: text("level").notNull(),
-    /** Điểm theo thang đề thật: mỗi phần 0–100, tổng 0–200 */
+    /** Điểm theo thang đề thật: mỗi phần 0–100; tổng 0–200 (HSK 1) hoặc 0–300 (HSK 2, 3 có phần Viết) */
     listening: integer("listening").notNull(),
     reading: integer("reading").notNull(),
+    /** Phần Viết: null với đề không có phần này (HSK 1, và lượt thi trước khi có phần Viết) */
+    writing: integer("writing"),
     total: integer("total").notNull(),
     seconds: integer("seconds").notNull(),
     takenAt: timestamp("taken_at").defaultNow().notNull(),

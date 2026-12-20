@@ -140,7 +140,7 @@ export function canAccessExam(level: ExamLevel, u: CurrentUser | null): boolean 
   return levelLessons(level).every((l) => canAccess(l, u));
 }
 
-export type MockExamEntry = { id: string; level: ExamLevel; listening: number; reading: number; total: number; seconds: number; takenAt: string };
+export type MockExamEntry = { id: string; level: ExamLevel; listening: number; reading: number; writing: number | null; total: number; seconds: number; takenAt: string };
 
 /** Các lượt thi thử gần nhất, mới nhất trước */
 export const getMockExams = cache(async (userId: string): Promise<MockExamEntry[]> => {
@@ -151,6 +151,7 @@ export const getMockExams = cache(async (userId: string): Promise<MockExamEntry[
     level: r.level as ExamLevel,
     listening: r.listening,
     reading: r.reading,
+    writing: r.writing,
     total: r.total,
     seconds: r.seconds,
     takenAt: r.takenAt.toISOString(),

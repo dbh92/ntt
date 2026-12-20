@@ -9,7 +9,7 @@ import { sendEmail } from "./email";
 import { sendStreakReminders, setRemindEmail, verifyUnsubscribe, type ReminderResult } from "./reminders";
 import { formatDateVi, formatVnd, vnDay } from "@/lib/dates";
 import { canAccess, canAccessExam, canAccessStory, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
-import { buildMockExam, EXAMS, isExamLevel, scoreExam, sectionSize, type ExamItem, type ExamLevel } from "@/lib/mock-exam";
+import { buildMockExam, EXAMS, isExamLevel, maxScore, scoreExam, sectionSize, type ExamItem, type ExamLevel } from "@/lib/mock-exam";
 import { getLesson, getStory, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
 import { storyXp } from "@/lib/story";
 import { PASS_SCORE, PRACTICE_SIZE } from "@/lib/quiz";
@@ -185,17 +185,18 @@ export async function newMockExam(level: ExamLevel): Promise<Result<{ items: Exa
 }
 
 /**
- * Lưu một lượt thi thử. Điểm tính lại trên máy chủ từ số câu đúng mỗi phần.
- * +1 XP cho mỗi 10 điểm (tối đa 20 XP). Từ trả lời sai được đưa về hàng ôn tập ngay.
+ * Lưu một lượt thi thử. Điểm tính lại trên máy chủ từ số câu đúng mỗi phần (Nghe, Đọc, Viết).
+ * Tối đa 20 XP, tỉ lệ với điểm. Từ trả lời sai được đưa về hàng ôn tập ngay.
  */
 export async function saveMockExam(
   level: ExamLevel,
   listeningCorrect: number,
   readingCorrect: number,
+  writingCorrect: number,
   seconds: number,
   wrongWordIds: string[],
   at?: string,
-): Promise<Result<{ xp: number; listening: number; reading: number; total: number; passed: boolean; best: number }>> {
+): Promise<Result<{ xp: number; listening: number; reading: number; writing: number | null; total: number; passed: boolean; best: number }>> {
   const me = await getCurrentUser();
   const time = studiedAt(at);
   if (!me) return { ok: false, reason: "auth" };
@@ -203,10 +204,12 @@ export async function saveMockExam(
   if (!canAccessExam(level, me)) return { ok: false, reason: "locked" };
   const nL = sectionSize(level, "listening");
   const nR = sectionSize(level, "reading");
+  const nW = sectionSize(level, "writing");
   const okCount = (n: unknown, max: number) => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
-  if (!okCount(listeningCorrect, nL) || !okCount(readingCorrect, nR) || !Array.isArray(wrongWordIds)) return { ok: false, reason: "invalid" };
+  if (!okCount(listeningCorrect, nL) || !okCount(readingCorrect, nR) || !okCount(writingCorrect, nW) || !Array.isArray(wrongWordIds))
+    return { ok: false, reason: "invalid" };
   const secs = Number.isFinite(seconds) ? Math.max(0, Math.min(Math.round(seconds), EXAMS[level].minutes * 60 + 120)) : 0;
-  const score = scoreExam(level, listeningCorrect, readingCorrect);
+  const score = scoreExam(level, { listening: listeningCorrect, reading: readingCorrect, writing: writingCorrect });
 
   const db = await getDb();
   const [{ best }] = await db
@@ -219,12 +222,13 @@ export async function saveMockExam(
     level,
     listening: score.listening,
     reading: score.reading,
+    writing: score.writing,
     total: score.total,
     seconds: secs,
     takenAt: time,
   });
 
-  const ids = [...new Set(wrongWordIds.filter((id) => typeof id === "string" && getWord(id)))].slice(0, nL + nR);
+  const ids = [...new Set(wrongWordIds.filter((id) => typeof id === "string" && getWord(id)))].slice(0, nL + nR + nW);
   if (ids.length > 0) {
     const now = new Date();
     await db
@@ -233,7 +237,7 @@ export async function saveMockExam(
       .where(and(eq(reviewCards.userId, me.id), inArray(reviewCards.wordId, ids), gt(reviewCards.due, now)));
   }
 
-  const xp = Math.round(score.total / 10);
+  const xp = Math.round((score.total / maxScore(level)) * 20);
   await recordActivity(me.id, xp, vnDay(time));
   revalidatePath("/", "layout");
   return { ok: true, xp, ...score, best: Math.max(Number(best), score.total) };

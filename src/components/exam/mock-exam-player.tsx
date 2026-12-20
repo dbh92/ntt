@@ -1,10 +1,30 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpen, Clock, Headphones, ListChecks, RotateCcw, Sparkles, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Clock, Headphones, ListChecks, PenLine, RotateCcw, Sparkles, Undo2, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { EXAM_NUMERAL, EXAMS, MAX_PLAYS, MAX_SCORE, PASS_TOTAL, partResults, scoreExam, type ExamItem, type ExamLevel, type ExamOption, type PartResult } from "@/lib/mock-exam";
+import {
+  EXAM_NUMERAL,
+  EXAMS,
+  isCorrect,
+  MAX_PLAYS,
+  maxScore,
+  partResults,
+  passScore,
+  scoreExam,
+  sectionCorrect,
+  sectionsOf,
+  sectionSize,
+  WRITE_FAILED,
+  WRITE_MAX_MISTAKES,
+  type ExamItem,
+  type ExamLevel,
+  type ExamOption,
+  type ExamPart,
+  type ExamSection,
+  type PartResult,
+} from "@/lib/mock-exam";
 import { speak, stopSpeaking } from "@/lib/audio";
 import { playFx } from "@/lib/fx";
 import { saveOrQueue } from "@/lib/offline";
@@ -14,24 +34,50 @@ import { Button, LinkButton } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/primitives";
 import { Hanzi, Pinyin } from "@/components/chinese/pinyin";
 import { SpeakButton } from "@/components/chinese/speak-button";
+import { HanziWriterBox } from "@/components/chinese/hanzi-writer";
 
 type Prev = { best: number | null; attempts: number };
 type Finished = { items: ExamItem[]; answers: Record<string, string>; seconds: number };
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-/** Gợi ý ôn theo phần làm yếu */
-const PRACTICE_LINK: Record<string, { href: string; label: string }> = {
-  L1: { href: "/nghe-chep", label: "Luyện nghe chép" },
-  L2: { href: "/nghe-chep", label: "Luyện nghe chép" },
-  L3: { href: "/hoc", label: "Nghe lại phần Hội thoại trong bài" },
-  R1: { href: "/on-tap", label: "Ôn flashcard" },
-  R2: { href: "/hoc", label: "Đọc lại phần Hội thoại trong bài" },
-  R3: { href: "/luyen-tap", label: "Luyện tập nhanh" },
+const SECTION: Record<ExamSection, { name: string; Icon: typeof Headphones }> = {
+  listening: { name: "Nghe", Icon: Headphones },
+  reading: { name: "Đọc", Icon: BookOpen },
+  writing: { name: "Viết", Icon: PenLine },
 };
+
+/** Bỏ nhãn người nói A：/B： trước khi đọc to đoạn hội thoại */
+const speakable = (zh: string) => zh.replace(/^[AB][：:]/gm, "").replace(/\n/g, " ");
+
+/** Gợi ý ôn theo phần làm yếu */
+function practiceLink(part: ExamPart): { href: string; label: string } {
+  const listening = part.section === "listening";
+  switch (part.kind) {
+    case "word-meaning":
+      return listening ? { href: "/nghe-chep", label: "Luyện nghe chép" } : { href: "/on-tap", label: "Ôn flashcard" };
+    case "sentence-meaning":
+    case "mention":
+      return listening ? { href: "/nghe-chep", label: "Luyện nghe chép" } : { href: "/hoc", label: "Đọc lại phần Hội thoại trong bài" };
+    case "reply":
+      return { href: "/hoc", label: listening ? "Nghe lại phần Hội thoại trong bài" : "Đọc lại phần Hội thoại trong bài" };
+    case "fill-blank":
+      return { href: "/luyen-tap", label: "Luyện tập nhanh" };
+    case "passage":
+      return { href: "/truyen", label: "Đọc truyện ngắn" };
+    case "pick-char":
+    case "write-char":
+      return { href: "/luyen-viet", label: "Luyện viết chữ" };
+    case "arrange":
+      return { href: "/hoc", label: "Làm lại phần Sắp xếp câu trong bài" };
+  }
+}
 
 export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel; initialItems: ExamItem[]; prev: Prev }) {
   const spec = EXAMS[level];
+  const sections = sectionsOf(level);
+  const max = maxScore(level);
+  const pass = passScore(level);
   const [phase, setPhase] = useState<"intro" | "exam" | "result">("intro");
   const [items, setItems] = useState(initialItems);
   const [attempt, setAttempt] = useState(0);
@@ -45,16 +91,14 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
     setFinished(f);
     setPhase("result");
     window.scrollTo({ top: 0 });
-    const parts = partResults(level, f.items, f.answers);
-    const lc = parts.filter((p) => p.part.section === "listening").reduce((n, p) => n + p.correct, 0);
-    const rc = parts.filter((p) => p.part.section === "reading").reduce((n, p) => n + p.correct, 0);
-    const score = scoreExam(level, lc, rc);
+    const sc = sectionCorrect(level, f.items, f.answers);
+    const score = scoreExam(level, sc);
     playFx(score.passed ? "complete" : "wrong");
-    const wrongWords = f.items.filter((i) => i.wordId && f.answers[i.id] !== i.answerId).map((i) => i.wordId!);
+    const wrongWords = f.items.filter((i) => i.wordId && !isCorrect(i, f.answers)).map((i) => i.wordId!);
     startTransition(async () => {
-      const res = await saveOrQueue("saveMockExam", level, lc, rc, f.seconds, wrongWords);
+      const res = await saveOrQueue("saveMockExam", level, sc.listening, sc.reading, sc.writing, f.seconds, wrongWords);
       if (res.ok) setSaved({ xp: res.xp, best: res.best });
-      else if (res.reason === "queued") setSaved({ xp: Math.round(score.total / 10), best: Math.max(prev.best ?? 0, score.total) });
+      else if (res.reason === "queued") setSaved({ xp: Math.round((score.total / max) * 20), best: Math.max(prev.best ?? 0, score.total) });
     });
   }
 
@@ -74,9 +118,6 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
     });
   }
 
-  const listeningCount = spec.parts.filter((p) => p.section === "listening").reduce((n, p) => n + p.count, 0);
-  const readingCount = spec.parts.filter((p) => p.section === "reading").reduce((n, p) => n + p.count, 0);
-
   return (
     <div className="min-h-dvh">
       {phase !== "exam" && (
@@ -91,7 +132,7 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
       )}
 
       {phase === "intro" && (
-        <main className="mx-auto max-w-xl px-4 pt-6 pb-24 text-center sm:px-6 sm:pt-10">
+        <main className="mx-auto max-w-2xl px-4 pt-6 pb-24 text-center sm:px-6 sm:pt-10">
           <div className="mx-auto grid size-28 -rotate-6 place-items-center rounded-[2rem] border-4 border-indigo bg-card">
             <Hanzi className="text-5xl leading-none font-bold text-indigo">{EXAM_NUMERAL[level]}级</Hanzi>
           </div>
@@ -100,9 +141,9 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
 
           <div className="mt-8 grid grid-cols-3 gap-3">
             {[
-              [String(listeningCount + readingCount), "câu hỏi"],
+              [String(items.length), "câu hỏi"],
               [String(spec.minutes), "phút"],
-              [`${PASS_TOTAL}/${MAX_SCORE}`, "để đạt"],
+              [`${pass}/${max}`, "để đạt"],
             ].map(([v, l]) => (
               <div key={l} className="rounded-3xl border border-line bg-card p-4">
                 <p className="text-2xl font-extrabold">{v}</p>
@@ -111,9 +152,13 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
             ))}
           </div>
 
-          <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
-            <SectionCard icon={<Headphones className="size-5" />} title={`Nghe · ${listeningCount} câu`} parts={spec.parts.filter((p) => p.section === "listening")} />
-            <SectionCard icon={<BookOpen className="size-5" />} title={`Đọc · ${readingCount} câu`} parts={spec.parts.filter((p) => p.section === "reading")} />
+          <div className={cn("mt-6 grid gap-3 text-left", sections.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2")}>
+            {sections.map((s) => {
+              const { name, Icon } = SECTION[s];
+              return (
+                <SectionCard key={s} icon={<Icon className="size-5" />} title={`${name} · ${sectionSize(level, s)} câu`} parts={spec.parts.filter((p) => p.section === s)} />
+              );
+            })}
           </div>
 
           <ul className="mt-4 space-y-2 rounded-3xl border border-line bg-card p-5 text-left text-sm text-ink-soft">
@@ -121,16 +166,22 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
               <Volume2 className="mt-0.5 size-4 shrink-0 text-indigo" /> Mỗi câu nghe được phát tối đa {MAX_PLAYS} lần, như đề thật. Nên dùng tai nghe.
             </li>
             <li className="flex gap-2">
-              <Clock className="mt-0.5 size-4 shrink-0 text-indigo" /> Hết {spec.minutes} phút bài tự nộp. Phần Nghe làm lần lượt; phần Đọc được quay lại sửa đáp án.
+              <Clock className="mt-0.5 size-4 shrink-0 text-indigo" /> Hết {spec.minutes} phút bài tự nộp. Phần Nghe làm lần lượt; từ phần Đọc trở đi được quay lại sửa đáp án.
             </li>
+            {sections.includes("writing") && (
+              <li className="flex gap-2">
+                <PenLine className="mt-0.5 size-4 shrink-0 text-indigo" /> Câu viết chữ: viết bằng ngón tay hoặc chuột theo đúng thứ tự nét, không có chữ mờ. Sai quá {WRITE_MAX_MISTAKES} nét
+                tính là sai.
+              </li>
+            )}
             <li className="flex gap-2">
-              <ListChecks className="mt-0.5 size-4 shrink-0 text-indigo" /> Mỗi phần tính trên 100 điểm, tổng {MAX_SCORE}. Đạt từ {PASS_TOTAL} điểm, giống cách chấm đề HSK thật.
+              <ListChecks className="mt-0.5 size-4 shrink-0 text-indigo" /> Mỗi phần tính trên 100 điểm, tổng {max}. Đạt từ {pass} điểm (60%).
             </li>
           </ul>
 
           {prev.attempts > 0 && (
             <p className="mt-5 text-sm text-ink-soft">
-              Điểm cao nhất của bạn: <b className={(prev.best ?? 0) >= PASS_TOTAL ? "text-jade" : "text-ink"}>{prev.best}/{MAX_SCORE}</b> · {prev.attempts} lần thi
+              Điểm cao nhất của bạn: <b className={(prev.best ?? 0) >= pass ? "text-jade" : "text-ink"}>{prev.best}/{max}</b> · {prev.attempts} lần thi
             </p>
           )}
           <Button size="xl" className="mt-8 w-full sm:w-auto" onClick={() => setPhase("exam")}>
@@ -141,9 +192,7 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
 
       {phase === "exam" && <Exam key={attempt} level={level} items={items} onFinish={finish} />}
 
-      {phase === "result" && finished && (
-        <Result level={level} finished={finished} saved={saved} saving={pending} error={error} onRetry={retry} />
-      )}
+      {phase === "result" && finished && <Result level={level} finished={finished} saved={saved} saving={pending} error={error} onRetry={retry} />}
     </div>
   );
 }
@@ -172,6 +221,10 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
   const spec = EXAMS[level];
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  // Câu sắp xếp: thứ tự các mảnh đã chọn
+  const [orders, setOrders] = useState<Record<string, string[]>>({});
+  // Câu viết: đổi khoá để viết lại từ đầu
+  const [writeKeys, setWriteKeys] = useState<Record<string, number>>({});
   const [plays, setPlays] = useState<Record<string, number>>({});
   const [left, setLeft] = useState(spec.minutes * 60);
   const [confirming, setConfirming] = useState(false);
@@ -179,11 +232,21 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
   const doneRef = useRef(false);
 
   const item = items[index];
-  const firstReading = items.findIndex((i) => i.section === "reading");
-  const inReading = item.section === "reading";
+  const firstFree = items.findIndex((i) => i.section !== "listening");
+  const firstOf = (s: ExamSection) => items.findIndex((i) => i.section === s);
+  const free = item.section !== "listening";
   const part = spec.parts.find((p) => p.id === item.part)!;
   const sectionItems = items.filter((i) => i.section === item.section);
   const posInSection = sectionItems.indexOf(item) + 1;
+
+  const setAnswer = useCallback((id: string, value: string | null) => {
+    setAnswers((a) => {
+      const next = { ...a };
+      if (value === null) delete next[id];
+      else next[id] = value;
+      return next;
+    });
+  }, []);
 
   const submit = useCallback(() => {
     if (doneRef.current) return;
@@ -238,24 +301,39 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
     else setIndex((i) => i + 1);
   }, [isLast]);
 
-  // Phím tắt: 1–4 chọn, Enter sang câu, ← quay lại (phần Đọc)
+  // Phím tắt: 1–4 chọn, Enter sang câu, ← quay lại (từ phần Đọc)
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (confirming) return;
-      if (/^[1-4]$/.test(e.key)) {
+      if (item.type === "choice" && /^[1-4]$/.test(e.key)) {
         const opt = item.options[Number(e.key) - 1];
-        if (opt) setAnswers((a) => ({ ...a, [item.id]: opt.id }));
-      } else if (e.key === "Enter" && (chosen || inReading)) {
+        if (opt) setAnswer(item.id, opt.id);
+      } else if (e.key === "Enter" && (chosen || free)) {
         e.preventDefault();
         goNext();
-      } else if (e.key === "ArrowLeft" && inReading && index > firstReading) setIndex((i) => i - 1);
+      } else if (e.key === "ArrowLeft" && free && index > firstFree) setIndex((i) => i - 1);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [item, chosen, inReading, index, firstReading, goNext, confirming]);
+  }, [item, chosen, free, index, firstFree, goNext, confirming, setAnswer]);
 
   const playsUsed = plays[item.id] ?? 0;
   const unanswered = items.length - answered;
+
+  function arrangeTap(optionId: string) {
+    const current = orders[item.id] ?? [];
+    const next = current.includes(optionId) ? current.filter((x) => x !== optionId) : [...current, optionId];
+    setOrders((o) => ({ ...o, [item.id]: next }));
+    const complete = next.length === item.options.length;
+    setAnswer(item.id, complete ? next.map((x) => item.options.find((o) => o.id === x)!.zh).join("") : null);
+  }
+
+  const banner =
+    index === firstOf("reading")
+      ? "Hết phần Nghe. Bắt đầu phần Đọc: từ đây bạn có thể quay lại sửa đáp án."
+      : index === firstOf("writing")
+        ? "Bắt đầu phần Viết. Bạn vẫn có thể quay lại phần Đọc."
+        : null;
 
   return (
     <div className="min-h-dvh">
@@ -266,7 +344,7 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
           </Link>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">
-              {inReading ? "Phần Đọc" : "Phần Nghe"} · câu {posInSection}/{sectionItems.length}
+              Phần {SECTION[item.section].name} · câu {posInSection}/{sectionItems.length}
             </p>
             <ProgressBar value={((index + 1) / items.length) * 100} tone="jade" className="mt-1 h-1.5" />
           </div>
@@ -283,9 +361,7 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
       </header>
 
       <main className="mx-auto max-w-4xl px-4 pt-6 pb-32 sm:px-6 sm:pt-8">
-        {index === firstReading && (
-          <p className="mb-4 rounded-2xl bg-indigo-soft px-4 py-2.5 text-sm font-semibold text-indigo">Hết phần Nghe. Bắt đầu phần Đọc: từ đây bạn có thể quay lại sửa đáp án.</p>
-        )}
+        {banner && <p className="mb-4 rounded-2xl bg-indigo-soft px-4 py-2.5 text-sm font-semibold text-indigo">{banner}</p>}
         <motion.div key={item.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.2 }} className="rounded-[2rem] border border-line bg-card p-5 shadow-card sm:p-7">
           <p className="text-xs font-bold tracking-wide text-ink-faint uppercase">
             Câu {index + 1} · {part.title}
@@ -308,26 +384,46 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
                 {playsUsed < MAX_PLAYS ? " Bấm loa để nghe lại." : " Hết lượt nghe."}
               </p>
             </div>
-          ) : (
+          ) : item.zh ? (
             <div className="mt-6 rounded-2xl bg-paper-2 px-4 py-4">
-              <Hanzi className={cn("block leading-snug", item.part === "R1" ? "text-5xl" : "text-3xl sm:text-4xl")}>{item.zh}</Hanzi>
-              {item.pinyin && <Pinyin text={item.pinyin} className="mt-1 block text-base" />}
+              <Hanzi className={cn("block leading-snug whitespace-pre-line", item.zh.length <= 3 ? "text-5xl" : "text-2xl sm:text-3xl")}>{item.zh}</Hanzi>
+              {item.pinyin && <Pinyin text={item.pinyin} className="mt-1 block text-base whitespace-pre-line" />}
+            </div>
+          ) : null}
+
+          {item.question && <p className="mt-5 font-bold">★ {item.question}</p>}
+
+          {item.type === "choice" && (
+            <div className={cn("mt-6 grid gap-3", item.options.some((o) => (o.zh && [...o.zh].length > 4) || (o.vi && o.vi.length > 60)) ? "" : "sm:grid-cols-2")}>
+              {item.options.map((o, i) => (
+                <OptionButton key={o.id} option={o} n={i + 1} selected={chosen === o.id} onSelect={() => setAnswer(item.id, o.id)} />
+              ))}
             </div>
           )}
 
-          <div className={cn("mt-6 grid gap-3", item.options.some((o) => o.zh && [...o.zh].length > 4) ? "" : "sm:grid-cols-2")}>
-            {item.options.map((o, i) => (
-              <OptionButton key={o.id} option={o} n={i + 1} selected={chosen === o.id} onSelect={() => setAnswers((a) => ({ ...a, [item.id]: o.id }))} />
-            ))}
-          </div>
+          {item.type === "write" && (
+            <WriteTask
+              key={`${item.id}-${writeKeys[item.id] ?? 0}`}
+              item={item}
+              answer={chosen}
+              onDone={(mistakes) => setAnswer(item.id, mistakes <= WRITE_MAX_MISTAKES ? item.answerId : WRITE_FAILED)}
+              onGiveUp={() => setAnswer(item.id, WRITE_FAILED)}
+              onRestart={() => {
+                setAnswer(item.id, null);
+                setWriteKeys((k) => ({ ...k, [item.id]: (k[item.id] ?? 0) + 1 }));
+              }}
+            />
+          )}
+
+          {item.type === "arrange" && <ArrangeTask item={item} order={orders[item.id] ?? []} onTap={arrangeTap} />}
         </motion.div>
 
-        {inReading && (
+        {free && (
           <div className="mt-6 rounded-3xl border border-line bg-card p-4">
-            <p className="mb-3 text-xs font-bold tracking-wide text-ink-faint uppercase">Phần Đọc · bấm số để chuyển câu</p>
+            <p className="mb-3 text-xs font-bold tracking-wide text-ink-faint uppercase">Phần Đọc{firstOf("writing") >= 0 ? " và Viết" : ""} · bấm số để chuyển câu</p>
             <div className="flex flex-wrap gap-1.5">
-              {items.slice(firstReading).map((it, k) => {
-                const idx = firstReading + k;
+              {items.slice(firstFree).map((it, k) => {
+                const idx = firstFree + k;
                 return (
                   <button
                     key={it.id}
@@ -350,7 +446,7 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
-          {inReading && index > firstReading ? (
+          {free && index > firstFree ? (
             <Button variant="secondary" size="lg" onClick={() => setIndex((i) => i - 1)} aria-label="Câu trước">
               <ArrowLeft />
             </Button>
@@ -358,12 +454,12 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
           <p className="flex-1 text-sm text-ink-faint">
             Đã làm {answered}/{items.length}
           </p>
-          {inReading && !isLast && (
+          {free && !isLast && (
             <Button variant="secondary" size="lg" onClick={() => setConfirming(true)}>
               Nộp bài
             </Button>
           )}
-          <Button size="lg" onClick={goNext} disabled={!chosen && !inReading} className="min-w-32">
+          <Button size="lg" onClick={goNext} disabled={!chosen && !free} className="min-w-32">
             {isLast ? "Nộp bài" : item.section === "listening" && !chosen ? "Chọn đáp án" : "Câu tiếp"} {!isLast && <ArrowRight />}
           </Button>
         </div>
@@ -387,6 +483,78 @@ function Exam({ level, items, onFinish }: { level: ExamLevel; items: ExamItem[];
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Câu viết chữ: viết theo thứ tự nét, không chữ mờ, không gợi ý */
+function WriteTask({
+  item,
+  answer,
+  onDone,
+  onGiveUp,
+  onRestart,
+}: {
+  item: ExamItem;
+  answer: string | undefined;
+  onDone: (mistakes: number) => void;
+  onGiveUp: () => void;
+  onRestart: () => void;
+}) {
+  const gaveUp = answer === WRITE_FAILED;
+  return (
+    <div className="mt-6 flex flex-col items-center gap-4">
+      <p className="text-sm text-ink-soft">
+        Viết chữ đọc là <Pinyin text={item.writePinyin ?? ""} className="text-lg" /> vào ô dưới đây.
+      </p>
+      {answer === undefined ? (
+        <HanziWriterBox char={item.answerId} size={220} exam onQuizComplete={onDone} />
+      ) : (
+        <div className="grid size-[220px] place-items-center rounded-2xl border-2 border-line bg-paper-2 px-6 text-center text-sm font-semibold text-ink-soft">
+          {gaveUp ? "Bạn đã bỏ qua câu này." : "Đã viết xong. Bấm Viết lại nếu muốn làm lại."}
+        </div>
+      )}
+      <div className="flex gap-2">
+        <Button variant="secondary" size="sm" onClick={onRestart}>
+          <RotateCcw /> Viết lại
+        </Button>
+        {answer === undefined && (
+          <Button variant="secondary" size="sm" onClick={onGiveUp}>
+            Không nhớ chữ này
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Câu sắp xếp: bấm lần lượt các mảnh để ghép thành câu */
+function ArrangeTask({ item, order, onTap }: { item: ExamItem; order: string[]; onTap: (id: string) => void }) {
+  const byId = new Map(item.options.map((o) => [o.id, o]));
+  return (
+    <div className="mt-6">
+      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-paper-2 p-3">
+        {order.length === 0 && <span className="text-sm text-ink-faint">Bấm các mảnh bên dưới theo đúng thứ tự.</span>}
+        {order.map((id) => (
+          <button key={id} type="button" onClick={() => onTap(id)} className="rounded-xl border-2 border-brand bg-brand-soft px-3 py-1.5" aria-label={`Bỏ "${byId.get(id)?.zh}"`}>
+            <Hanzi className="text-2xl">{byId.get(id)?.zh}</Hanzi>
+          </button>
+        ))}
+        {order.length > 0 && (
+          <button type="button" onClick={() => onTap(order[order.length - 1])} className="ml-auto grid size-9 place-items-center rounded-lg text-ink-faint hover:bg-card" aria-label="Bỏ mảnh cuối">
+            <Undo2 className="size-4" />
+          </button>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {item.options
+          .filter((o) => !order.includes(o.id))
+          .map((o) => (
+            <button key={o.id} type="button" onClick={() => onTap(o.id)} className="rounded-xl border-2 border-line bg-card px-3 py-1.5 shadow-[0_3px_0_var(--line)] hover:border-line-strong">
+              <Hanzi className="text-2xl">{o.zh}</Hanzi>
+            </button>
+          ))}
+      </div>
     </div>
   );
 }
@@ -436,13 +604,15 @@ function Result({
   error: string | null;
   onRetry: () => void;
 }) {
+  const max = maxScore(level);
+  const pass = passScore(level);
   const parts = partResults(level, finished.items, finished.answers);
-  const correctOf = (section: "listening" | "reading") => parts.filter((p) => p.part.section === section).reduce((n, p) => n + p.correct, 0);
-  const score = scoreExam(level, correctOf("listening"), correctOf("reading"));
+  const score = scoreExam(level, sectionCorrect(level, finished.items, finished.answers));
   const weak = [...parts].filter((p) => p.total > 0 && p.correct / p.total < 0.6).sort((a, b) => a.correct / a.total - b.correct / b.total);
-  const mistakes = finished.items.filter((i) => finished.answers[i.id] !== i.answerId);
+  const mistakes = finished.items.filter((i) => !isCorrect(i, finished.answers));
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? mistakes : mistakes.slice(0, 8);
+  const sections = sectionsOf(level);
 
   return (
     <main className="mx-auto max-w-2xl px-4 pt-6 pb-24 sm:px-6 sm:pt-10">
@@ -459,14 +629,15 @@ function Result({
         <p className="mt-2 text-ink-soft">
           {score.passed
             ? `Với điểm này, nhiều khả năng bạn đỗ ${EXAMS[level].title.replace("Thi thử ", "")} thật.`
-            : `Cần ${PASS_TOTAL}/${MAX_SCORE} điểm để đạt. Xem các phần còn yếu bên dưới.`}
+            : `Cần ${pass}/${max} điểm để đạt. Xem các phần còn yếu bên dưới.`}
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-3 gap-3">
-        <ScoreTile label="Tổng" value={`${score.total}`} sub={`/${MAX_SCORE}`} strong tone={score.passed ? "jade" : "gold"} />
-        <ScoreTile label="Nghe" value={`${score.listening}`} sub="/100" />
-        <ScoreTile label="Đọc" value={`${score.reading}`} sub="/100" />
+      <div className={cn("mt-8 grid gap-3", sections.length === 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3")}>
+        <ScoreTile label="Tổng" value={`${score.total}`} sub={`/${max}`} strong tone={score.passed ? "jade" : "gold"} />
+        {sections.map((s) => (
+          <ScoreTile key={s} label={SECTION[s].name} value={`${score[s] ?? 0}`} sub="/100" />
+        ))}
       </div>
       <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-ink-soft">
         <span className="flex items-center gap-1">
@@ -490,14 +661,17 @@ function Result({
           <div className="mt-5 rounded-2xl bg-paper-2 p-4 text-sm">
             <p className="font-bold">Nên ôn thêm</p>
             <ul className="mt-2 space-y-1.5">
-              {weak.slice(0, 3).map((p) => (
-                <li key={p.part.id}>
-                  <span className="text-ink-soft">{p.part.title}:</span>{" "}
-                  <Link href={PRACTICE_LINK[p.part.id].href} className="font-semibold text-brand hover:underline">
-                    {PRACTICE_LINK[p.part.id].label}
-                  </Link>
-                </li>
-              ))}
+              {weak.slice(0, 3).map((p) => {
+                const link = practiceLink(p.part);
+                return (
+                  <li key={p.part.id}>
+                    <span className="text-ink-soft">{p.part.title}:</span>{" "}
+                    <Link href={link.href} className="font-semibold text-brand hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
@@ -547,11 +721,12 @@ function ScoreTile({ label, value, sub, strong, tone }: { label: string; value: 
 
 function PartRow({ p }: { p: PartResult }) {
   const pct = p.total ? (p.correct / p.total) * 100 : 0;
+  const { Icon } = SECTION[p.part.section];
   return (
     <li>
       <div className="flex items-center justify-between gap-3 text-sm">
         <span className="flex items-center gap-2">
-          {p.part.section === "listening" ? <Headphones className="size-4 text-indigo" /> : <BookOpen className="size-4 text-indigo" />}
+          <Icon className="size-4 text-indigo" />
           {p.part.instruction}
         </span>
         <span className="shrink-0 font-bold tabular-nums">
@@ -564,21 +739,31 @@ function PartRow({ p }: { p: PartResult }) {
 }
 
 function MistakeRow({ item, chosen, index }: { item: ExamItem; chosen: string | undefined; index: number }) {
-  const picked = item.options.find((o) => o.id === chosen);
-  const right = item.options.find((o) => o.id === item.answerId)!;
   const label = (o: ExamOption) => o.zh ?? o.vi;
+  let right: string;
+  let picked: string | undefined;
+  if (item.type === "write") {
+    right = `${item.answerId} (${item.writePinyin})`;
+    picked = chosen === WRITE_FAILED ? "viết chưa đúng hoặc bỏ qua" : undefined;
+  } else if (item.type === "arrange") {
+    right = item.answerId;
+    picked = chosen;
+  } else {
+    right = label(item.options.find((o) => o.id === item.answerId)!) ?? "";
+    const o = item.options.find((x) => x.id === chosen);
+    picked = o ? label(o) : undefined;
+  }
   return (
     <li className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-      <SpeakButton text={item.reveal.zh} size="sm" />
+      <SpeakButton text={speakable(item.reveal.zh)} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold text-ink-faint">Câu {index}</p>
-        <Hanzi className="text-xl">{item.reveal.zh}</Hanzi>
-        <p className="text-sm">
-          {item.reveal.pinyin && <Pinyin text={item.reveal.pinyin} />} {item.reveal.vi && <span className="text-ink-soft">· {item.reveal.vi}</span>}
-        </p>
+        <Hanzi className="block text-xl whitespace-pre-line">{item.reveal.zh}</Hanzi>
+        {item.reveal.pinyin && <Pinyin text={item.reveal.pinyin} className="block text-sm whitespace-pre-line" />}
+        {item.reveal.vi && <p className="text-sm whitespace-pre-line text-ink-soft">{item.reveal.vi}</p>}
         <p className="mt-1 text-sm">
-          <span className="text-jade">Đáp án: {label(right)}</span>
-          {picked ? <span className="text-brand"> · Bạn chọn: {label(picked)}</span> : <span className="text-ink-faint"> · Bạn chưa trả lời</span>}
+          <span className="text-jade">Đáp án: {right}</span>
+          {picked ? <span className="text-brand"> · Bạn {item.type === "write" ? "" : "chọn: "}{picked}</span> : <span className="text-ink-faint"> · Bạn chưa trả lời</span>}
         </p>
       </div>
     </li>

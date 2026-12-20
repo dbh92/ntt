@@ -37,7 +37,7 @@ export default function LearnPage() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-extrabold">Thi thử HSK 1, HSK 2 và HSK 3</p>
-          <p className="text-sm text-ink-soft">Đề theo cấu trúc thật: Nghe và Đọc, chấm trên 200 điểm, chỉ ra phần còn yếu.</p>
+          <p className="text-sm text-ink-soft">Đề theo dạng HSK 3.0: Nghe, Đọc và Viết, chấm như đề thật, chỉ ra phần còn yếu.</p>
         </div>
         <LinkButton href="/thi-thu" variant="secondary">
           Xem đề thi <ArrowRight />

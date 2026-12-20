@@ -26,10 +26,10 @@ type Args = {
   savePractice: [correct: number, wrongWordIds: string[], kind?: "quiz" | "dictation"];
   saveToneDrill: [correct: number, mode?: "single" | "pair"];
   reviewWord: [wordId: string, grade: Grade];
-  saveMockExam: [level: ExamLevel, listeningCorrect: number, readingCorrect: number, seconds: number, wrongWordIds: string[]];
+  saveMockExam: [level: ExamLevel, listeningCorrect: number, readingCorrect: number, writingCorrect: number, seconds: number, wrongWordIds: string[]];
   saveStory: [slug: string, correct: number];
 };
-const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2, saveMockExam: 5, saveStory: 2 };
+const ARITY: Record<Name, number> = { saveLessonStep: 3, saveUnitTest: 2, savePractice: 3, saveToneDrill: 2, reviewWord: 2, saveMockExam: 6, saveStory: 2 };
 
 export type Queued = { ok: false; reason: "queued" };
 type Job = { id: string; name: Name; args: unknown[]; at: string; tries?: number };

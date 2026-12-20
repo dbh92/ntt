@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Crown, Headphones, Lock } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Headphones, Lock, PenLine } from "lucide-react";
 import { Suspense } from "react";
-import { EXAM_LEVELS, EXAM_NUMERAL, EXAMS, MAX_SCORE, PASS_TOTAL, sectionSize, type ExamLevel } from "@/lib/mock-exam";
+import { EXAM_LEVELS, EXAM_NUMERAL, EXAMS, maxScore, passScore, sectionSize, type ExamLevel } from "@/lib/mock-exam";
 import { formatDateVi } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { canAccessExam, getCurrentUser, getMockExams, type MockExamEntry } from "@/server/data";
@@ -12,7 +12,7 @@ import { Hanzi } from "@/components/chinese/pinyin";
 
 export const metadata: Metadata = {
   title: "Thi thử HSK",
-  description: "Đề thi thử HSK 1, HSK 2 và HSK 3 theo cấu trúc đề thật: phần Nghe và Đọc, chấm trên thang 200 điểm, có phân tích phần còn yếu.",
+  description: "Đề thi thử HSK 1, HSK 2 và HSK 3 theo dạng đề HSK 3.0: Nghe, Đọc và Viết (HSK 2, 3), mỗi phần 100 điểm, có phân tích phần còn yếu.",
 };
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -23,7 +23,7 @@ export default function MockExamsPage() {
       <PageHeader
         eyebrow="Kiểm tra trình độ"
         title="Thi thử HSK"
-        desc={`Đề theo cấu trúc HSK thật: phần Nghe và phần Đọc, mỗi phần 100 điểm, đạt từ ${PASS_TOTAL}/${MAX_SCORE}. Mỗi lần thi là một đề mới.`}
+        desc="Đề theo dạng đề HSK 3.0: Nghe, Đọc, và Viết từ HSK 2. Mỗi phần 100 điểm, đạt từ 60% tổng điểm. Mỗi lần thi là một đề mới."
       />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {EXAM_LEVELS.map((level) => (
@@ -36,8 +36,9 @@ export default function MockExamsPage() {
         <History />
       </Suspense>
       <p className="mt-8 text-sm text-ink-faint">
-        Đề được tạo tự động từ từ vựng, hội thoại và câu ví dụ trong các bài của cấp đó. Đề HSK thật có câu hỏi bằng tranh; ở đây các câu đó được thay bằng dạng chọn
-        nghĩa tương đương. Đề HSK 3 thật còn 10 câu Viết; bản thi thử chưa có phần này.
+        Đề được tạo tự động từ từ vựng, hội thoại và câu ví dụ trong các bài của cấp đó, theo số phần và số câu của đề mẫu trong sách 《新HSK教程》. Câu hỏi bằng tranh
+        được thay bằng dạng chọn nghĩa; câu “điền bộ kiện” (HSK 2) thay bằng chọn chữ còn thiếu; câu “nhìn tranh đặt câu” (HSK 3) thay bằng sắp xếp câu. Câu viết chữ
+        được viết trực tiếp trên màn hình theo thứ tự nét.
       </p>
     </>
   );
@@ -57,18 +58,19 @@ function ExamCardView({ level, state }: { level: ExamLevel; state: CardState }) 
   const spec = EXAMS[level];
   const nL = sectionSize(level, "listening");
   const nR = sectionSize(level, "reading");
+  const nW = sectionSize(level, "writing");
   return (
     <Card className="relative overflow-hidden p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-2xl font-extrabold">{spec.title.replace("Thi thử ", "")}</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            {nL + nR} câu · {spec.minutes} phút
+            {nL + nR + nW} câu · {spec.minutes} phút
           </p>
         </div>
         {state.kind === "open" && state.best !== null && (
-          <Badge tone={state.best >= PASS_TOTAL ? "jade" : "gold"}>
-            Cao nhất {state.best}/{MAX_SCORE}
+          <Badge tone={state.best >= passScore(level) ? "jade" : "gold"}>
+            Cao nhất {state.best}/{maxScore(level)}
           </Badge>
         )}
         {state.kind === "locked" && (
@@ -84,6 +86,11 @@ function ExamCardView({ level, state }: { level: ExamLevel; state: CardState }) 
         <li className="flex items-center gap-2">
           <BookOpen className="size-4 text-indigo" /> Đọc: {nR} câu
         </li>
+        {nW > 0 && (
+          <li className="flex items-center gap-2">
+            <PenLine className="size-4 text-indigo" /> Viết: {nW} câu
+          </li>
+        )}
       </ul>
       <div className="mt-6">
         {state.kind === "loading" ? (
@@ -104,6 +111,9 @@ function ExamCardView({ level, state }: { level: ExamLevel; state: CardState }) 
   );
 }
 
+/** Điểm đạt của một lượt thi: lượt thi trước khi có phần Viết chấm trên 200 điểm */
+const rowPass = (r: MockExamEntry) => (r.writing === null ? 120 : passScore(r.level));
+
 async function History() {
   const me = await getCurrentUser();
   if (!me) return null;
@@ -112,13 +122,14 @@ async function History() {
   return (
     <Card className="mt-6 overflow-x-auto p-5">
       <h2 className="font-extrabold">Lịch sử thi thử</h2>
-      <table className="mt-3 w-full min-w-[28rem] text-sm">
+      <table className="mt-3 w-full min-w-[32rem] text-sm">
         <thead>
           <tr className="text-left text-xs text-ink-faint uppercase">
             <th className="py-2 font-semibold">Ngày</th>
             <th className="py-2 font-semibold">Đề</th>
             <th className="py-2 text-right font-semibold">Nghe</th>
             <th className="py-2 text-right font-semibold">Đọc</th>
+            <th className="py-2 text-right font-semibold">Viết</th>
             <th className="py-2 text-right font-semibold">Tổng</th>
             <th className="py-2 text-right font-semibold">Thời gian</th>
           </tr>
@@ -130,7 +141,8 @@ async function History() {
               <td className="py-2">{EXAMS[r.level]?.title.replace("Thi thử ", "") ?? r.level}</td>
               <td className="py-2 text-right tabular-nums">{r.listening}</td>
               <td className="py-2 text-right tabular-nums">{r.reading}</td>
-              <td className={cn("py-2 text-right font-bold tabular-nums", r.total >= PASS_TOTAL ? "text-jade" : "text-ink")}>{r.total}</td>
+              <td className="py-2 text-right tabular-nums">{r.writing ?? "–"}</td>
+              <td className={cn("py-2 text-right font-bold tabular-nums", r.total >= rowPass(r) ? "text-jade" : "text-ink")}>{r.total}</td>
               <td className="py-2 text-right text-ink-soft tabular-nums">{fmtTime(r.seconds)}</td>
             </tr>
           ))}
