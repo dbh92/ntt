@@ -22,14 +22,14 @@ export const stories: Story[] = [
     titlePinyin: "Rènshi nǐ hěn gāoxìng",
     summary: "Lan làm quen với một bạn học mới đến từ Trung Quốc.",
     icon: "友",
-    afterLesson: "bai-3-ten-ban-la-gi",
-    glossary: [LAN, MINH, g("王", "Wáng", "Vương", "họ Vương")],
+    afterLesson: "bai-3-quoc-tich",
+    glossary: [LAN, MINH],
     paragraphs: [
       [s("我叫阮兰。", "Wǒ jiào Ruǎn Lán.", "Tôi tên là Nguyễn Lan."), s("我是越南人，是学生。", "Wǒ shì Yuènán rén, shì xuésheng.", "Tôi là người Việt Nam, là sinh viên.")],
       [
         s("“你好！你叫什么名字？”", "“Nǐ hǎo! Nǐ jiào shénme míngzi?”", "“Chào bạn! Bạn tên là gì?”"),
-        s("“我叫阮兰。你呢？”", "“Wǒ jiào Ruǎn Lán. Nǐ ne?”", "“Mình tên là Nguyễn Lan. Còn bạn?”"),
-        s("“我姓王，叫王明。”", "“Wǒ xìng Wáng, jiào Wáng Míng.”", "“Mình họ Vương, tên là Vương Minh.”"),
+        s("“我叫阮兰。你叫什么名字？”", "“Wǒ jiào Ruǎn Lán. Nǐ jiào shénme míngzi?”", "“Mình tên là Nguyễn Lan. Bạn tên là gì?”"),
+        s("“我叫王明。”", "“Wǒ jiào Wáng Míng.”", "“Mình tên là Vương Minh.”"),
         s("“你是哪国人？”", "“Nǐ shì nǎ guó rén?”", "“Bạn là người nước nào?”"),
         s("“我是中国人。你是中国人吗？”", "“Wǒ shì Zhōngguó rén. Nǐ shì Zhōngguó rén ma?”", "“Mình là người Trung Quốc. Bạn là người Trung Quốc à?”"),
         s("“不是，我是越南人。”", "“Bú shì, wǒ shì Yuènán rén.”", "“Không phải, mình là người Việt Nam.”"),
@@ -37,8 +37,8 @@ export const stories: Story[] = [
         s("“我也很高兴！”", "“Wǒ yě hěn gāoxìng!”", "“Mình cũng rất vui!”"),
       ],
       [
-        s("王明是中国人，他也是学生。", "Wáng Míng shì Zhōngguó rén, tā yě shì xuésheng.", "Vương Minh là người Trung Quốc, cậu ấy cũng là sinh viên."),
-        s("他是我同学，也是我朋友。", "Tā shì wǒ tóngxué, yě shì wǒ péngyou.", "Cậu ấy là bạn cùng lớp, cũng là bạn của tôi."),
+        s("王明是中国人，也是学生。", "Wáng Míng shì Zhōngguó rén, yě shì xuésheng.", "Vương Minh là người Trung Quốc, cũng là sinh viên."),
+        s("我们是同学。", "Wǒmen shì tóngxué.", "Chúng tôi là bạn cùng lớp."),
       ],
     ],
     questions: [
@@ -135,7 +135,7 @@ export const stories: Story[] = [
     summary: "Lan cần một chiếc áo mới để đi nhảy, Vương Minh đi chọn cùng.",
     icon: "红",
     afterLesson: "bai-16-quan-ao-mau-sac",
-    glossary: [LAN, MINH, g("每天", "měi tiān", "mỗi thiên", "mỗi ngày")],
+    glossary: [LAN, MINH, g("每天", "měi tiān", "mỗi thiên", "mỗi ngày"), g("朋友", "péngyou", "bằng hữu", "bạn bè")],
     paragraphs: [
       [
         s("阮兰在一个公司工作。", "Ruǎn Lán zài yí ge gōngsī gōngzuò.", "Nguyễn Lan làm việc ở một công ty."),

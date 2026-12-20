@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BookA, CalendarClock, Layers, Zap, Ear, AudioLines, GraduationCap } from "lucide-react";
 import { Suspense } from "react";
-import { getLesson, getWord, lessonLabel } from "@/content";
+import { getWord, hskLessons, lessonLabel } from "@/content";
 import { canAccess, getCurrentUser, getDueCards, getNextDue, getStats } from "@/server/data";
 import { GuestPrompt, PageHeader } from "@/components/app/guest-prompt";
 import { ReviewSession, type ReviewItem } from "@/components/review/review-session";
@@ -75,7 +75,7 @@ async function ReviewGate() {
           <>
             <h2 className="mt-5 text-2xl font-extrabold">Chưa có thẻ nào</h2>
             <p className="mt-2 text-ink-soft">Học phần Từ vựng của một bài HSK, các từ sẽ tự vào bộ thẻ ôn tập.</p>
-            <LinkButton href={`/hoc/${getLesson("bai-1-xin-chao")?.slug ?? ""}`} size="lg" className="mt-6">
+            <LinkButton href={`/hoc/${hskLessons[0].slug}`} size="lg" className="mt-6">
               <Layers /> Học Bài 1
             </LinkButton>
           </>

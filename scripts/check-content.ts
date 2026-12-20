@@ -6,10 +6,12 @@
  *  - số âm Hán Việt ≠ số chữ Hán
  *  - mảnh bài sắp xếp câu không khớp câu gốc
  *  - truyện đọc: chữ chưa học đến bài của truyện, từ mới khai báo thừa, đáp án câu hỏi sai vị trí
+ *  - bài theo chuẩn HSK 3.0 (trường `hsk3`): thiếu thẻ từ chuẩn, dạy từ sớm, câu dùng chữ chưa học
  * Chạy: npm run content:check
  */
 import { pinyin as toPinyin } from "pinyin-pro";
 import { allLessons, allStories, getLesson, readyStory } from "../src/content";
+import { HSK3 } from "./data/hsk3";
 import { splitWord, stripTones, syllablesOf } from "../src/lib/pinyin";
 import { unknownChars } from "../src/lib/story";
 
@@ -63,7 +65,7 @@ for (const lesson of allLessons) {
     const hv = word.hanViet.trim().split(/\s+/);
     if (hv.length !== hanChars(word.hanzi).length) err(`từ ${word.hanzi}: Hán Việt "${word.hanViet}" không khớp số chữ`);
     if (word.example) checkLine(`ví dụ ${word.hanzi}`, word.example.zh, word.example.pinyin);
-    if (!splitWord(word.pinyin.replace(/\s+/g, ""))) err(`từ ${word.hanzi}: không tách được pinyin "${word.pinyin}"`);
+    if (!word.pinyin.split(/[\s'’]+/).every((p) => splitWord(p))) err(`từ ${word.hanzi}: không tách được pinyin "${word.pinyin}"`);
   }
   lesson.dialogues.forEach((d) => d.lines.forEach((ln, i) => checkLine(`hội thoại "${d.title}" câu ${i + 1}`, ln.zh, ln.pinyin)));
   lesson.grammar.forEach((g) => g.examples.forEach((e, i) => checkLine(`ngữ pháp "${g.title}" ví dụ ${i + 1}`, e.zh, e.pinyin)));
@@ -104,6 +106,56 @@ for (const story of allStories) {
     if (new Set(q.options).size !== q.options.length) err(`câu hỏi ${i + 1}: có lựa chọn trùng nhau`);
   });
   if (story.questions.length < 2) warn(`chỉ có ${story.questions.length} câu hỏi đọc hiểu`);
+}
+
+/* ------------------------------ Chuẩn HSK 3.0 ------------------------------ */
+// Bài có trường `hsk3`: đủ thẻ cho từ chuẩn của bài, không dạy sớm từ bài sau, câu chỉ dùng chữ đã học.
+const CAST = ["阮兰", "王明", "李老师"]; // nhân vật xuyên suốt khoá học
+const EXTRA_WORDS = new Set(["越南"]); // từ ngoài chuẩn nhưng cần cho người Việt
+const learned = new Set(CAST.flatMap(hanChars));
+const levelsBelow = (level: 1 | 2) => ([1, 2] as const).filter((x) => x < level);
+for (const lesson of allLessons) {
+  if (lesson.kind !== "hsk") continue;
+  for (const w of lesson.words) hanChars(w.hanzi).forEach((ch) => learned.add(ch));
+  const tag = lesson.hsk3;
+  if (!tag) continue;
+  console.log(`• ${lesson.slug} ↔ chuẩn HSK ${tag.level} bài ${tag.lesson}`);
+  const std = HSK3[tag.level];
+  const earlier = new Set(levelsBelow(tag.level).flatMap((lv) => HSK3[lv].words.map((x) => x.hanzi)));
+  const firstLesson = new Map(std.words.map((x) => [x.hanzi, x.lessons[0]]));
+  const cards = new Set(lesson.words.map((w) => w.hanzi));
+  for (const sw of std.words)
+    if (!sw.beyond && sw.lessons[0] === tag.lesson && !earlier.has(sw.hanzi) && !cards.has(sw.hanzi)) err(`thiếu thẻ cho từ chuẩn ${sw.hanzi}`);
+  const names = [...levelsBelow(tag.level).flatMap((lv) => HSK3[lv].names), ...std.names.filter((n) => n.lesson <= tag.lesson)];
+  for (const n of names) hanChars(n.hanzi).forEach((ch) => learned.add(ch));
+  for (const w of lesson.words) {
+    const first = firstLesson.get(w.hanzi);
+    if (first === undefined) {
+      if (!earlier.has(w.hanzi) && !EXTRA_WORDS.has(w.hanzi) && !names.some((n) => n.hanzi === w.hanzi))
+        warn(`từ ${w.hanzi} không có trong chuẩn HSK ${tag.level}`);
+    } else if (first > tag.lesson) warn(`từ ${w.hanzi} thuộc bài ${first} của chuẩn, đang dạy sớm`);
+  }
+  const texts: [string, string][] = [
+    ...lesson.dialogues.flatMap((d) => d.lines.map((ln, i): [string, string] => [`hội thoại "${d.title}" câu ${i + 1}`, ln.zh])),
+    ...lesson.words.flatMap((w): [string, string][] => (w.example ? [[`ví dụ ${w.hanzi}`, w.example.zh]] : [])),
+    ...lesson.grammar.flatMap((g) => g.examples.map((e, i): [string, string] => [`ngữ pháp "${g.title}" ví dụ ${i + 1}`, e.zh])),
+    ...lesson.arrange.map((a): [string, string] => [`sắp xếp "${a.vi}"`, a.tokens.join("")]),
+  ];
+  for (const [where, zh] of texts) {
+    const unknown = [...new Set(hanChars(zh).filter((ch) => !learned.has(ch)))];
+    if (unknown.length) err(`${where}: chữ chưa học ${unknown.join(" ")} – "${zh}"`);
+  }
+}
+for (const level of [1, 2] as const) {
+  const placed = new Set(
+    allLessons.flatMap((l) => {
+      const tag = l.kind === "hsk" ? l.hsk3 : undefined;
+      return l.kind === "hsk" && tag?.level === level ? l.words.map((w) => `${w.hanzi}@${tag.lesson}`) : [];
+    }),
+  );
+  const std = HSK3[level].words.filter((x) => !x.beyond);
+  const done = std.filter((x) => placed.has(`${x.hanzi}@${x.lessons[0]}`)).length;
+  if (placed.size) console.log(`\nChuẩn HSK ${level} (3.0): ${done}/${std.length} từ đã có thẻ đúng bài`);
 }
 
 console.log(`\n${errors} lỗi, ${warnings} cảnh báo`);

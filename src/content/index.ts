@@ -1,3 +1,4 @@
+import { hsk1Chang1 } from "./hsk1-chang-1";
 import { hsk1Part1 } from "./hsk1-part1";
 import { hsk1Part2 } from "./hsk1-part2";
 import { hsk2Part1 } from "./hsk2-part1";
@@ -13,17 +14,41 @@ export * from "./types";
 /** Số bài HSK miễn phí (khoá Pinyin luôn miễn phí). Đổi ở đây là đổi toàn site. */
 export const FREE_HSK_LESSONS = 3;
 
-const hsk1 = [...hsk1Part1, ...hsk1Part2];
-const hsk2 = [...hsk2Part1, ...hsk2Part2, ...hsk2Part3];
+/*
+ * Đang chuyển HSK 1 sang chuẩn HSK 3.0 (docs/hsk-3.0/ke-hoach-hsk1.md).
+ * Bài mới (hsk1-chang-*.ts) đứng trước. Bài cũ tạm giữ nhưng bỏ những từ đã chuyển sang bài mới;
+ * bài cũ còn dưới 4 từ thì bỏ hẳn. Xoá phần "bài cũ" khi đã làm xong HSK 1 và HSK 2 theo chuẩn mới.
+ */
+const hsk1New = [...hsk1Chang1];
+const moved = new Set(hsk1New.flatMap((l) => l.words.map((w) => w.id)));
+const trimmed = (lessons: HskLesson[]) =>
+  lessons.map((l) => ({ ...l, words: l.words.filter((w) => !moved.has(w.id)) })).filter((l) => l.words.length >= 4);
+
+const oldUnits: Omit<Unit, "lessons">[] = [
+  { id: "hsk1-cu-1", level: "HSK 1", title: "Chặng cũ · Làm quen", subtitle: "Bài cũ, đang chuyển sang chuẩn HSK 3.0", color: "gold" },
+  { id: "hsk1-cu-2", level: "HSK 1", title: "Chặng cũ · Con số & thời gian", subtitle: "Bài cũ, đang chuyển sang chuẩn HSK 3.0", color: "indigo" },
+  { id: "hsk1-cu-3", level: "HSK 1", title: "Chặng cũ · Cuộc sống hằng ngày", subtitle: "Bài cũ, đang chuyển sang chuẩn HSK 3.0", color: "vermilion" },
+  { id: "hsk2-1", level: "HSK 2", title: "Chặng 4 · Nhịp sống", subtitle: "Thói quen, thể thao, hỏi đường, mua sắm", color: "vermilion" },
+  { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Kết nối", subtitle: "Sức khoẻ, hẹn gặp, du lịch, quà tặng", color: "jade" },
+  { id: "hsk2-3", level: "HSK 2", title: "Chặng 6 · Hoà nhập", subtitle: "Nhà hàng, trường lớp, nhà mới, công sở", color: "gold" },
+];
+const oldLessons = [...hsk1Part1, ...hsk1Part2, ...hsk2Part1, ...hsk2Part2, ...hsk2Part3];
+const legacyUnits: Unit[] = oldUnits
+  .map((u, i) => ({ ...u, lessons: trimmed(oldLessons.slice(i * 4, i * 4 + 4)) }))
+  .filter((u) => u.lessons.length > 0);
+
+// Đánh số lại bài cũ nối tiếp bài mới
+let n = hsk1New.length;
+for (const u of legacyUnits) u.lessons = (u.lessons as HskLesson[]).map((l) => ({ ...l, number: ++n }));
+
+const legacyHsk1 = legacyUnits.filter((u) => u.id.startsWith("hsk1")).flatMap((u) => u.lessons as HskLesson[]);
+const hsk1 = [...hsk1New, ...legacyHsk1];
+const hsk2 = legacyUnits.filter((u) => u.id.startsWith("hsk2")).flatMap((u) => u.lessons as HskLesson[]);
 
 export const units: Unit[] = [
   { id: "pinyin", level: "Khởi động", title: "Nhập môn Pinyin", subtitle: "Phát âm chuẩn ngay từ đầu", color: "vermilion", lessons: pinyinLessons },
-  { id: "hsk1-1", level: "HSK 1", title: "Chặng 1 · Làm quen", subtitle: "Chào hỏi, giới thiệu bản thân", color: "jade", lessons: hsk1.slice(0, 4) },
-  { id: "hsk1-2", level: "HSK 1", title: "Chặng 2 · Con số & thời gian", subtitle: "Tuổi, gia đình, ngày giờ", color: "gold", lessons: hsk1.slice(4, 8) },
-  { id: "hsk1-3", level: "HSK 1", title: "Chặng 3 · Cuộc sống hằng ngày", subtitle: "Ăn uống, mua sắm, đi lại", color: "indigo", lessons: hsk1.slice(8, 12) },
-  { id: "hsk2-1", level: "HSK 2", title: "Chặng 4 · Nhịp sống", subtitle: "Thói quen, thể thao, hỏi đường, mua sắm", color: "vermilion", lessons: hsk2.slice(0, 4) },
-  { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Kết nối", subtitle: "Sức khoẻ, hẹn gặp, du lịch, quà tặng", color: "jade", lessons: hsk2.slice(4, 8) },
-  { id: "hsk2-3", level: "HSK 2", title: "Chặng 6 · Hoà nhập", subtitle: "Nhà hàng, trường lớp, nhà mới, công sở", color: "gold", lessons: hsk2.slice(8, 12) },
+  { id: "hsk1-1", level: "HSK 1", title: "Chặng 1 · Làm quen", subtitle: "Chào hỏi, tên tuổi, quốc tịch, gia đình, ngày nghỉ", color: "jade", lessons: hsk1New.slice(0, 5) },
+  ...legacyUnits,
 ];
 
 export const allLessons: Lesson[] = units.flatMap((u) => u.lessons);
