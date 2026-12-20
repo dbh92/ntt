@@ -488,7 +488,7 @@ export const hsk3Chang1: HskLesson[] = [
     titleZh: "我们搬家了",
     titlePinyin: "Wǒmen bānjiā le",
     description: "Tìm nhà, chuyển nhà, đi ngân hàng: khen “khá…” với 挺……的, nói mức độ với 累坏了 / 好多了, phân biệt 就 (sớm, nhanh) và 才 (muộn, chậm).",
-    goals: ["Khen nhẹ: 挺好的, 挺大的", "Nói mức độ: 累坏了, 热得很", "就 hay 才: 九点就开门 / 九点才开门"],
+    goals: ["Khen nhẹ: 挺好的, 挺大的", "Nói mức độ: 累坏了, 饿坏了, 好多了", "就 hay 才: 九点就开门 / 九点才开门"],
     icon: "搬",
     words: [
       w("听说", "tīngshuō", "thính thuyết", "nghe nói", {
@@ -666,13 +666,13 @@ export const hsk3Chang1: HskLesson[] = [
         ],
       },
       {
-        title: "Bổ ngữ mức độ (1): mệt rã rời, nóng lắm, đỡ nhiều rồi",
-        pattern: "Tính từ / Động từ tâm lý + 得很 / 坏了 / 多了",
+        title: "Bổ ngữ mức độ (1): mệt rã rời, đói lả, đỡ nhiều rồi",
+        pattern: "Tính từ / Động từ tâm lý + 坏了 / 多了",
         explanation:
-          "Đặt sau tính từ để nói mức độ rất cao: 热得很 (nóng lắm), 累坏了 (mệt rã rời), 饿坏了 (đói lả). 多了 khi so với trước: 我好多了 (tôi đỡ nhiều rồi). Còn có 极了 (cực kỳ): 好极了.",
-        compareVi: "Giống “… lắm”, “… rã rời”, “… hơn nhiều rồi” đứng sau tính từ trong tiếng Việt.",
+          "Đặt ngay sau tính từ để nói mức độ rất cao. 坏了 dùng cho cảm giác khó chịu hoặc cảm xúc mạnh: 累坏了 (mệt rã rời), 饿坏了 (đói lả), 高兴坏了 (mừng quýnh). 多了 khi so với trước: 我好多了 (tôi đỡ nhiều rồi). Cách nói 得很 học ở bài 5.",
+        compareVi: "Giống “… rã rời”, “… lả”, “… hơn nhiều rồi” đứng sau tính từ trong tiếng Việt.",
         examples: [
-          s("今天热得很。", "Jīntiān rè de hěn.", "Hôm nay nóng lắm."),
+          s("我饿坏了，咱们去吃饭吧。", "Wǒ è huài le, zánmen qù chī fàn ba.", "Mình đói lả rồi, đi ăn thôi."),
           s("搬了一天家，我累坏了。", "Bān le yì tiān jiā, wǒ lèi huài le.", "Chuyển nhà cả ngày, tôi mệt rã rời."),
           s("吃了药，我好多了。", "Chī le yào, wǒ hǎo duō le.", "Uống thuốc xong tôi đỡ nhiều rồi."),
         ],
@@ -706,6 +706,734 @@ export const hsk3Chang1: HskLesson[] = [
       title: "Sống trong “tiểu khu”",
       body:
         "Người thành phố Trung Quốc chủ yếu sống trong 小区: những khu chung cư có tường bao, cổng ra vào, bảo vệ, vườn hoa và chỗ tập thể dục. Tầng nhà đếm như Việt Nam (一层 là tầng trệt). Nhiều toà nhà kiêng số 4 vì 四 đọc gần 死 (chết), nên đôi khi không có tầng 4, 14.",
+    },
+  },
+
+  /* ============================== BÀI 4 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-4-thao-nguyen",
+    number: 34,
+    hsk3: { level: 3, lesson: 4 },
+    title: "Kỳ nghỉ trên thảo nguyên",
+    titleZh: "草原上的假期",
+    titlePinyin: "Cǎoyuán shang de jiàqī",
+    description: "Đi chơi thảo nguyên trong kỳ nghỉ: máy bay trễ giờ, khách sạn đặc biệt, cưỡi ngựa. Phủ định hoàn toàn với 一……也不, so sánh 跟……(不)一样, “ngoài… ra” với 除了……以外.",
+    goals: ["Phủ định hoàn toàn: 一点儿也不累, 一个人也没有", "So sánh: 跟别的都不一样, 跟北京一样冷", "Ngoài… ra: 除了骑马以外，还可以…"],
+    icon: "马",
+    words: [
+      w("假期", "jiàqī", "giả kỳ", "kỳ nghỉ", {
+        pos: "danh từ",
+        note: "假 jià = nghỉ (放假), 期 = thời kỳ.",
+        example: s("这个假期你想去哪儿？", "Zhège jiàqī nǐ xiǎng qù nǎr?", "Kỳ nghỉ này bạn muốn đi đâu?"),
+      }),
+      w("草原", "cǎoyuán", "thảo nguyên", "thảo nguyên, đồng cỏ", {
+        pos: "danh từ",
+        note: "“Thảo nguyên” – giống hệt tiếng Việt. Từ vượt chuẩn HSK 3.",
+        example: s("草原上的天气特别好。", "Cǎoyuán shang de tiānqì tèbié hǎo.", "Thời tiết trên thảo nguyên đẹp lắm."),
+      }),
+      w("先", "xiān", "tiên", "trước (tiên)", {
+        pos: "phó từ",
+        note: "先……，再…… = trước tiên…, sau đó…. 你先走 = bạn đi trước đi.",
+        example: s("我们先吃饭，再去宾馆。", "Wǒmen xiān chī fàn, zài qù bīnguǎn.", "Mình ăn cơm trước, rồi về khách sạn."),
+      }),
+      w("一直", "yìzhí", "nhất trực", "luôn, suốt; thẳng", {
+        pos: "phó từ",
+        note: "一直 + động từ = làm liên tục không ngừng. 一直往前走 = đi thẳng về phía trước.",
+        example: s("我一直在等你。", "Wǒ yìzhí zài děng nǐ.", "Mình đợi bạn suốt."),
+      }),
+      w("晚点", "wǎndiǎn", "vãn điểm", "trễ giờ, chậm chuyến (tàu, xe, máy bay)", {
+        pos: "động từ",
+        note: "飞机晚点了 = máy bay bị trễ.",
+        example: s("飞机晚点了一个小时。", "Fēijī wǎndiǎn le yí ge xiǎoshí.", "Máy bay trễ một tiếng."),
+      }),
+      w("起飞", "qǐfēi", "khởi phi", "cất cánh", {
+        pos: "động từ",
+        note: "起 = lên, 飞 = bay.",
+        example: s("飞机几点起飞？", "Fēijī jǐ diǎn qǐfēi?", "Máy bay mấy giờ cất cánh?"),
+      }),
+      w("刻", "kè", "khắc", "khắc (15 phút)", {
+        pos: "lượng từ",
+        note: "一刻 = 15 phút, 三刻 = 45 phút. 两点一刻 = hai giờ mười lăm.",
+        example: s("飞机三点一刻起飞。", "Fēijī sān diǎn yí kè qǐfēi.", "Máy bay cất cánh lúc ba giờ mười lăm."),
+      }),
+      w("久", "jiǔ", "cửu", "lâu", {
+        pos: "tính từ",
+        note: "Đã gặp trong 好久. 等了很久 = đợi rất lâu.",
+        example: s("你等了多久？", "Nǐ děng le duō jiǔ?", "Bạn đợi bao lâu rồi?"),
+      }),
+      w("司机", "sījī", "tư cơ", "tài xế", {
+        pos: "danh từ",
+        note: "司 = trông coi, 机 = máy: người lái máy.",
+        example: s("司机在机场外面等我们。", "Sījī zài jīchǎng wàimian děng wǒmen.", "Tài xế đợi chúng tôi ngoài sân bay."),
+      }),
+      w("欢迎", "huānyíng", "hoan nghênh", "chào mừng", {
+        pos: "động từ",
+        note: "“Hoan nghênh” – giống hệt tiếng Việt. 欢迎你们来！ = chào mừng các bạn đến!",
+        example: s("欢迎你们来草原！", "Huānyíng nǐmen lái cǎoyuán!", "Chào mừng các bạn đến thảo nguyên!"),
+      }),
+      w("宾馆", "bīnguǎn", "tân quán", "khách sạn", {
+        pos: "danh từ",
+        note: "宾 tân = khách (như “tân khách”), 馆 quán = nhà: “nhà cho khách”.",
+        example: s("我们住的宾馆很干净。", "Wǒmen zhù de bīnguǎn hěn gānjìng.", "Khách sạn chúng tôi ở rất sạch."),
+      }),
+      w("别的", "biéde", "biệt đích", "khác, cái khác", {
+        pos: "đại từ",
+        note: "别的 + danh từ = … khác: 别的地方 = nơi khác.",
+        example: s("你还想去别的地方吗？", "Nǐ hái xiǎng qù biéde dìfang ma?", "Bạn còn muốn đi nơi khác không?"),
+      }),
+      w("一样", "yíyàng", "nhất dạng", "giống nhau, như nhau", {
+        pos: "tính từ",
+        note: "Đã gặp trong 跟……一样. 不一样 = khác nhau.",
+        example: s("这儿跟北京不一样。", "Zhèr gēn Běijīng bù yíyàng.", "Ở đây khác Bắc Kinh."),
+      }),
+      w("特别", "tèbié", "đặc biệt", "đặc biệt; cực kỳ", {
+        pos: "tính từ / phó từ",
+        note: "“Đặc biệt” – giống tiếng Việt. Đứng trước tính từ = rất, cực kỳ: 特别好.",
+        example: s("这家宾馆很特别。", "Zhè jiā bīnguǎn hěn tèbié.", "Khách sạn này rất đặc biệt."),
+      }),
+      w("干净", "gānjìng", "can tịnh", "sạch sẽ", {
+        pos: "tính từ",
+        note: "净 tịnh = sạch (như “thanh tịnh”).",
+        example: s("房间很干净。", "Fángjiān hěn gānjìng.", "Phòng rất sạch."),
+      }),
+      w("满意", "mǎnyì", "mãn ý", "hài lòng", {
+        pos: "tính từ",
+        note: "满 mãn = đầy (như “mãn nguyện”), 意 = ý.",
+        example: s("你对这个房间满意吗？", "Nǐ duì zhège fángjiān mǎnyì ma?", "Bạn có hài lòng với phòng này không?"),
+      }),
+      w("除了", "chúle", "trừ liễu", "ngoài, trừ", {
+        pos: "giới từ",
+        note: "除了……以外，还 / 也…… = ngoài… ra còn…; 除了……以外，都…… = trừ… ra thì đều….",
+        example: s("除了我以外，大家都去了。", "Chúle wǒ yǐwài, dàjiā dōu qù le.", "Trừ tôi ra, mọi người đều đi rồi."),
+      }),
+      w("以外", "yǐwài", "dĩ ngoại", "ngoài (ra)", {
+        pos: "danh từ phương vị",
+        note: "Hay đi với 除了: 除了……以外.",
+        example: s("除了中文以外，她还会说别的话。", "Chúle Zhōngwén yǐwài, tā hái huì shuō biéde huà.", "Ngoài tiếng Trung, cô ấy còn biết nói tiếng khác."),
+      }),
+      w("骑", "qí", "kỵ", "cưỡi, đạp (xe)", {
+        pos: "động từ",
+        note: "“Kỵ” như “kỵ binh”. 骑马 = cưỡi ngựa, 骑自行车 = đạp xe.",
+        example: s("你会骑马吗？", "Nǐ huì qí mǎ ma?", "Bạn biết cưỡi ngựa không?"),
+      }),
+      w("马", "mǎ", "mã", "ngựa", {
+        pos: "danh từ",
+        note: "Đã gặp trong 马上. 一匹马 / 一只马.",
+        example: s("草原上有很多马。", "Cǎoyuán shang yǒu hěn duō mǎ.", "Trên thảo nguyên có rất nhiều ngựa."),
+      }),
+      w("牛", "niú", "ngưu", "bò", {
+        pos: "danh từ",
+        note: "牛奶 = sữa bò. Khẩu ngữ: 太牛了！ = đỉnh quá!",
+        example: s("那儿有很多牛。", "Nàr yǒu hěn duō niú.", "Ở đó có nhiều bò."),
+      }),
+      w("羊", "yáng", "dương", "dê, cừu", {
+        pos: "danh từ",
+        note: "羊肉 = thịt cừu / dê.",
+        example: s("我想去看看羊。", "Wǒ xiǎng qù kànkan yáng.", "Mình muốn đi xem cừu."),
+      }),
+      w("海", "hǎi", "hải", "biển", {
+        pos: "danh từ",
+        note: "“Hải” như “hải sản”, 上海 = “trên biển”.",
+        example: s("你去过海边吗？", "Nǐ qùguo hǎi biān ma?", "Bạn đi biển bao giờ chưa?"),
+      }),
+      w("月亮", "yuèliang", "nguyệt lượng", "mặt trăng", {
+        pos: "danh từ",
+        note: "月 = trăng, 亮 = sáng.",
+        example: s("今天晚上的月亮真大。", "Jīntiān wǎnshang de yuèliang zhēn dà.", "Trăng tối nay to thật."),
+      }),
+      w("相机", "xiàngjī", "tướng cơ", "máy ảnh", {
+        pos: "danh từ",
+        note: "Gọn của 照相机. 相 ở đây đọc xiàng.",
+        example: s("你带相机了吗？", "Nǐ dài xiàngjī le ma?", "Bạn mang máy ảnh không?"),
+      }),
+      w("一定", "yídìng", "nhất định", "nhất định, chắc chắn", {
+        pos: "phó từ",
+        note: "“Nhất định” – giống tiếng Việt. 一定要来！ = nhất định phải đến!",
+        example: s("明天你一定要来。", "Míngtiān nǐ yídìng yào lái.", "Mai bạn nhất định phải đến."),
+      }),
+      w("主意", "zhǔyi", "chủ ý", "ý kiến, ý hay", {
+        pos: "danh từ",
+        note: "好主意！ = ý hay đấy! Từ vượt chuẩn HSK 3.",
+        example: s("这是个好主意！", "Zhè shì ge hǎo zhǔyi!", "Ý hay đấy!"),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Máy bay trễ giờ",
+        scene: "Nghỉ lễ, Lan, Nguyệt và Minh bay đi thảo nguyên. Ở sân bay…",
+        lines: [
+          l("Nguyệt", "飞机怎么还不起飞？我们已经等了很久了。", "Fēijī zěnme hái bù qǐfēi? Wǒmen yǐjīng děng le hěn jiǔ le.", "Sao máy bay vẫn chưa cất cánh? Mình đợi lâu lắm rồi."),
+          l("Minh", "飞机晚点了，三点一刻才能起飞。", "Fēijī wǎndiǎn le, sān diǎn yí kè cái néng qǐfēi.", "Máy bay trễ giờ, ba giờ mười lăm mới cất cánh được."),
+          l("Lan", "别着急，我们先去喝点儿东西吧。", "Bié zháojí, wǒmen xiān qù hē diǎnr dōngxi ba.", "Đừng sốt ruột, mình đi uống chút gì trước đã."),
+          l("Nguyệt", "好主意！你们带相机了吗？", "Hǎo zhǔyi! Nǐmen dài xiàngjī le ma?", "Ý hay! Mọi người mang máy ảnh không?"),
+          l("Minh", "带了。到了草原，我们一定要多看看。", "Dài le. Dào le cǎoyuán, wǒmen yídìng yào duō kànkan.", "Mang rồi. Đến thảo nguyên mình nhất định phải ngắm cho thoả."),
+        ],
+      },
+      {
+        title: "Khách sạn đặc biệt",
+        scene: "Tài xế đón cả nhóm ở sân bay, đưa về khách sạn.",
+        lines: [
+          l("Tài xế", "欢迎你们来草原！路上累不累？", "Huānyíng nǐmen lái cǎoyuán! Lùshang lèi bu lèi?", "Chào mừng các bạn đến thảo nguyên! Đi đường có mệt không?"),
+          l("Lan", "一点儿也不累！这儿的天跟北京的天一点儿也不一样。", "Yìdiǎnr yě bú lèi! Zhèr de tiān gēn Běijīng de tiān yìdiǎnr yě bù yíyàng.", "Chẳng mệt chút nào! Bầu trời ở đây khác hẳn Bắc Kinh."),
+          l("Tài xế", "到了。这家宾馆跟别的宾馆都不一样，房间在草原上。", "Dào le. Zhè jiā bīnguǎn gēn biéde bīnguǎn dōu bù yíyàng, fángjiān zài cǎoyuán shang.", "Đến rồi. Khách sạn này không giống khách sạn nào khác, phòng nằm ngay trên đồng cỏ."),
+          l("Nguyệt", "太特别了！房间也很干净。", "Tài tèbié le! Fángjiān yě hěn gānjìng.", "Đặc biệt quá! Phòng cũng sạch nữa."),
+          l("Minh", "你们满意吗？", "Nǐmen mǎnyì ma?", "Hai em hài lòng không?"),
+          l("Lan", "非常满意！", "Fēicháng mǎnyì!", "Rất hài lòng!"),
+        ],
+      },
+      {
+        title: "Cưỡi ngựa",
+        scene: "Sáng hôm sau, ra đồng cỏ.",
+        lines: [
+          l("Nguyệt", "这儿除了马以外，还有很多牛和羊。", "Zhèr chúle mǎ yǐwài, hái yǒu hěn duō niú hé yáng.", "Ở đây ngoài ngựa ra còn nhiều bò với cừu."),
+          l("Minh", "你会骑马吗？", "Nǐ huì qí mǎ ma?", "Em biết cưỡi ngựa không?"),
+          l("Nguyệt", "我一次也没骑过。", "Wǒ yí cì yě méi qíguo.", "Em chưa cưỡi lần nào."),
+          l("Minh", "没关系，你跟我一起骑，我先教你。", "Méi guānxi, nǐ gēn wǒ yìqǐ qí, wǒ xiān jiāo nǐ.", "Không sao, em cưỡi cùng anh, anh dạy em trước."),
+          l("Lan", "你们看，草原像绿色的海一样，我一直想来这儿！", "Nǐmen kàn, cǎoyuán xiàng lǜsè de hǎi yíyàng, wǒ yìzhí xiǎng lái zhèr!", "Nhìn kìa, đồng cỏ như biển xanh vậy, chị muốn đến đây lâu lắm rồi!"),
+          l("Minh", "晚上的月亮更好看，你们一定要看看。", "Wǎnshang de yuèliang gèng hǎokàn, nǐmen yídìng yào kànkan.", "Trăng buổi tối còn đẹp hơn, hai em nhất định phải xem."),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "一……也 / 都 + 不 / 没……: không… chút nào",
+        pattern: "一 + Lượng từ (+ Danh từ) + 也 / 都 + 不 / 没 + Động từ · 一点儿也不 + Tính từ",
+        explanation:
+          "Dùng để phủ định hoàn toàn, nhấn mạnh “không hề”: 一个人也没有 (không có lấy một người), 我一次也没去过 (tôi chưa đi lần nào). Khi vị ngữ là tính từ thì dùng 一点儿也 / 都 + 不: 一点儿也不累 (chẳng mệt chút nào).",
+        compareVi: "Giống “không… lấy một…”, “chẳng… chút nào” trong tiếng Việt.",
+        examples: [
+          s("我一点儿也不累。", "Wǒ yìdiǎnr yě bú lèi.", "Tôi chẳng mệt chút nào."),
+          s("我一次也没骑过马。", "Wǒ yí cì yě méi qíguo mǎ.", "Tôi chưa cưỡi ngựa lần nào."),
+          s("教室里一个人也没有。", "Jiàoshì li yí ge rén yě méiyǒu.", "Trong lớp không có lấy một người."),
+        ],
+      },
+      {
+        title: "Câu so sánh (9): A 跟 B (不)一样 (+ tính từ)",
+        pattern: "A + 跟 + B + (不) 一样 (+ Tính từ)",
+        explanation:
+          "Ôn lại cách so sánh giống – khác, giờ nói thêm về mặt nào: 这个房间跟那个房间一样大 (hai phòng rộng như nhau). Phủ định đặt 不 trước 一样: 这家宾馆跟别的都不一样 (khách sạn này không giống những nơi khác).",
+        compareVi: "Giống “A giống B / A khác B”, “A … bằng B”. Chú ý: 不 đứng trước 一样, không đứng trước 跟.",
+        examples: [
+          s("这家宾馆跟别的都不一样。", "Zhè jiā bīnguǎn gēn biéde dōu bù yíyàng.", "Khách sạn này không giống những nơi khác."),
+          s("这个房间跟那个房间一样大。", "Zhège fángjiān gēn nàge fángjiān yíyàng dà.", "Phòng này rộng bằng phòng kia."),
+          s("这儿的晚上跟北京一样冷。", "Zhèr de wǎnshang gēn Běijīng yíyàng lěng.", "Buổi tối ở đây lạnh như Bắc Kinh."),
+        ],
+      },
+      {
+        title: "除了……(以外)，……都 / 还 / 也……: ngoài… ra",
+        pattern: "除了 A (以外)，B 都…… (trừ A) · 除了 A (以外)，还 / 也 B (thêm B)",
+        explanation:
+          "Có hai nghĩa. Đi với 都: loại A ra, những cái còn lại đều thế: 除了我以外，大家都去了 (trừ tôi ra ai cũng đi). Đi với 还 / 也: ngoài A còn có thêm B: 除了马以外，还有牛和羊 (ngoài ngựa còn có bò và cừu).",
+        compareVi: "Giống “trừ… ra” (với 都) và “ngoài… ra còn” (với 还 / 也).",
+        examples: [
+          s("除了我以外，大家都去了。", "Chúle wǒ yǐwài, dàjiā dōu qù le.", "Trừ tôi ra, mọi người đều đi rồi."),
+          s("这儿除了马以外，还有很多牛和羊。", "Zhèr chúle mǎ yǐwài, hái yǒu hěn duō niú hé yáng.", "Ở đây ngoài ngựa ra còn nhiều bò và cừu."),
+          s("除了跑步，我也喜欢游泳。", "Chúle pǎobù, wǒ yě xǐhuan yóuyǒng.", "Ngoài chạy bộ, tôi cũng thích bơi."),
+        ],
+      },
+    ],
+    characters: [
+      c("马", "mǎ", "mã", "ngựa", "Hình con ngựa đứng nghiêng: đầu, bờm, bốn chân gộp thành một nét."),
+      c("骑", "qí", "kỵ", "cưỡi", "Ngồi trên ngựa (马) trông lạ lùng (奇) – cưỡi ngựa.", "马 (mã – ngựa) + 奇 (kỳ)"),
+      c("羊", "yáng", "dương", "dê, cừu", "Hình đầu con dê có hai sừng ở trên."),
+      c("牛", "niú", "ngưu", "bò", "Hình đầu con bò có một sừng chĩa lên."),
+      c("海", "hǎi", "hải", "biển", "Nước (氵) ở khắp mọi (每) nơi – biển.", "氵 (thuỷ) + 每 (mỗi)"),
+    ],
+    arrange: [
+      { vi: "Tôi chẳng mệt chút nào.", tokens: ["我", "一点儿", "也", "不", "累"], pinyin: "Wǒ yìdiǎnr yě bú lèi." },
+      { vi: "Khách sạn này không giống những nơi khác.", tokens: ["这家宾馆", "跟", "别的", "都", "不一样"], pinyin: "Zhè jiā bīnguǎn gēn biéde dōu bù yíyàng." },
+      { vi: "Trừ tôi ra, mọi người đều đi rồi.", tokens: ["除了", "我", "以外", "大家", "都去了"], pinyin: "Chúle wǒ yǐwài, dàjiā dōu qù le." },
+    ],
+    culture: {
+      title: "Thảo nguyên Nội Mông",
+      body:
+        "Thảo nguyên nổi tiếng nhất Trung Quốc nằm ở Nội Mông Cổ, cách Bắc Kinh chừng một giờ bay. Mùa đẹp nhất là tháng 7–8, khi cỏ xanh mướt. Du khách hay ngủ trong lều tròn của người Mông Cổ, cưỡi ngựa, ăn thịt cừu nướng và ngắm bầu trời đầy sao. Ban đêm trên thảo nguyên khá lạnh, nhớ mang thêm áo khoác.",
+    },
+  },
+
+  /* ============================== BÀI 5 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-5-chup-anh",
+    number: 35,
+    hsk3: { level: 3, lesson: 5 },
+    title: "Chụp ảnh và leo núi",
+    titleZh: "爬山拍照",
+    titlePinyin: "Pá shān pāizhào",
+    description: "Nói về sở thích chụp ảnh, leo núi, nghe nhạc: mức độ với 得很, “tấm nào cũng” với lượng từ lặp lại (张张, 天天), câu tồn hiện “từ đâu đi tới mấy người”, và “làm xong… là…” với ……了……就…….",
+    goals: ["Rất…: 好看得很, 累得很", "Cái nào cũng: 张张都好看, 天天锻炼", "Xong… là…: 下了课就去爬山"],
+    icon: "山",
+    words: [
+      w("照相", "zhàoxiàng", "chiếu tướng", "chụp ảnh", {
+        pos: "động từ",
+        note: "Từ ly hợp: 照了一张相. Giống 拍照.",
+        example: s("你喜欢照相吗？", "Nǐ xǐhuan zhàoxiàng ma?", "Bạn thích chụp ảnh không?"),
+      }),
+      w("拍照", "pāizhào", "phách chiếu", "chụp ảnh", {
+        pos: "động từ",
+        note: "拍 = vỗ, bấm (máy). Giới trẻ hay nói 拍照 hơn 照相.",
+        example: s("这儿可以拍照吗？", "Zhèr kěyǐ pāizhào ma?", "Ở đây được chụp ảnh không?"),
+      }),
+      w("照", "zhào", "chiếu", "chụp (ảnh); soi", {
+        pos: "động từ",
+        note: "照一张 = chụp một tấm. 照镜子 = soi gương.",
+        example: s("你给我们照一张吧。", "Nǐ gěi wǒmen zhào yì zhāng ba.", "Bạn chụp cho bọn mình một tấm nhé."),
+      }),
+      w("兴趣", "xìngqù", "hứng thú", "hứng thú, sở thích", {
+        pos: "danh từ",
+        note: "“Hứng thú” – giống tiếng Việt. 有兴趣 = có hứng thú.",
+        example: s("你有什么兴趣？", "Nǐ yǒu shénme xìngqù?", "Bạn có sở thích gì?"),
+      }),
+      w("感兴趣", "gǎn xìngqù", "cảm hứng thú", "thích, quan tâm", {
+        pos: "cụm động từ",
+        note: "对 + việc gì + 感兴趣 = có hứng thú với việc gì.",
+        example: s("我对拍照很感兴趣。", "Wǒ duì pāizhào hěn gǎn xìngqù.", "Tôi rất thích chụp ảnh."),
+      }),
+      w("比较", "bǐjiào", "tỉ giảo", "khá, tương đối; so sánh", {
+        pos: "phó từ / động từ",
+        note: "Đứng trước tính từ = khá: 比较好. Làm động từ = so sánh.",
+        example: s("今天比较冷。", "Jīntiān bǐjiào lěng.", "Hôm nay khá lạnh."),
+      }),
+      w("水平", "shuǐpíng", "thuỷ bình", "trình độ", {
+        pos: "danh từ",
+        note: "Nghĩa đen “mặt nước phẳng” → mức, trình độ. 中文水平 = trình độ tiếng Trung.",
+        example: s("你的中文水平很高。", "Nǐ de Zhōngwén shuǐpíng hěn gāo.", "Trình độ tiếng Trung của bạn cao lắm."),
+      }),
+      w("难看", "nánkàn", "nan khán", "xấu, khó coi", {
+        pos: "tính từ",
+        note: "Trái nghĩa với 好看.",
+        example: s("这张照片有点儿难看。", "Zhè zhāng zhàopiàn yǒudiǎnr nánkàn.", "Tấm ảnh này hơi xấu."),
+      }),
+      w("难过", "nánguò", "nan quá", "buồn", {
+        pos: "tính từ",
+        note: "Nghĩa đen “khó qua” → buồn, khó chịu trong lòng.",
+        example: s("别难过了。", "Bié nánguò le.", "Đừng buồn nữa."),
+      }),
+      w("哈哈", "hāha", "ha ha", "ha ha (tiếng cười)", {
+        pos: "thán từ",
+        note: "Từ tượng thanh, vượt chuẩn HSK 3.",
+        example: s("哈哈，你的照片真有意思！", "Hāha, nǐ de zhàopiàn zhēn yǒu yìsi!", "Ha ha, ảnh của bạn vui thật!"),
+      }),
+      w("爬", "pá", "ba", "leo, bò", {
+        pos: "động từ",
+        note: "爬山 = leo núi.",
+        example: s("明天我们去爬山吧。", "Míngtiān wǒmen qù pá shān ba.", "Mai mình đi leo núi nhé."),
+      }),
+      w("山", "shān", "sơn", "núi", {
+        pos: "danh từ",
+        note: "“Sơn” như “sơn hà”. 山上 = trên núi.",
+        example: s("山上比较冷。", "Shān shang bǐjiào lěng.", "Trên núi khá lạnh."),
+      }),
+      w("树", "shù", "thụ", "cây", {
+        pos: "danh từ",
+        note: "一棵树 = một cái cây.",
+        example: s("山上有很多树。", "Shān shang yǒu hěn duō shù.", "Trên núi có rất nhiều cây."),
+      }),
+      w("太阳", "tàiyáng", "thái dương", "mặt trời", {
+        pos: "danh từ",
+        note: "“Thái dương” – mặt trời.",
+        example: s("太阳出来了。", "Tàiyáng chūlai le.", "Mặt trời lên rồi."),
+      }),
+      w("锻炼", "duànliàn", "đoán luyện", "rèn luyện, tập thể dục", {
+        pos: "động từ",
+        note: "锻炼身体 = rèn luyện sức khoẻ.",
+        example: s("他每天早上都锻炼。", "Tā měi tiān zǎoshang dōu duànliàn.", "Sáng nào anh ấy cũng tập thể dục."),
+      }),
+      w("总是", "zǒngshì", "tổng thị", "luôn luôn, lúc nào cũng", {
+        pos: "phó từ",
+        note: "Hay dùng khi phàn nàn: 你总是迟到 = lúc nào cậu cũng muộn.",
+        example: s("她总是很忙。", "Tā zǒngshì hěn máng.", "Lúc nào cô ấy cũng bận."),
+      }),
+      w("终于", "zhōngyú", "chung ư", "cuối cùng (cũng)", {
+        pos: "phó từ",
+        note: "Dùng khi việc mong đợi đã xảy ra sau thời gian dài.",
+        example: s("我们终于到了！", "Wǒmen zhōngyú dào le!", "Cuối cùng mình cũng tới rồi!"),
+      }),
+      w("结束", "jiéshù", "kết thúc", "kết thúc", {
+        pos: "động từ",
+        note: "“Kết thúc” – giống hệt tiếng Việt.",
+        example: s("考试结束了。", "Kǎoshì jiéshù le.", "Kỳ thi kết thúc rồi."),
+      }),
+      w("音乐", "yīnyuè", "âm nhạc", "âm nhạc", {
+        pos: "danh từ",
+        note: "“Âm nhạc” – giống hệt tiếng Việt. 乐 ở đây đọc yuè.",
+        example: s("你喜欢听什么音乐？", "Nǐ xǐhuan tīng shénme yīnyuè?", "Bạn thích nghe nhạc gì?"),
+      }),
+      w("大衣", "dàyī", "đại y", "áo khoác dài, áo măng tô", {
+        pos: "danh từ",
+        note: "Áo khoác dày mùa đông.",
+        example: s("山上冷，你带件大衣吧。", "Shān shang lěng, nǐ dài jiàn dàyī ba.", "Trên núi lạnh, mang theo áo khoác nhé."),
+      }),
+      w("鞋", "xié", "hài", "giày", {
+        pos: "danh từ",
+        note: "一双鞋 = một đôi giày. 运动鞋 = giày thể thao.",
+        example: s("爬山要穿运动鞋。", "Pá shān yào chuān yùndòngxié.", "Leo núi phải đi giày thể thao."),
+      }),
+      w("电", "diàn", "điện", "điện", {
+        pos: "danh từ",
+        note: "Đã gặp trong 电话, 电脑. 没电了 = hết pin.",
+        example: s("我的手机没电了。", "Wǒ de shǒujī méi diàn le.", "Điện thoại mình hết pin rồi."),
+      }),
+      { ...w("干", "gàn", "cán", "làm", {
+        pos: "động từ",
+        note: "Khẩu ngữ, nghĩa như 做: 你在干什么？ = bạn đang làm gì đấy? Khác 干 gān trong 干净.",
+        example: s("你在干什么呢？", "Nǐ zài gàn shénme ne?", "Bạn đang làm gì đấy?"),
+      }), id: "w-干-gan" },
+      w("邮件", "yóujiàn", "bưu kiện", "thư, email", {
+        pos: "danh từ",
+        note: "Bẫy: “bưu kiện” tiếng Việt là gói hàng, còn 邮件 thường là thư / email. 发邮件 = gửi email.",
+        example: s("我给老师发了一个邮件。", "Wǒ gěi lǎoshī fā le yí ge yóujiàn.", "Tôi gửi cho cô giáo một email."),
+      }),
+      w("封", "fēng", "phong", "bức, lá (lượng từ cho thư)", {
+        pos: "lượng từ",
+        note: "一封信 = một lá thư, 一封邮件 = một email.",
+        example: s("我写了一封邮件。", "Wǒ xiě le yì fēng yóujiàn.", "Tôi viết một email."),
+      }),
+      w("收到", "shōudào", "thu đáo", "nhận được", {
+        pos: "động từ",
+        note: "收 = thu, nhận; 到 = được (bổ ngữ kết quả).",
+        example: s("你收到我的邮件了吗？", "Nǐ shōudào wǒ de yóujiàn le ma?", "Bạn nhận được email của mình chưa?"),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Ảnh thảo nguyên",
+        scene: "Về Bắc Kinh, Nguyệt và Minh xem ảnh chụp trong chuyến đi.",
+        lines: [
+          l("Minh", "你在干什么呢？", "Nǐ zài gàn shénme ne?", "Em đang làm gì đấy?"),
+          l("Nguyệt", "我在看草原上照的照片。你看，这些照片张张都好看得很！", "Wǒ zài kàn cǎoyuán shang zhào de zhàopiàn. Nǐ kàn, zhèxiē zhàopiàn zhāngzhāng dōu hǎokàn de hěn!", "Em đang xem ảnh chụp ở thảo nguyên. Anh xem, tấm nào cũng đẹp lắm!"),
+          l("Minh", "哈哈，这张有点儿难看，是我骑马的时候照的。", "Hāha, zhè zhāng yǒudiǎnr nánkàn, shì wǒ qí mǎ de shíhou zhào de.", "Ha ha, tấm này hơi xấu, chụp lúc anh đang cưỡi ngựa."),
+          l("Nguyệt", "你拍照的水平真高！我对拍照也很感兴趣。", "Nǐ pāizhào de shuǐpíng zhēn gāo! Wǒ duì pāizhào yě hěn gǎn xìngqù.", "Anh chụp ảnh giỏi thật! Em cũng rất thích chụp ảnh."),
+          l("Minh", "那星期六我们去爬山吧，山上的太阳特别好看。", "Nà xīngqīliù wǒmen qù pá shān ba, shān shang de tàiyáng tèbié hǎokàn.", "Vậy thứ Bảy mình đi leo núi đi, mặt trời trên núi đẹp lắm."),
+        ],
+      },
+      {
+        title: "Leo núi",
+        scene: "Sáng thứ Bảy, Minh, Nguyệt và Lan leo núi ở ngoại ô Bắc Kinh.",
+        lines: [
+          l("Lan", "山上冷得很，你怎么没穿大衣？", "Shān shang lěng de hěn, nǐ zěnme méi chuān dàyī?", "Trên núi lạnh lắm, sao em không mặc áo khoác?"),
+          l("Nguyệt", "我觉得一点儿也不冷。姐姐，你的鞋不太好，爬山要穿运动鞋。", "Wǒ juéde yìdiǎnr yě bù lěng. Jiějie, nǐ de xié bú tài hǎo, pá shān yào chuān yùndòngxié.", "Em thấy chẳng lạnh chút nào. Chị ơi, giày chị không ổn lắm, leo núi phải đi giày thể thao."),
+          l("Minh", "你们看，前面走过来很多人，山上下来的人也不少。", "Nǐmen kàn, qiánmian zǒu guòlai hěn duō rén, shān shang xiàlai de rén yě bù shǎo.", "Nhìn kìa, phía trước có nhiều người đi tới, người trên núi xuống cũng không ít."),
+          l("Lan", "我们爬了两个小时，终于到了！", "Wǒmen pá le liǎng ge xiǎoshí, zhōngyú dào le!", "Leo hai tiếng, cuối cùng cũng tới nơi!"),
+          l("Nguyệt", "快给我照一张！……啊，手机没电了。", "Kuài gěi wǒ zhào yì zhāng! …… À, shǒujī méi diàn le.", "Chụp cho em một tấm nhanh lên! … Á, điện thoại hết pin rồi."),
+          l("Minh", "别难过，用我的手机照吧。", "Bié nánguò, yòng wǒ de shǒujī zhào ba.", "Đừng buồn, chụp bằng điện thoại anh này."),
+        ],
+      },
+      {
+        title: "Email của cô Lý",
+        scene: "Tối Chủ nhật, Lan nói chuyện với Minh.",
+        lines: [
+          l("Lan", "你收到李老师的邮件了吗？", "Nǐ shōudào Lǐ lǎoshī de yóujiàn le ma?", "Bạn nhận được email của cô Lý chưa?"),
+          l("Minh", "收到了。她说考试下个星期结束，以后每个星期六都有音乐课。", "Shōudào le. Tā shuō kǎoshì xià ge xīngqī jiéshù, yǐhòu měi ge xīngqīliù dōu yǒu yīnyuè kè.", "Nhận rồi. Cô bảo tuần sau thi xong, sau đó thứ Bảy nào cũng có lớp âm nhạc."),
+          l("Lan", "太好了！我总是想学中国音乐。", "Tài hǎo le! Wǒ zǒngshì xiǎng xué Zhōngguó yīnyuè.", "Tuyệt quá! Mình lúc nào cũng muốn học nhạc Trung Quốc."),
+          l("Minh", "我比较喜欢锻炼。下了课我就去跑步，你们去吗？", "Wǒ bǐjiào xǐhuan duànliàn. Xià le kè wǒ jiù qù pǎobù, nǐmen qù ma?", "Mình thì thích tập thể dục hơn. Tan học là mình đi chạy bộ, các bạn đi không?"),
+          l("Lan", "好！吃了饭我就给李老师写一封邮件。", "Hǎo! Chī le fàn wǒ jiù gěi Lǐ lǎoshī xiě yì fēng yóujiàn.", "Được! Ăn cơm xong mình viết email cho cô Lý luôn."),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "Bổ ngữ mức độ (2): 得很",
+        pattern: "Tính từ / Động từ tâm lý + 得很",
+        explanation:
+          "得很 đặt sau tính từ để nói mức độ rất cao, hay dùng trong văn nói: 好看得很 (đẹp lắm), 冷得很 (lạnh lắm). Nghĩa giống 很 + tính từ nhưng nhấn mạnh hơn.",
+        compareVi: "Giống “… lắm”, “… cực” đứng sau tính từ: đẹp lắm, lạnh lắm.",
+        examples: [
+          s("现在天气好得很。", "Xiànzài tiānqì hǎo de hěn.", "Bây giờ thời tiết đẹp lắm."),
+          s("山上冷得很。", "Shān shang lěng de hěn.", "Trên núi lạnh lắm."),
+          s("我觉得爬山累得很。", "Wǒ juéde pá shān lèi de hěn.", "Tôi thấy leo núi mệt lắm."),
+        ],
+      },
+      {
+        title: "Lặp lượng từ: tấm nào cũng, ngày nào cũng",
+        pattern: "Lượng từ + Lượng từ + 都 + …",
+        explanation:
+          "Lặp lượng từ để nói MỖI cái trong nhóm đều như vậy, phía sau thường có 都: 张张都好看 = 每张都好看 (tấm nào cũng đẹp), 个个都很大 (quả nào cũng to), 天天 (ngày nào cũng).",
+        compareVi: "Giống “… nào cũng”: tấm nào cũng đẹp, ngày nào cũng mưa.",
+        examples: [
+          s("这些照片张张都好看。", "Zhèxiē zhàopiàn zhāngzhāng dōu hǎokàn.", "Những tấm ảnh này tấm nào cũng đẹp."),
+          s("这些苹果个个都很大。", "Zhèxiē píngguǒ gège dōu hěn dà.", "Mấy quả táo này quả nào cũng to."),
+          s("我想出去拍照，可是天天下雨。", "Wǒ xiǎng chūqu pāizhào, kěshì tiāntiān xià yǔ.", "Tôi muốn ra ngoài chụp ảnh, nhưng ngày nào cũng mưa."),
+        ],
+      },
+      {
+        title: "Câu tồn hiện (3): ở đâu xuất hiện / mất đi ai, cái gì",
+        pattern: "Nơi chốn + Động từ + Bổ ngữ xu hướng / kết quả (+ 了) + Số lượng + Người / Vật",
+        explanation:
+          "Để kể ở một nơi nào đó có người, vật xuất hiện hoặc biến mất, đặt nơi chốn lên đầu, người / vật xuống cuối: 前面走过来很多人 (phía trước có nhiều người đi tới), 树上飞走了一只鸟 (trên cây bay mất một con chim).",
+        compareVi: "Tiếng Việt cũng có kiểu “Phía trước đi tới mấy người”. Người / vật mới xuất hiện đứng sau động từ, không đứng đầu câu.",
+        examples: [
+          s("前面走过来很多人。", "Qiánmian zǒu guòlai hěn duō rén.", "Phía trước có rất nhiều người đi tới."),
+          s("后面开过来很多车。", "Hòumian kāi guòlai hěn duō chē.", "Phía sau có rất nhiều xe chạy tới."),
+          s("树上飞走了一只鸟。", "Shù shang fēi zǒu le yì zhī niǎo.", "Trên cây bay mất một con chim."),
+        ],
+      },
+      {
+        title: "……了……就……: làm xong… là…",
+        pattern: "Động từ 1 + 了 (+ Tân ngữ)，(Chủ ngữ) + 就 + Động từ 2",
+        explanation:
+          "Việc thứ hai xảy ra ngay khi việc thứ nhất xong: 下了课我就去跑步 (tan học là tôi đi chạy). Câu nói về tương lai hay thói quen cũng dùng được.",
+        compareVi: "Giống “… xong là …”, “vừa … là …” trong tiếng Việt.",
+        examples: [
+          s("下了课我就去跑步。", "Xià le kè wǒ jiù qù pǎobù.", "Tan học là tôi đi chạy bộ."),
+          s("吃了饭我就给你打电话。", "Chī le fàn wǒ jiù gěi nǐ dǎ diànhuà.", "Ăn cơm xong là tôi gọi cho bạn."),
+          s("他到了北京就去看爷爷奶奶。", "Tā dào le Běijīng jiù qù kàn yéye nǎinai.", "Vừa đến Bắc Kinh là anh ấy đi thăm ông bà."),
+        ],
+      },
+    ],
+    characters: [
+      c("山", "shān", "sơn", "núi", "Hình ba ngọn núi, ngọn giữa cao nhất."),
+      c("爬", "pá", "ba", "leo, bò", "Bám móng vuốt (爪) mà leo lên; 巴 gợi âm.", "爪 (trảo – móng vuốt) + 巴 (ba)"),
+      c("树", "shù", "thụ", "cây", "Cây (木) được trồng ngay ngắn bằng tay (对).", "木 (mộc) + 对"),
+      c("鞋", "xié", "hài", "giày", "Giày làm bằng da (革) đi trên đất (圭).", "革 (cách – da) + 圭 (khuê)"),
+      c("阳", "yáng", "dương", "mặt trời", "Mặt trời (日) chiếu sáng sườn đồi (阝).", "阝 (phụ – đồi) + 日 (nhật)"),
+    ],
+    arrange: [
+      { vi: "Những tấm ảnh này tấm nào cũng đẹp.", tokens: ["这些照片", "张张", "都", "好看"], pinyin: "Zhèxiē zhàopiàn zhāngzhāng dōu hǎokàn." },
+      { vi: "Tan học là tôi đi chạy bộ.", tokens: ["下了课", "我", "就", "去跑步"], pinyin: "Xià le kè wǒ jiù qù pǎobù." },
+      { vi: "Tôi rất thích chụp ảnh.", tokens: ["我", "对", "拍照", "很", "感兴趣"], pinyin: "Wǒ duì pāizhào hěn gǎn xìngqù." },
+    ],
+    culture: {
+      title: "Leo núi ở Bắc Kinh",
+      body:
+        "Quanh Bắc Kinh có nhiều núi thấp, cuối tuần người dân hay rủ nhau đi leo. Hương Sơn (香山) nổi tiếng vào tháng 10–11 khi lá đỏ rực cả sườn núi. Nhiều người leo sớm để ngắm mặt trời mọc, rồi chụp thật nhiều ảnh đăng lên mạng xã hội. Nhớ đi giày thể thao và mang áo khoác vì trên đỉnh gió lạnh.",
+    },
+  },
+
+  /* ============================== BÀI 6 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-6-tau-cao-toc",
+    number: 36,
+    hsk3: { level: 3, lesson: 6 },
+    title: "Đi tàu cao tốc",
+    titleZh: "坐高铁去旅游",
+    titlePinyin: "Zuò gāotiě qù lǚyóu",
+    description: "Đi tàu cao tốc ở Trung Quốc: ra ga, soát vé, gọi đồ ăn trên tàu. “Đến lúc phải…” với 该……了, “nếu… thì…” với 如果……就……, “càng ngày càng” với 越来越.",
+    goals: ["Đến lúc rồi: 该走了, 该起床了", "Nếu… thì…: 如果迟到了，就坐不上了", "Càng ngày càng: 越来越多, 越来越好"],
+    icon: "铁",
+    words: [
+      w("高铁", "gāotiě", "cao thiết", "tàu cao tốc", {
+        pos: "danh từ",
+        note: "Gọn của 高速铁路 (đường sắt cao tốc).",
+        example: s("我们坐高铁去吧。", "Wǒmen zuò gāotiě qù ba.", "Mình đi tàu cao tốc nhé."),
+      }),
+      w("放假", "fàngjià", "phóng giả", "được nghỉ (lễ, hè…)", {
+        pos: "động từ",
+        note: "Từ ly hợp: 放了三天假 = được nghỉ ba ngày.",
+        example: s("你们什么时候放假？", "Nǐmen shénme shíhou fàngjià?", "Khi nào các bạn được nghỉ?"),
+      }),
+      w("打算", "dǎsuàn", "đả toán", "định, dự định", {
+        pos: "động từ / danh từ",
+        note: "打算 + làm gì = định làm gì.",
+        example: s("放假你打算干什么？", "Fàngjià nǐ dǎsuàn gàn shénme?", "Nghỉ lễ bạn định làm gì?"),
+      }),
+      w("以前", "yǐqián", "dĩ tiền", "trước đây; trước khi", {
+        pos: "danh từ",
+        note: "以前 = trước đây; … 以前 = trước khi ….",
+        example: s("以前我没坐过高铁。", "Yǐqián wǒ méi zuòguo gāotiě.", "Trước đây tôi chưa đi tàu cao tốc."),
+      }),
+      w("该", "gāi", "cai", "nên; đến lúc phải", {
+        pos: "động từ năng nguyện",
+        note: "该……了 = đến lúc phải… rồi: 该走了 (phải đi thôi).",
+        example: s("十一点了，该睡觉了。", "Shíyī diǎn le, gāi shuìjiào le.", "Mười một giờ rồi, phải đi ngủ thôi."),
+      }),
+      w("如果", "rúguǒ", "như quả", "nếu", {
+        pos: "liên từ",
+        note: "如果……，就…… = nếu… thì….",
+        example: s("如果明天下雨，我们就不去了。", "Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.", "Nếu mai mưa thì mình không đi nữa."),
+      }),
+      w("迟到", "chídào", "trì đáo", "đến muộn", {
+        pos: "động từ",
+        note: "迟 trì = chậm (như “trì hoãn”), 到 = đến.",
+        example: s("别迟到了！", "Bié chídào le!", "Đừng đến muộn nhé!"),
+      }),
+      w("急", "jí", "cấp", "vội, gấp; sốt ruột", {
+        pos: "tính từ",
+        note: "Đã gặp trong 着急. 别急 = đừng vội.",
+        example: s("别急，时间还早。", "Bié jí, shíjiān hái zǎo.", "Đừng vội, còn sớm mà."),
+      }),
+      w("沙发", "shāfā", "sa phát", "ghế sô pha", {
+        pos: "danh từ",
+        note: "Phiên âm từ “sofa”.",
+        example: s("他在沙发上睡着了。", "Tā zài shāfā shang shuìzháo le.", "Anh ấy ngủ quên trên sô pha."),
+      }),
+      w("刷", "shuā", "loát", "quét, chải; lướt (điện thoại)", {
+        pos: "động từ",
+        note: "刷牙 = đánh răng, 刷卡 = quẹt thẻ, 刷手机 = lướt điện thoại.",
+        example: s("别一直刷手机了。", "Bié yìzhí shuā shǒujī le.", "Đừng lướt điện thoại suốt thế."),
+      }),
+      w("充电宝", "chōngdiànbǎo", "sung điện bảo", "sạc dự phòng", {
+        pos: "danh từ",
+        note: "充电 = sạc điện, 宝 = báu vật. Từ vượt chuẩn HSK 3.",
+        example: s("我带了充电宝。", "Wǒ dài le chōngdiànbǎo.", "Tôi mang sạc dự phòng rồi."),
+      }),
+      w("耳机", "ěrjī", "nhĩ cơ", "tai nghe", {
+        pos: "danh từ",
+        note: "耳 nhĩ = tai, 机 = máy.",
+        example: s("你的耳机在我这儿。", "Nǐ de ěrjī zài wǒ zhèr.", "Tai nghe của bạn ở chỗ mình."),
+      }),
+      w("行", "xíng", "hành", "được, ổn", {
+        pos: "động từ / tính từ",
+        note: "行！ = được! 不行 = không được. Khác 行 háng trong 银行.",
+        example: s("明天九点，行吗？", "Míngtiān jiǔ diǎn, xíng ma?", "Mai chín giờ, được không?"),
+      }),
+      w("路口", "lùkǒu", "lộ khẩu", "ngã tư, giao lộ", {
+        pos: "danh từ",
+        note: "路 = đường, 口 = cửa, miệng.",
+        example: s("在前面路口往右走。", "Zài qiánmian lùkǒu wǎng yòu zǒu.", "Đến ngã tư phía trước rẽ phải."),
+      }),
+      w("红绿灯", "hónglǜdēng", "hồng lục đăng", "đèn giao thông", {
+        pos: "danh từ",
+        note: "Đèn đỏ (红) và đèn xanh (绿).",
+        example: s("过了红绿灯就到了。", "Guò le hónglǜdēng jiù dào le.", "Qua đèn giao thông là tới."),
+      }),
+      w("小心", "xiǎoxīn", "tiểu tâm", "cẩn thận", {
+        pos: "động từ / tính từ",
+        note: "小心！ = cẩn thận!",
+        example: s("过马路要小心。", "Guò mǎlù yào xiǎoxīn.", "Qua đường phải cẩn thận."),
+      }),
+      w("电梯", "diàntī", "điện thê", "thang máy, thang cuốn", {
+        pos: "danh từ",
+        note: "梯 thê = cái thang.",
+        example: s("我们坐电梯上去吧。", "Wǒmen zuò diàntī shàngqu ba.", "Mình đi thang máy lên nhé."),
+      }),
+      w("检查", "jiǎnchá", "kiểm tra", "kiểm tra, khám", {
+        pos: "động từ",
+        note: "“Kiểm tra” – giống hệt tiếng Việt. 检查身体 = khám sức khoẻ.",
+        example: s("请检查一下你的行李。", "Qǐng jiǎnchá yíxià nǐ de xíngli.", "Mời kiểm tra hành lý của bạn."),
+      }),
+      w("检票", "jiǎnpiào", "kiểm phiếu", "soát vé", {
+        pos: "động từ",
+        note: "检 = kiểm, 票 = vé.",
+        example: s("十点开始检票。", "Shí diǎn kāishǐ jiǎnpiào.", "Mười giờ bắt đầu soát vé."),
+      }),
+      w("必须", "bìxū", "tất tu", "phải, bắt buộc", {
+        pos: "phó từ",
+        note: "Mạnh hơn 应该: việc nhất định phải làm.",
+        example: s("坐高铁必须带护照。", "Zuò gāotiě bìxū dài hùzhào.", "Đi tàu cao tốc bắt buộc mang hộ chiếu."),
+      }),
+      w("安静", "ānjìng", "an tĩnh", "yên tĩnh", {
+        pos: "tính từ",
+        note: "“An tĩnh” – yên tĩnh.",
+        example: s("车上很安静。", "Chē shang hěn ānjìng.", "Trên tàu rất yên tĩnh."),
+      }),
+      w("选择", "xuǎnzé", "tuyển trạch", "chọn, lựa chọn", {
+        pos: "động từ / danh từ",
+        note: "Trang trọng hơn 选.",
+        example: s("你可以选择你喜欢的菜。", "Nǐ kěyǐ xuǎnzé nǐ xǐhuan de cài.", "Bạn có thể chọn món mình thích."),
+      }),
+      w("常用", "chángyòng", "thường dụng", "hay dùng, thông dụng", {
+        pos: "tính từ",
+        note: "常用词 = từ thông dụng.",
+        example: s("这是一个常用的词。", "Zhè shì yí ge chángyòng de cí.", "Đây là một từ thông dụng."),
+      }),
+      w("分开", "fēnkāi", "phân khai", "tách ra, rời nhau", {
+        pos: "động từ",
+        note: "分 = chia, 开 = ra.",
+        example: s("我们分开坐吧。", "Wǒmen fēnkāi zuò ba.", "Mình ngồi riêng ra nhé."),
+      }),
+      w("后来", "hòulái", "hậu lai", "sau đó, về sau", {
+        pos: "danh từ",
+        note: "Chỉ dùng kể chuyện đã qua. Nói về tương lai dùng 以后.",
+        example: s("后来我们又见面了。", "Hòulái wǒmen yòu jiànmiàn le.", "Sau đó chúng tôi lại gặp nhau."),
+      }),
+      w("越", "yuè", "việt", "càng", {
+        pos: "phó từ",
+        note: "越来越 + tính từ = càng ngày càng….",
+        example: s("天气越来越热了。", "Tiānqì yuè lái yuè rè le.", "Trời càng ngày càng nóng."),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Phải đi thôi!",
+        scene: "Được nghỉ ba ngày, Lan và Nguyệt định đi tàu cao tốc thăm nhà Tiểu Lý.",
+        lines: [
+          l("Lan", "八点了，该走了！如果迟到了，就坐不上高铁了。", "Bā diǎn le, gāi zǒu le! Rúguǒ chídào le, jiù zuò bu shàng gāotiě le.", "Tám giờ rồi, phải đi thôi! Nếu muộn là lỡ tàu đấy."),
+          l("Nguyệt", "别急，别急。我在沙发上刷一会儿手机。", "Bié jí, bié jí. Wǒ zài shāfā shang shuā yíhuìr shǒujī.", "Từ từ, từ từ. Em lướt điện thoại trên sô pha một lát."),
+          l("Lan", "充电宝和耳机你带了吗？", "Chōngdiànbǎo hé ěrjī nǐ dài le ma?", "Sạc dự phòng với tai nghe em mang chưa?"),
+          l("Nguyệt", "都带了。放假以前我就打算坐一次中国的高铁。", "Dōu dài le. Fàngjià yǐqián wǒ jiù dǎsuàn zuò yí cì Zhōngguó de gāotiě.", "Mang cả rồi. Trước kỳ nghỉ em đã định đi tàu cao tốc Trung Quốc một lần."),
+          l("Lan", "行了，快走吧！", "Xíng le, kuài zǒu ba!", "Được rồi, đi nhanh lên!"),
+        ],
+      },
+      {
+        title: "Đến ga Bắc Kinh Nam",
+        scene: "Minh lái xe đưa hai chị em ra ga.",
+        lines: [
+          l("Minh", "前面路口有红绿灯，过了红绿灯就是北京南站。", "Qiánmian lùkǒu yǒu hónglǜdēng, guò le hónglǜdēng jiù shì Běijīng Nánzhàn.", "Ngã tư phía trước có đèn giao thông, qua đèn là tới ga Bắc Kinh Nam."),
+          l("Nguyệt", "车站真大！我们先去哪儿？", "Chēzhàn zhēn dà! Wǒmen xiān qù nǎr?", "Nhà ga to thật! Mình đi đâu trước ạ?"),
+          l("Minh", "先检查行李，再坐电梯上二层检票。坐高铁必须带护照。", "Xiān jiǎnchá xíngli, zài zuò diàntī shàng èr céng jiǎnpiào. Zuò gāotiě bìxū dài hùzhào.", "Kiểm tra hành lý trước, rồi đi thang máy lên tầng hai soát vé. Đi tàu cao tốc bắt buộc mang hộ chiếu."),
+          l("Lan", "护照在这儿。谢谢你送我们！", "Hùzhào zài zhèr. Xièxie nǐ sòng wǒmen!", "Hộ chiếu đây rồi. Cảm ơn bạn đưa bọn mình đi!"),
+          l("Minh", "不客气。人多，小心你们的东西！", "Bú kèqi. Rén duō, xiǎoxīn nǐmen de dōngxi!", "Không có gì. Đông người, cẩn thận đồ đạc nhé!"),
+        ],
+      },
+      {
+        title: "Trên tàu",
+        scene: "Tàu chạy êm, hai chị em nói chuyện nhỏ nhẹ.",
+        lines: [
+          l("Nguyệt", "高铁上真安静！可是我们怎么分开坐了？", "Gāotiě shang zhēn ānjìng! Kěshì wǒmen zěnme fēnkāi zuò le?", "Trên tàu yên tĩnh thật! Nhưng sao mình lại phải ngồi tách nhau?"),
+          l("Lan", "买票的时候人太多了，没有别的选择。", "Mǎi piào de shíhou rén tài duō le, méiyǒu biéde xuǎnzé.", "Lúc mua vé đông người quá, không còn lựa chọn nào khác."),
+          l("Nguyệt", "姐姐，我饿了。", "Jiějie, wǒ è le.", "Chị ơi, em đói rồi."),
+          l("Lan", "高铁上可以点外卖，到了下一站就送上来。你用手机选择吧。", "Gāotiě shang kěyǐ diǎn wàimài, dào le xià yí zhàn jiù sòng shànglai. Nǐ yòng shǒujī xuǎnzé ba.", "Trên tàu cao tốc gọi đồ ăn được, đến ga sau là người ta mang lên. Em chọn bằng điện thoại đi."),
+          l("Nguyệt", "太方便了！坐高铁的人越来越多，我也越来越喜欢中国了。", "Tài fāngbiàn le! Zuò gāotiě de rén yuè lái yuè duō, wǒ yě yuè lái yuè xǐhuan Zhōngguó le.", "Tiện quá! Người đi tàu cao tốc càng ngày càng đông, em cũng càng ngày càng thích Trung Quốc."),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "该……了: đến lúc phải… rồi",
+        pattern: "(Chủ ngữ) + 该 + Động từ (+ Tân ngữ) + 了",
+        explanation:
+          "Nói rằng đã đến lúc phải làm một việc, hay dùng trong văn nói: 该走了 (phải đi thôi), 该起床了 (đến giờ dậy rồi). Trước đó thường có câu nói về thời gian: 八点了，该走了.",
+        compareVi: "Giống “phải… thôi”, “đến lúc… rồi” trong tiếng Việt.",
+        examples: [
+          s("八点了，该走了。", "Bā diǎn le, gāi zǒu le.", "Tám giờ rồi, phải đi thôi."),
+          s("十一点了，你该睡觉了。", "Shíyī diǎn le, nǐ gāi shuìjiào le.", "Mười một giờ rồi, con phải đi ngủ thôi."),
+          s("下一个该你了。", "Xià yí ge gāi nǐ le.", "Tiếp theo đến lượt bạn rồi."),
+        ],
+      },
+      {
+        title: "如果……，就……: nếu… thì…",
+        pattern: "如果 + Giả thiết，(Chủ ngữ) + 就 + Kết quả",
+        explanation:
+          "Vế sau 如果 là một giả thiết, vế sau 就 là kết quả nếu giả thiết xảy ra. 就 đứng sau chủ ngữ của vế sau: 如果下雨，我们就不去了.",
+        compareVi: "Giống “nếu… thì…”. Chú ý: 就 đứng SAU chủ ngữ (我们就), khác tiếng Việt “thì chúng ta…”.",
+        examples: [
+          s("如果迟到了，就坐不上高铁了。", "Rúguǒ chídào le, jiù zuò bu shàng gāotiě le.", "Nếu muộn thì lỡ tàu cao tốc."),
+          s("如果明天下雨，我们就不去了。", "Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.", "Nếu mai mưa thì mình không đi nữa."),
+          s("如果你有时间，就来我家玩儿吧。", "Rúguǒ nǐ yǒu shíjiān, jiù lái wǒ jiā wánr ba.", "Nếu bạn có thời gian thì đến nhà mình chơi nhé."),
+        ],
+      },
+      {
+        title: "越来越: càng ngày càng",
+        pattern: "Chủ ngữ + 越来越 + Tính từ / Động từ tâm lý (+ 了)",
+        explanation:
+          "Nói mức độ tăng dần theo thời gian: 越来越多 (càng ngày càng nhiều), 越来越喜欢 (càng ngày càng thích). Không đặt 很, 非常 trước tính từ trong cấu trúc này.",
+        compareVi: "Giống hệt “càng ngày càng” trong tiếng Việt. Không nói 越来越很好.",
+        examples: [
+          s("坐高铁的人越来越多。", "Zuò gāotiě de rén yuè lái yuè duō.", "Người đi tàu cao tốc càng ngày càng đông."),
+          s("你的中文越来越好了。", "Nǐ de Zhōngwén yuè lái yuè hǎo le.", "Tiếng Trung của bạn càng ngày càng giỏi."),
+          s("我越来越喜欢北京了。", "Wǒ yuè lái yuè xǐhuan Běijīng le.", "Tôi càng ngày càng thích Bắc Kinh."),
+        ],
+      },
+    ],
+    characters: [
+      c("铁", "tiě", "thiết", "sắt", "Kim loại (钅) mất (失) độ sáng – sắt.", "钅 (kim – kim loại) + 失 (thất)"),
+      c("急", "jí", "cấp", "vội, gấp", "Trong lòng (心) cuống quýt như bị đuổi theo.", "⺈ + 彐 + 心 (tâm – tim)"),
+      c("该", "gāi", "cai", "nên, phải", "Lời nói (讠) cần nói ra – điều nên làm.", "讠 (ngôn – lời nói) + 亥 (hợi)"),
+      c("如", "rú", "như", "như; nếu", "Người con gái (女) nói (口) như lời đã hứa.", "女 (nữ) + 口 (khẩu)"),
+      c("越", "yuè", "việt", "vượt; càng", "Chạy (走) vượt qua – càng lúc càng xa.", "走 (tẩu – chạy) + 戉 (việt)"),
+    ],
+    arrange: [
+      { vi: "Tám giờ rồi, phải đi thôi.", tokens: ["八点了，", "该", "走", "了"], pinyin: "Bā diǎn le, gāi zǒu le." },
+      { vi: "Nếu mai mưa thì mình không đi nữa.", tokens: ["如果", "明天下雨，", "我们", "就", "不去了"], pinyin: "Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le." },
+      { vi: "Người đi tàu cao tốc càng ngày càng đông.", tokens: ["坐高铁的人", "越来越", "多"], pinyin: "Zuò gāotiě de rén yuè lái yuè duō." },
+    ],
+    culture: {
+      title: "Tàu cao tốc Trung Quốc",
+      body:
+        "Trung Quốc có mạng đường sắt cao tốc dài nhất thế giới, tàu chạy tới 350 km/h: Bắc Kinh – Thượng Hải chỉ hơn 4 tiếng. Người nước ngoài mua vé bằng hộ chiếu, qua cửa soát vé bằng chính hộ chiếu đó. Nên đến ga sớm 30–40 phút vì phải kiểm tra hành lý như ở sân bay. Trên tàu có thể đặt đồ ăn qua ứng dụng, nhân viên mang đến tận chỗ ngồi.",
     },
   },
 ];

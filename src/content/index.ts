@@ -32,7 +32,7 @@ export const units: Unit[] = [
   { id: "hsk2-1", level: "HSK 2", title: "Chặng 4 · Đi chơi & thăm nhà", subtitle: "Mời ăn, đi lại, kỳ nghỉ, mua quần áo, thăm nhà bạn", color: "jade", lessons: hsk2Chang1 },
   { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Sở thích & so sánh", subtitle: "Sinh nhật, thể thao, quán ăn, trà sữa, ôn thi", color: "indigo", lessons: hsk2Chang2 },
   { id: "hsk2-3", level: "HSK 2", title: "Chặng 6 · Cuộc sống ở Bắc Kinh", subtitle: "Ốm đau, thời tiết, lớp học, ăn Tết, Di Hoà Viên", color: "gold", lessons: hsk2Chang3 },
-  { id: "hsk3-1", level: "HSK 3", title: "Chặng 7 · Trở lại Bắc Kinh", subtitle: "Đón ở sân bay, đi ăn, chuyển nhà", color: "jade", lessons: hsk3Chang1 },
+  { id: "hsk3-1", level: "HSK 3", title: "Chặng 7 · Trở lại Bắc Kinh", subtitle: "Sân bay, chuyển nhà, thảo nguyên, leo núi, tàu cao tốc", color: "jade", lessons: hsk3Chang1 },
 ];
 
 export const allLessons: Lesson[] = units.flatMap((u) => u.lessons);

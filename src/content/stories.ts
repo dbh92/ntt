@@ -255,4 +255,48 @@ export const stories: Story[] = [
       { q: "Ăn xong, mọi người làm gì?", options: ["Cùng xem phim", "Đi hát", "Về nhà ngay", "Chơi bóng rổ"], answer: 0 },
     ],
   },
+
+  /* ============================== TRUYỆN 7 ============================== */
+  {
+    slug: "truyen-7-ky-nghi-cua-nguyet",
+    number: 7,
+    title: "Kỳ nghỉ của Nguyệt",
+    titleZh: "我的中国假期",
+    titlePinyin: "Wǒ de Zhōngguó jiàqī",
+    summary: "Nguyệt kể lại một tháng ở Trung Quốc: sân bay, nhà mới, thảo nguyên, leo núi và tàu cao tốc.",
+    icon: "旅",
+    afterLesson: "hsk3-bai-6-tau-cao-toc",
+    glossary: [LAN, MINH, g("阮月", "Ruǎn Yuè", "Nguyễn Nguyệt", "Nguyễn Nguyệt (tên người)")],
+    paragraphs: [
+      [
+        s("我叫阮月，是阮兰的妹妹。", "Wǒ jiào Ruǎn Yuè, shì Ruǎn Lán de mèimei.", "Tôi tên là Nguyễn Nguyệt, là em gái của Nguyễn Lan."),
+        s("这个假期，我跟姐姐一起来了北京。", "Zhège jiàqī, wǒ gēn jiějie yìqǐ lái le Běijīng.", "Kỳ nghỉ này, tôi cùng chị gái đến Bắc Kinh."),
+        s("下了飞机，我发现护照不见了，着急得很。", "Xià le fēijī, wǒ fāxiàn hùzhào bújiàn le, zháojí de hěn.", "Vừa xuống máy bay, tôi phát hiện hộ chiếu không thấy đâu, cuống lắm."),
+        s("后来，护照在箱子里找到了。", "Hòulái, hùzhào zài xiāngzi li zhǎodào le.", "Sau đó, hộ chiếu được tìm thấy trong va li."),
+      ],
+      [
+        s("我们搬到了王明住的小区。", "Wǒmen bān dào le Wáng Míng zhù de xiǎoqū.", "Chúng tôi chuyển đến khu nhà nơi Vương Minh ở."),
+        s("小区里有花园，环境挺好的。", "Xiǎoqū li yǒu huāyuán, huánjìng tǐng hǎo de.", "Trong khu có vườn hoa, môi trường khá tốt."),
+        s("王明又热情又有意思，他总是帮助我们。", "Wáng Míng yòu rèqíng yòu yǒu yìsi, tā zǒngshì bāngzhù wǒmen.", "Vương Minh vừa nhiệt tình vừa vui tính, lúc nào cũng giúp đỡ chúng tôi."),
+      ],
+      [
+        s("放假的时候，我们去了草原。", "Fàngjià de shíhou, wǒmen qù le cǎoyuán.", "Lúc được nghỉ, chúng tôi đi thảo nguyên."),
+        s("草原跟北京一点儿也不一样，除了马以外，还有很多牛和羊。", "Cǎoyuán gēn Běijīng yìdiǎnr yě bù yíyàng, chúle mǎ yǐwài, hái yǒu hěn duō niú hé yáng.", "Thảo nguyên khác hẳn Bắc Kinh, ngoài ngựa ra còn rất nhiều bò và cừu."),
+        s("我第一次骑马，开始有点儿着急，后来就不急了。", "Wǒ dì yī cì qí mǎ, kāishǐ yǒudiǎnr zháojí, hòulái jiù bù jí le.", "Lần đầu cưỡi ngựa, lúc đầu tôi hơi cuống, sau đó thì bình tĩnh lại."),
+        s("回到北京，我们还去爬了山，照了很多照片，张张都好看。", "Huí dào Běijīng, wǒmen hái qù pá le shān, zhào le hěn duō zhàopiàn, zhāngzhāng dōu hǎokàn.", "Về đến Bắc Kinh, chúng tôi còn đi leo núi, chụp rất nhiều ảnh, tấm nào cũng đẹp."),
+      ],
+      [
+        s("最后，我们坐高铁去看朋友。", "Zuìhòu, wǒmen zuò gāotiě qù kàn péngyou.", "Cuối cùng, chúng tôi đi tàu cao tốc thăm bạn."),
+        s("高铁又快又安静，在车上还可以点外卖。", "Gāotiě yòu kuài yòu ānjìng, zài chē shang hái kěyǐ diǎn wàimài.", "Tàu cao tốc vừa nhanh vừa yên tĩnh, trên tàu còn gọi được đồ ăn."),
+        s("我的中文越来越好，我也越来越喜欢中国了。", "Wǒ de Zhōngwén yuè lái yuè hǎo, wǒ yě yuè lái yuè xǐhuan Zhōngguó le.", "Tiếng Trung của tôi càng ngày càng tốt, tôi cũng càng ngày càng thích Trung Quốc."),
+        s("如果明年还有时间，我一定再来！", "Rúguǒ míngnián hái yǒu shíjiān, wǒ yídìng zài lái!", "Nếu sang năm còn thời gian, tôi nhất định sẽ quay lại!"),
+      ],
+    ],
+    questions: [
+      { q: "Vừa xuống máy bay, Nguyệt gặp chuyện gì?", options: ["Không thấy hộ chiếu", "Mất điện thoại", "Máy bay trễ giờ", "Lạc chị gái"], answer: 0 },
+      { q: "Khu nhà mới của hai chị em có gì?", options: ["Vườn hoa", "Bể bơi", "Ngân hàng", "Sân bóng"], answer: 0 },
+      { q: "Lần đầu cưỡi ngựa, Nguyệt thấy thế nào?", options: ["Lúc đầu hơi cuống, sau bình tĩnh lại", "Không cuống chút nào", "Cuống đến cuối", "Không dám cưỡi"], answer: 0 },
+      { q: "Nguyệt khen tàu cao tốc thế nào?", options: ["Vừa nhanh vừa yên tĩnh", "Rẻ và đông người", "Chậm nhưng sạch", "Ồn nhưng tiện"], answer: 0 },
+    ],
+  },
 ];
