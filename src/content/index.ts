@@ -5,6 +5,7 @@ import { hsk2Chang1 } from "./hsk2-chang-1";
 import { hsk2Chang2 } from "./hsk2-chang-2";
 import { hsk2Chang3 } from "./hsk2-chang-3";
 import { hsk3Chang1 } from "./hsk3-chang-1";
+import { hsk3Chang2 } from "./hsk3-chang-2";
 import { pinyinLessons } from "./pinyin-course";
 import { stories } from "./stories";
 import type { HskLesson, Lesson, Story, Unit, Word } from "./types";
@@ -22,7 +23,7 @@ export const FREE_HSK_LESSONS = 3;
 const hsk1 = [...hsk1Chang1, ...hsk1Chang2, ...hsk1Chang3];
 const hsk2 = [...hsk2Chang1, ...hsk2Chang2, ...hsk2Chang3];
 // HSK 3: 18 bài, 3 chặng × 6 bài (đang viết dần)
-const hsk3 = [...hsk3Chang1];
+const hsk3 = [...hsk3Chang1, ...hsk3Chang2];
 
 export const units: Unit[] = [
   { id: "pinyin", level: "Khởi động", title: "Nhập môn Pinyin", subtitle: "Phát âm chuẩn ngay từ đầu", color: "vermilion", lessons: pinyinLessons },
@@ -33,6 +34,7 @@ export const units: Unit[] = [
   { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Sở thích & so sánh", subtitle: "Sinh nhật, thể thao, quán ăn, trà sữa, ôn thi", color: "indigo", lessons: hsk2Chang2 },
   { id: "hsk2-3", level: "HSK 2", title: "Chặng 6 · Cuộc sống ở Bắc Kinh", subtitle: "Ốm đau, thời tiết, lớp học, ăn Tết, Di Hoà Viên", color: "gold", lessons: hsk2Chang3 },
   { id: "hsk3-1", level: "HSK 3", title: "Chặng 7 · Trở lại Bắc Kinh", subtitle: "Sân bay, chuyển nhà, thảo nguyên, leo núi, tàu cao tốc", color: "jade", lessons: hsk3Chang1 },
+  { id: "hsk3-2", level: "HSK 3", title: "Chặng 8 · Sống khoẻ, chơi vui", subtitle: "Mua quà cưới, nằm viện, hội thao", color: "indigo", lessons: hsk3Chang2 },
 ];
 
 export const allLessons: Lesson[] = units.flatMap((u) => u.lessons);
