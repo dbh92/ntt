@@ -33,7 +33,15 @@ export function DialogueStep({ dialogues, onDone, done }: { dialogues: Dialogue[
   const d = dialogues[tab];
   const speakers = [...new Set(d.lines.map((l) => l.speaker))];
 
-  useEffect(() => () => stopSpeaking(), []);
+  // Rời màn (bấm X, sang bước khác): chặn vòng "Nghe cả bài" trước khi tắt tiếng,
+  // vì tắt tiếng sẽ báo câu đang đọc "đã xong" và vòng lặp sẽ đọc tiếp câu sau
+  useEffect(
+    () => () => {
+      stopRef.current = true;
+      stopSpeaking();
+    },
+    [],
+  );
 
   async function playAll() {
     if (playing !== null) {

@@ -387,12 +387,28 @@ function Feedback({
   const diff = expected.map((e, i) => [e, answered.chosen[i]] as const).find(([e, c]) => e !== c);
   const tip = diff ? tipFor(diff[0], diff[1]) : "";
 
+  // Lượt so sánh đang chạy: bấm lại, sang câu khác hay thoát thì lượt cũ không đọc tiếp âm thứ hai
+  const compareRun = useRef(0);
+  useEffect(
+    () => () => {
+      compareRun.current++;
+    },
+    [],
+  );
+
   function compare() {
     if (q.kind !== "single") return;
     const first = q.syllable.tones[answered.chosen[0]].char;
     const second = q.syllable.tones[q.answer].char;
+    const run = ++compareRun.current;
     // Đọc âm bạn chọn, xong mới đọc âm đúng
-    void speak(first, { rate: 0.8, onEnd: () => setTimeout(() => void speak(second, { rate: 0.8 }), 450) });
+    void speak(first, {
+      rate: 0.8,
+      onEnd: () =>
+        setTimeout(() => {
+          if (run === compareRun.current) void speak(second, { rate: 0.8 });
+        }, 450),
+    });
   }
 
   return (

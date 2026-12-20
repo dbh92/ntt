@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
 import "lxgw-wenkai-webfont/lxgwwenkai-bold.css";
 import "./globals.css";
 import { site, siteUrl } from "@/config/site";
 import { OfflineStatus } from "@/components/app/offline-status";
+import { StopAudioOnNavigate } from "@/components/app/stop-audio-on-navigate";
 
 const beVietnam = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
@@ -38,6 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full font-sans">
         {children}
         <OfflineStatus />
+        <Suspense fallback={null}>
+          <StopAudioOnNavigate />
+        </Suspense>
       </body>
     </html>
   );

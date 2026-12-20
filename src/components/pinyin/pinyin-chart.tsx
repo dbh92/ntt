@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Play, Volume2, X } from "lucide-react";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { decompose, FINAL_GROUPS, INITIALS, type ChartGrid } from "@/lib/pinyin-chart";
 import { markTone, type Tone } from "@/lib/pinyin";
 import { speak, stopSpeaking } from "@/lib/audio";
@@ -42,6 +42,14 @@ export function PinyinChart({ grid, chart }: { grid: ChartGrid; chart: ChartData
       });
     });
   }
+
+  useEffect(
+    () => () => {
+      playId.current++;
+      stopSpeaking();
+    },
+    [],
+  );
 
   async function playAll(syl: string) {
     const id = ++playId.current;
