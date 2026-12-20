@@ -107,13 +107,13 @@ Tổng cộng có khoảng 106 thẻ từ mới và 11 điểm ngữ pháp mới
 
 Sau mỗi đợt đều chạy `content:check`, `npm test`, `typecheck`, `lint`, `build` và mở thử trên máy.
 
-| Đợt | Việc |
-|---|---|
-| 0 | Dữ liệu chuẩn + kiểm tra độ phủ trong `content:check` (mục 5.1, 5.2), để đo được tiến độ |
-| 1 | Bài 1–5 (Chặng 1) |
-| 2 | Bài 6–10 (Chặng 2) |
-| 3 | Bài 11–15 (Chặng 3) |
-| 4 | Dọn HSK 2 cũ, truyện, trang chủ, README; kiểm tra toàn bộ rồi commit |
+| Đợt | Việc | Trạng thái |
+|---|---|---|
+| 0 | Dữ liệu chuẩn + kiểm tra độ phủ trong `content:check` (mục 5.1, 5.2), để đo được tiến độ | Xong |
+| 1 | Bài 1–5 (Chặng 1) | Xong |
+| 2 | Bài 6–10 (Chặng 2) | Xong |
+| 3 | Bài 11–15 (Chặng 3). Đưa lại thẻ 弟弟, 卖, 这个, 都 và tên riêng 汉语 (đang tạm mất vì bài cũ chứa chúng đã bị bỏ) | |
+| 4 | Dọn HSK 2 cũ, truyện, trang chủ, README; kiểm tra toàn bộ rồi commit | |
 
 ## 7. Rủi ro và lưu ý
 
@@ -128,4 +128,4 @@ Sau mỗi đợt đều chạy `content:check`, `npm test`, `typecheck`, `lint`,
   - Nghe 4 phần × 5 câu, Đọc 4 phần × 5 câu.
   - Đáp án bằng tiếng Trung có pinyin, nhiều câu dùng tranh.
 - **HSK 2 theo chuẩn mới:** 15 bài, khoảng 200 từ, 45 điểm ngữ pháp. Đề thi thêm phần Viết. Xem [tu-vung-hsk2.md](tu-vung-hsk2.md).
-- **HSK 3:** 18 bài, thêm 500 từ.
+- **HSK 3:** 18 bài, thêm 500 từ. Lộ trình chung: [lo-trinh.md](lo-trinh.md).

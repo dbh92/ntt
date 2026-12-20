@@ -63,7 +63,7 @@ export const stories: Story[] = [
       [
         s("我叫阮兰。我家有五口人：爸爸、妈妈、哥哥、妹妹和我。", "Wǒ jiào Ruǎn Lán. Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.", "Tôi tên là Nguyễn Lan. Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi."),
         s("爸爸是医生，妈妈是老师。", "Bàba shì yīshēng, māma shì lǎoshī.", "Bố là bác sĩ, mẹ là giáo viên."),
-        s("哥哥今年二十岁，他去北京学习汉语。", "Gēge jīnnián èrshí suì, tā qù Běijīng xuéxí Hànyǔ.", "Anh trai năm nay hai mươi tuổi, anh ấy đi Bắc Kinh học tiếng Trung."),
+        s("哥哥今年二十岁，他去北京学习中文。", "Gēge jīnnián èrshí suì, tā qù Běijīng xuéxí Zhōngwén.", "Anh trai năm nay hai mươi tuổi, anh ấy đi Bắc Kinh học tiếng Trung."),
         s("妹妹七岁。", "Mèimei qī suì.", "Em gái bảy tuổi."),
       ],
       [
@@ -106,7 +106,7 @@ export const stories: Story[] = [
       [
         s("商店在他家后面。", "Shāngdiàn zài tā jiā hòumiàn.", "Cửa hàng ở phía sau nhà cậu ấy."),
         s("他去商店买苹果。", "Tā qù shāngdiàn mǎi píngguǒ.", "Cậu ấy đi đến cửa hàng mua táo."),
-        s("“苹果怎么卖？”", "“Píngguǒ zěnme mài?”", "“Táo bán thế nào ạ?”"),
+        s("“苹果多少钱？”", "“Píngguǒ duōshao qián?”", "“Táo bao nhiêu tiền ạ?”"),
         s("“这个苹果三块，那个苹果两块。”", "“Zhège píngguǒ sān kuài, nàge píngguǒ liǎng kuài.”", "“Loại táo này ba tệ, loại kia hai tệ.”"),
         s("“我想买五个便宜的。”", "“Wǒ xiǎng mǎi wǔ ge piányi de.”", "“Cháu muốn mua năm quả loại rẻ.”"),
         s("“好，五个苹果，十块钱。”", "“Hǎo, wǔ ge píngguǒ, shí kuài qián.”", "“Được, năm quả táo, mười tệ.”"),
@@ -135,7 +135,7 @@ export const stories: Story[] = [
     summary: "Lan cần một chiếc áo mới để đi nhảy, Vương Minh đi chọn cùng.",
     icon: "红",
     afterLesson: "bai-16-quan-ao-mau-sac",
-    glossary: [LAN, MINH, g("每天", "měi tiān", "mỗi thiên", "mỗi ngày"), g("朋友", "péngyou", "bằng hữu", "bạn bè")],
+    glossary: [LAN, MINH, g("每天", "měi tiān", "mỗi thiên", "mỗi ngày")],
     paragraphs: [
       [
         s("阮兰在一个公司工作。", "Ruǎn Lán zài yí ge gōngsī gōngzuò.", "Nguyễn Lan làm việc ở một công ty."),

@@ -43,6 +43,7 @@ function checkLine(where: string, zh: string, py: string) {
     if (ch === "儿" && mine === "r") return;
     if (ch === "〇") return;
     if (ch === "了" && mine === "le") return; // trợ từ 了 đọc nhẹ "le", pinyin-pro đôi khi gợi ý "liǎo"
+    if (ch === "一" && mine === "yao") return; // đọc số điện thoại, số phòng: 一 là yāo
     if (ch === "谁" && mine === "shei") return; // shéi / shuí đều đúng, giáo trình dùng shéi
     if (theirs && mine !== theirs) warn(`${where}: ${ch} viết "${syl[i]}", pinyin-pro gợi ý "${ref[i]}"`);
   });
@@ -113,7 +114,7 @@ for (const story of allStories) {
 const CAST = ["阮兰", "王明", "李老师"]; // nhân vật xuyên suốt khoá học
 const EXTRA_WORDS = new Set(["越南"]); // từ ngoài chuẩn nhưng cần cho người Việt
 const learned = new Set(CAST.flatMap(hanChars));
-const levelsBelow = (level: 1 | 2) => ([1, 2] as const).filter((x) => x < level);
+const levelsBelow = (level: 1 | 2 | 3) => ([1, 2, 3] as const).filter((x) => x < level);
 for (const lesson of allLessons) {
   if (lesson.kind !== "hsk") continue;
   for (const w of lesson.words) hanChars(w.hanzi).forEach((ch) => learned.add(ch));
@@ -146,7 +147,7 @@ for (const lesson of allLessons) {
     if (unknown.length) err(`${where}: chữ chưa học ${unknown.join(" ")} – "${zh}"`);
   }
 }
-for (const level of [1, 2] as const) {
+for (const level of [1, 2, 3] as const) {
   const placed = new Set(
     allLessons.flatMap((l) => {
       const tag = l.kind === "hsk" ? l.hsk3 : undefined;

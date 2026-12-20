@@ -87,7 +87,7 @@ export type HskLesson = {
    * Bài này khớp bài `lesson` của cấp `level` theo chuẩn HSK 3.0 (giáo trình 《新HSK教程》).
    * content:check sẽ đòi đủ thẻ từ chuẩn của bài đó và báo chữ chưa học trong câu.
    */
-  hsk3?: { level: 1 | 2; lesson: number };
+  hsk3?: { level: 1 | 2 | 3; lesson: number };
 };
 
 /* -------------------------- Khoá Pinyin -------------------------- */
