@@ -115,7 +115,7 @@ Sau mỗi đợt đều chạy `content:check`, `npm test`, `typecheck`, `lint`,
 | 3 | Bài 11–15 (Chặng 3). Đưa lại thẻ 弟弟, 卖, 这个, 都, 汉语, 北京 | Xong: 299/299 từ chuẩn có thẻ đúng bài |
 | 4 | Dọn HSK 2 cũ, truyện, trang chủ, README; kiểm tra toàn bộ rồi commit | Truyện 1–3, trang chủ, README đã cập nhật. HSK 2 cũ dọn khi viết lại HSK 2. |
 
-Thẻ đang tạm mất (bài cũ chứa chúng đã bị bỏ, sẽ có lại khi viết HSK 2 / HSK 3): 生日, 姓, 前面, 后面 (HSK 2); 客气 (HSK 3); 多大, 吃饭, 火车站 (ngoài chuẩn, không làm lại thẻ).
+Thẻ đang tạm mất (bài cũ chứa chúng đã bị bỏ, sẽ có lại khi viết HSK 2 / HSK 3): 生日 (HSK 2 bài 6), 后面 (bài 10), 姓 và 前面 (bài 14), 从 (bài 7), 希望 (bài 13), 眼睛 (bài 14) (HSK 2); 客气 (HSK 3); 多大, 吃饭, 火车站 (ngoài chuẩn, không làm lại thẻ).
 
 ## 7. Rủi ro và lưu ý
 

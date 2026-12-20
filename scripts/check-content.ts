@@ -123,18 +123,20 @@ for (const lesson of allLessons) {
   console.log(`• ${lesson.slug} ↔ chuẩn HSK ${tag.level} bài ${tag.lesson}`);
   const std = HSK3[tag.level];
   const earlier = new Set(levelsBelow(tag.level).flatMap((lv) => HSK3[lv].words.map((x) => x.hanzi)));
-  const firstLesson = new Map(std.words.map((x) => [x.hanzi, x.lessons[0]]));
+  // Một chữ có thể có nhiều mục chuẩn (过 guo ở bài 4, 过 guò ở bài 6), mỗi mục một bài gặp đầu
+  const firstLessons = new Map<string, number[]>();
+  for (const x of std.words) firstLessons.set(x.hanzi, [...(firstLessons.get(x.hanzi) ?? []), x.lessons[0]]);
   const cards = new Set(lesson.words.map((w) => w.hanzi));
   for (const sw of std.words)
     if (!sw.beyond && sw.lessons[0] === tag.lesson && !earlier.has(sw.hanzi) && !cards.has(sw.hanzi)) err(`thiếu thẻ cho từ chuẩn ${sw.hanzi}`);
   const names = [...levelsBelow(tag.level).flatMap((lv) => HSK3[lv].names), ...std.names.filter((n) => n.lesson <= tag.lesson)];
   for (const n of names) hanChars(n.hanzi).forEach((ch) => learned.add(ch));
   for (const w of lesson.words) {
-    const first = firstLesson.get(w.hanzi);
-    if (first === undefined) {
+    const firsts = firstLessons.get(w.hanzi);
+    if (firsts === undefined) {
       if (!earlier.has(w.hanzi) && !EXTRA_WORDS.has(w.hanzi) && !names.some((n) => n.hanzi === w.hanzi))
         warn(`từ ${w.hanzi} không có trong chuẩn HSK ${tag.level}`);
-    } else if (first > tag.lesson) warn(`từ ${w.hanzi} thuộc bài ${first} của chuẩn, đang dạy sớm`);
+    } else if (Math.min(...firsts) > tag.lesson) warn(`từ ${w.hanzi} thuộc bài ${Math.min(...firsts)} của chuẩn, đang dạy sớm`);
   }
   const texts: [string, string][] = [
     ...lesson.dialogues.flatMap((d) => d.lines.map((ln, i): [string, string] => [`hội thoại "${d.title}" câu ${i + 1}`, ln.zh])),

@@ -179,7 +179,7 @@ export const stories: Story[] = [
     summary: "Vương Minh lần đầu đi máy bay, và mang về một món quà.",
     icon: "飞",
     afterLesson: "bai-20-qua-tang-loi-chuc",
-    glossary: [LAN, MINH, g("礼物", "lǐwù", "lễ vật", "quà, món quà"), g("生日", "shēngrì", "sinh nhật", "sinh nhật")],
+    glossary: [LAN, MINH, g("生日", "shēngrì", "sinh nhật", "sinh nhật")],
     paragraphs: [
       [
         s("去年十二月，王明第一次坐飞机去上海旅游。", "Qùnián shí'èr yuè, Wáng Míng dì yī cì zuò fēijī qù Shànghǎi lǚyóu.", "Tháng 12 năm ngoái, Vương Minh lần đầu tiên đi máy bay đến Thượng Hải du lịch."),
@@ -197,7 +197,7 @@ export const stories: Story[] = [
         s("“生日快乐！这是我在上海买的。”", "“Shēngrì kuàilè! Zhè shì wǒ zài Shànghǎi mǎi de.”", "“Chúc mừng sinh nhật! Đây là quà mình mua ở Thượng Hải.”"),
         s("阮兰笑了：“我非常喜欢，谢谢你！”", "Ruǎn Lán xiào le: “Wǒ fēicháng xǐhuan, xièxie nǐ!”", "Lan cười: “Mình rất thích, cảm ơn bạn!”"),
         s("她问：“上海怎么样？”", "Tā wèn: “Shànghǎi zěnmeyàng?”", "Cô ấy hỏi: “Thượng Hải thế nào?”"),
-        s("“非常好！我希望和你一起去。”", "“Fēicháng hǎo! Wǒ xīwàng hé nǐ yìqǐ qù.”", "“Rất tuyệt! Mình mong được đi cùng bạn.”"),
+        s("“非常好！下次我想和你一起去。”", "“Fēicháng hǎo! Xià cì wǒ xiǎng hé nǐ yìqǐ qù.”", "“Rất tuyệt! Lần sau mình muốn đi cùng bạn.”"),
       ],
     ],
     questions: [
