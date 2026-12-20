@@ -172,7 +172,7 @@ export type Story = {
 
 export type Unit = {
   id: string;
-  /** Nhãn cấp độ hiện trên lộ trình: "Khởi động", "HSK 1", "HSK 2" */
+  /** Nhãn cấp độ hiện trên lộ trình: "Khởi động", "HSK 1", "HSK 2", "HSK 3" */
   level: string;
   title: string;
   subtitle: string;

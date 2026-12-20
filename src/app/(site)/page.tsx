@@ -104,7 +104,7 @@ const FAQ = [
   },
   {
     q: "Học xong HSK 1 thì sao?",
-    a: "Bạn sẽ có 300 từ theo chuẩn HSK 3.0 mới (15 bài, khớp giáo trình 新HSK教程), giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 (15 bài, thêm gần 200 từ) ngay trên cùng lộ trình: đi lại, mua sắm, sở thích, so sánh, sức khoẻ, ăn Tết. Gói Premium mở cả HSK 1 lẫn HSK 2, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
+    a: "Bạn sẽ có 300 từ theo chuẩn HSK 3.0 mới (15 bài, khớp giáo trình 新HSK教程), giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 (15 bài, thêm gần 200 từ) ngay trên cùng lộ trình: đi lại, mua sắm, sở thích, so sánh, sức khoẻ, ăn Tết. HSK 3 (18 bài) đang ra mắt dần. Gói Premium mở cả HSK 1, HSK 2 và HSK 3, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
   },
   {
     q: "Có ứng dụng điện thoại không?",
@@ -128,7 +128,7 @@ export default function HomePage() {
               Học tiếng Trung sơ cấp <span className="relative whitespace-nowrap text-brand">dễ như tiếng Việt</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-pretty text-ink-soft">
-              Tận dụng <b className="text-ink">âm Hán Việt</b> bạn đã biết, hiểu thanh điệu qua <b className="text-ink">dấu tiếng Việt</b>, luyện viết từng nét và ôn tập thông minh. Từ con số 0 đến HSK 2.
+              Tận dụng <b className="text-ink">âm Hán Việt</b> bạn đã biết, hiểu thanh điệu qua <b className="text-ink">dấu tiếng Việt</b>, luyện viết từng nét và ôn tập thông minh. Từ con số 0 đến HSK 3.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Suspense
@@ -240,7 +240,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-sm font-bold tracking-wide text-brand uppercase">Lộ trình</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Từ phát âm đầu tiên đến HSK 2</h2>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Từ phát âm đầu tiên đến HSK 3</h2>
           </div>
           <LinkButton href="/hoc" variant="secondary">
             Mở bản đồ lộ trình <ArrowRight />

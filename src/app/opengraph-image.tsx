@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <div style={{ display: "flex", gap: 14 }}>
-            {["Pinyin miễn phí", "HSK 1 – HSK 2", "Ôn tập FSRS"].map((t) => (
+            {["Pinyin miễn phí", "HSK 1 – HSK 3", "Ôn tập FSRS"].map((t) => (
               <span key={t} style={{ fontSize: 22, fontWeight: 600, padding: "10px 20px", borderRadius: 999, background: "#ffffff", border: "2px solid #ebe2d4" }}>
                 {t}
               </span>

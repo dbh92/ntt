@@ -4,6 +4,7 @@ import { hsk1Chang3 } from "./hsk1-chang-3";
 import { hsk2Chang1 } from "./hsk2-chang-1";
 import { hsk2Chang2 } from "./hsk2-chang-2";
 import { hsk2Chang3 } from "./hsk2-chang-3";
+import { hsk3Chang1 } from "./hsk3-chang-1";
 import { pinyinLessons } from "./pinyin-course";
 import { stories } from "./stories";
 import type { HskLesson, Lesson, Story, Unit, Word } from "./types";
@@ -16,10 +17,12 @@ export const FREE_HSK_LESSONS = 3;
 
 /*
  * Nội dung HSK theo chuẩn HSK 3.0 (giáo trình 《新HSK教程》, xem docs/hsk-3.0/).
- * Mỗi cấp 15 bài, 3 chặng × 5 bài; bài số N của file khớp bài N của giáo trình cùng cấp.
+ * HSK 1, HSK 2: mỗi cấp 15 bài, 3 chặng × 5 bài; bài số N của file khớp bài N của giáo trình cùng cấp.
  */
 const hsk1 = [...hsk1Chang1, ...hsk1Chang2, ...hsk1Chang3];
 const hsk2 = [...hsk2Chang1, ...hsk2Chang2, ...hsk2Chang3];
+// HSK 3: 18 bài, 3 chặng × 6 bài (đang viết dần)
+const hsk3 = [...hsk3Chang1];
 
 export const units: Unit[] = [
   { id: "pinyin", level: "Khởi động", title: "Nhập môn Pinyin", subtitle: "Phát âm chuẩn ngay từ đầu", color: "vermilion", lessons: pinyinLessons },
@@ -29,13 +32,15 @@ export const units: Unit[] = [
   { id: "hsk2-1", level: "HSK 2", title: "Chặng 4 · Đi chơi & thăm nhà", subtitle: "Mời ăn, đi lại, kỳ nghỉ, mua quần áo, thăm nhà bạn", color: "jade", lessons: hsk2Chang1 },
   { id: "hsk2-2", level: "HSK 2", title: "Chặng 5 · Sở thích & so sánh", subtitle: "Sinh nhật, thể thao, quán ăn, trà sữa, ôn thi", color: "indigo", lessons: hsk2Chang2 },
   { id: "hsk2-3", level: "HSK 2", title: "Chặng 6 · Cuộc sống ở Bắc Kinh", subtitle: "Ốm đau, thời tiết, lớp học, ăn Tết, Di Hoà Viên", color: "gold", lessons: hsk2Chang3 },
+  { id: "hsk3-1", level: "HSK 3", title: "Chặng 7 · Trở lại Bắc Kinh", subtitle: "Đón ở sân bay, đi ăn, chuyển nhà", color: "jade", lessons: hsk3Chang1 },
 ];
 
 export const allLessons: Lesson[] = units.flatMap((u) => u.lessons);
 /** Mọi bài HSK (mọi cấp), theo thứ tự lộ trình */
-export const hskLessons: HskLesson[] = [...hsk1, ...hsk2];
+export const hskLessons: HskLesson[] = [...hsk1, ...hsk2, ...hsk3];
 export const hsk1Lessons: HskLesson[] = hsk1;
 export const hsk2Lessons: HskLesson[] = hsk2;
+export const hsk3Lessons: HskLesson[] = hsk3;
 
 /** Bài của một cấp HSK (nguồn câu hỏi thi thử) */
 export function levelLessons(level: "hsk1" | "hsk2"): HskLesson[] {

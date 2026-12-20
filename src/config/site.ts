@@ -3,7 +3,7 @@ export const site = {
   shortName: "Nghiền",
   tagline: "Tiếng Trung sơ cấp – học như người Việt",
   description:
-    "Học tiếng Trung sơ cấp HSK 1 – HSK 2 dành riêng cho người Việt: âm Hán Việt làm đường tắt, thanh điệu giải thích bằng dấu tiếng Việt, luyện viết chữ Hán từng nét, ôn tập thông minh.",
+    "Học tiếng Trung HSK 1 – HSK 3 dành riêng cho người Việt: âm Hán Việt làm đường tắt, thanh điệu giải thích bằng dấu tiếng Việt, luyện viết chữ Hán từng nét, ôn tập thông minh.",
 };
 
 /** Địa chỉ gốc của web (dùng cho sitemap, ảnh chia sẻ, email). Đặt SITE_URL khi đưa lên mạng. */
@@ -20,7 +20,7 @@ export const pricing: Record<PaidPlan, { name: string; price: number; period: st
 };
 
 export const premiumFeatures = [
-  "Mở toàn bộ bài HSK 1 & HSK 2 (và các bài sắp ra mắt)",
+  "Mở toàn bộ bài HSK 1, HSK 2, HSK 3 (và các bài sắp ra mắt)",
   "Luyện viết tất cả chữ Hán trong khoá",
   "Ôn tập flashcard không giới hạn",
   "Bài luyện tập & điểm số mọi bài",

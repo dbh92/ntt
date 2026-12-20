@@ -144,7 +144,7 @@ function Start({ stats, pairCount, onPick }: { stats: ToneStats; pairCount: numb
         />
         <ModeCard
           title="Từ hai âm tiết"
-          desc={pairCount >= 8 ? "Nghe một từ như 老师, chọn cặp thanh đúng (3 + 1). Dùng từ vựng HSK 1 – HSK 2." : "Cần mở thêm bài học có từ hai âm tiết."}
+          desc={pairCount >= 8 ? "Nghe một từ như 老师, chọn cặp thanh đúng (3 + 1). Dùng từ vựng các bài HSK đã mở." : "Cần mở thêm bài học có từ hai âm tiết."}
           tag={`${pairCount} từ`}
           contours={[3, 1]}
           disabled={pairCount < 8}

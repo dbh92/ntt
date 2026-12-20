@@ -65,7 +65,7 @@ export function PlanCards({
               ))}
               {best && (
                 <li className="flex gap-2 font-semibold">
-                  <Check className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={3} /> Dùng mãi mãi, gồm cả HSK 2 khi ra mắt
+                  <Check className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={3} /> Dùng mãi mãi, gồm cả các bài HSK 3 mới khi ra mắt
                 </li>
               )}
             </ul>

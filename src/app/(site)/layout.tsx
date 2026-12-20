@@ -41,7 +41,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <ul className="mt-3 space-y-2 text-ink-soft">
               <li>
                 <Link href="/hoc" className="hover:text-ink">
-                  Lộ trình HSK 1 – HSK 2
+                  Lộ trình HSK 1 – HSK 3
                 </Link>
               </li>
               <li>

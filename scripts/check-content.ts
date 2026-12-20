@@ -29,6 +29,12 @@ const warn = (m: string) => {
 const HAN = /\p{Script=Han}|〇/gu;
 const hanChars = (s: string) => s.match(HAN) ?? [];
 
+// Âm đọc phụ của chữ nhiều âm mà chuẩn HSK liệt kê riêng (长 zhǎng, 还 huán, 得 děi…): pinyin-pro hay đoán âm chính
+const ALT_READINGS = new Map<string, Set<string>>();
+for (const lv of [1, 2, 3] as const)
+  for (const x of HSK3[lv].words)
+    if (x.sense && x.hanzi.length === 1) ALT_READINGS.set(x.hanzi, (ALT_READINGS.get(x.hanzi) ?? new Set()).add(stripTones(x.sense)));
+
 function checkLine(where: string, zh: string, py: string) {
   const chars = hanChars(zh);
   const syl = syllablesOf(py);
@@ -46,6 +52,7 @@ function checkLine(where: string, zh: string, py: string) {
     if (ch === "一" && mine === "yao") return; // đọc số điện thoại, số phòng: 一 là yāo
     if (ch === "地" && mine === "de") return; // trợ từ kết cấu 地 (高兴地说), pinyin-pro hay gợi ý "dì"
     if (ch === "谁" && mine === "shei") return; // shéi / shuí đều đúng, giáo trình dùng shéi
+    if (ALT_READINGS.get(ch)?.has(mine)) return;
     if (theirs && mine !== theirs) warn(`${where}: ${ch} viết "${syl[i]}", pinyin-pro gợi ý "${ref[i]}"`);
   });
 }
