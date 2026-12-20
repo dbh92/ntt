@@ -69,6 +69,10 @@ Route groups pick the layout: `(site)` marketing/legal pages, `(app)` the app sh
 - Fill-in-the-blank avoids ambiguous answers heuristically: distractors must differ in part of speech from the answer and exclude loose categories (`LOOSE_POS`), and no blank at sentence start or before 们. It is not airtight; check new rules against sampled exams.
 - Exams are built on the server in `(focus)/thi-thu/[level]` (after `io()`, since they're random) and by the `newMockExam` action for retries. `saveMockExam` recomputes the score from per-section correct counts and stores every attempt in `mock_exams`. Premium-only via `canAccessExam`.
 
+### Placement test (`/kiem-tra-dau-vao`)
+- `src/lib/placement.ts`: stages Pinyin → HSK 1 → HSK 2 → HSK 3, each a few choice items (Pinyin: hear a word, pick the right tones; HSK: sampled from `buildMockExam`). Passing a stage unlocks the next; the learner starts at the first lesson of the first stage not passed. Open to guests; the first stage is built on the page, later ones by the `placementStage` action.
+- `savePlacement` stores that lesson in `user_stats.start_lesson`. `firstUnfinished` (path map, "next lesson") skips unfinished lessons before it; nothing is marked as completed.
+
 ### Other notable libs (`src/lib/`)
 - `srs.ts`: FSRS scheduler and card (de)serialization.
 - `lesson-steps.ts`: step ids per lesson kind (HSK: vocab/dialogue/grammar/hanzi/practice; Pinyin: learn/drill).

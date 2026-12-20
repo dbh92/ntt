@@ -19,10 +19,16 @@ const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
 
 type NodeState = "done" | "current" | "open" | "locked";
 
-export function firstUnfinished(progress: Record<string, ProgressEntry>, isPremium: boolean): Lesson | undefined {
+/**
+ * Bài tiếp theo: bài đầu tiên chưa học xong. `start` (kết quả kiểm tra đầu vào) bỏ qua các bài trước nó.
+ * undefined khi bài tiếp theo là bài Premium mà học viên chưa mở khoá.
+ */
+export function firstUnfinished(progress: Record<string, ProgressEntry>, isPremium: boolean, start?: string | null): Lesson | undefined {
+  let skipping = !!start && units.some((u) => u.lessons.some((l) => l.slug === start));
   for (const u of units)
     for (const l of u.lessons) {
-      if (progress[l.slug]?.completedAt) continue;
+      if (l.slug === start) skipping = false;
+      if (skipping || progress[l.slug]?.completedAt) continue;
       if (isFreeLesson(l) || isPremium) return l;
       return undefined;
     }
@@ -34,13 +40,15 @@ export function PathMap({
   isPremium,
   tests = {},
   stories = {},
+  start,
 }: {
   progress: Record<string, ProgressEntry>;
   isPremium: boolean;
+  start?: string | null;
   tests?: Record<string, UnitTestEntry>;
   stories?: Record<string, StoryEntry>;
 }) {
-  const current = firstUnfinished(progress, isPremium);
+  const current = firstUnfinished(progress, isPremium, start);
   let index = 0;
   return (
     <div className="space-y-12">

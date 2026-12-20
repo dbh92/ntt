@@ -180,6 +180,9 @@ export type Stats = {
   activity: { day: string; xp: number; frozen: boolean }[];
 };
 
+/** Bài bắt đầu theo kết quả kiểm tra đầu vào (null = học từ đầu) */
+export const getStartLesson = cache(async (userId: string): Promise<string | null> => (await ensureStats(userId)).startLesson ?? null);
+
 export async function ensureStats(userId: string) {
   const db = await getDb();
   await db.insert(userStats).values({ userId }).onConflictDoNothing();

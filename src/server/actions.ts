@@ -10,8 +10,9 @@ import { sendStreakReminders, setRemindEmail, verifyUnsubscribe, type ReminderRe
 import { formatDateVi, formatVnd, vnDay } from "@/lib/dates";
 import { canAccess, canAccessExam, canAccessStory, canAccessUnit, getCurrentUser, recordActivity, requireAdmin } from "./data";
 import { buildMockExam, EXAMS, isExamLevel, maxScore, scoreExam, sectionSize, type ExamItem, type ExamLevel } from "@/lib/mock-exam";
-import { getLesson, getStory, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
+import { firstLessonOf, getLesson, getStory, getUnit, getWord, levelLessons, levelWordPool } from "@/content";
 import { storyXp } from "@/lib/story";
+import { buildStage, isPlacementStage, type PlacementStageId } from "@/lib/placement";
 import { PASS_SCORE, PRACTICE_SIZE } from "@/lib/quiz";
 import { DRILL_SIZE } from "@/lib/tone-drill";
 import { isStepValid, stepsFor } from "@/lib/lesson-steps";
@@ -241,6 +242,29 @@ export async function saveMockExam(
   await recordActivity(me.id, xp, vnDay(time));
   revalidatePath("/", "layout");
   return { ok: true, xp, ...score, best: Math.max(Number(best), score.total) };
+}
+
+/* ---------------------------- Kiểm tra đầu vào ---------------------------- */
+
+/** Câu hỏi một phần của bài kiểm tra đầu vào. Ai cũng làm được, không cần đăng nhập. */
+export async function placementStage(stage: PlacementStageId): Promise<Result<{ items: ExamItem[] }>> {
+  if (!isPlacementStage(stage)) return { ok: false, reason: "invalid" };
+  return { ok: true, items: buildStage(stage, (level) => ({ lessons: levelLessons(level), pool: levelWordPool(level) })) };
+}
+
+/**
+ * Lưu kết quả kiểm tra đầu vào: học tiếp từ bài đầu tiên của phần `stage`, các bài trước đó được bỏ qua
+ * khi chọn "bài tiếp theo" (vẫn học lại được). null = học từ đầu.
+ */
+export async function savePlacement(stage: PlacementStageId | null): Promise<Result<{ start: string | null }>> {
+  const me = await getCurrentUser();
+  if (!me) return { ok: false, reason: "auth" };
+  if (stage !== null && !isPlacementStage(stage)) return { ok: false, reason: "invalid" };
+  const start = stage === null || stage === "pinyin" ? null : firstLessonOf(stage).slug;
+  const db = await getDb();
+  await db.insert(userStats).values({ userId: me.id, startLesson: start }).onConflictDoUpdate({ target: userStats.userId, set: { startLesson: start } });
+  revalidatePath("/", "layout");
+  return { ok: true, start };
 }
 
 /* ------------------------------ Luyện tập nhanh ------------------------------ */

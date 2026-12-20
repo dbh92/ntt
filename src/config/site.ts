@@ -29,6 +29,7 @@ export const premiumFeatures = [
 
 export const freeFeatures = [
   "Toàn bộ khoá Pinyin & bảng pinyin tương tác",
+  "Bài kiểm tra đầu vào: bỏ qua các bài đã biết",
   "3 bài HSK 1 đầu tiên – đầy đủ mọi phần",
   "Flashcard ôn tập từ các bài miễn phí",
   "Theo dõi tiến độ & chuỗi ngày học",

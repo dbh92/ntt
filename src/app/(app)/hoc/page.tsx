@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers, Signpost } from "lucide-react";
 import { Suspense } from "react";
 import { allLessons, allStories, lessonLabel, totalWords, units } from "@/content";
 import { EXAM_LEVELS } from "@/lib/mock-exam";
@@ -11,6 +11,7 @@ import {
   canAccessUnit,
   getCurrentUser,
   getProgressMap,
+  getStartLesson,
   getStats,
   getStoryMap,
   getUnitTestMap,
@@ -43,6 +44,18 @@ export default function LearnPage() {
           Xem đề thi <ArrowRight />
         </LinkButton>
       </Card>
+      <Card className="flex flex-wrap items-center gap-4 p-5 sm:p-6">
+        <span className="grid size-12 place-items-center rounded-2xl bg-jade-soft text-jade">
+          <Signpost className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-extrabold">Đã biết tiếng Trung?</p>
+          <p className="text-sm text-ink-soft">Làm bài kiểm tra đầu vào khoảng 5 phút để bỏ qua các bài bạn đã biết.</p>
+        </div>
+        <LinkButton href="/kiem-tra-dau-vao" variant="secondary">
+          Kiểm tra trình độ <ArrowRight />
+        </LinkButton>
+      </Card>
       <Suspense>
         <OfflinePanel />
       </Suspense>
@@ -52,8 +65,10 @@ export default function LearnPage() {
 
 async function PersonalPath() {
   const me = await getCurrentUser();
-  const [progress, tests, stories] = me ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id), getStoryMap(me.id)]) : [{}, {}, {}];
-  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} stories={stories} />;
+  const [progress, tests, stories, start] = me
+    ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id), getStoryMap(me.id), getStartLesson(me.id)])
+    : [{}, {}, {}, null];
+  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} stories={stories} start={start} />;
 }
 
 /** Các trang ôn luyện lưu kèm khi tải bài về máy */
@@ -83,7 +98,8 @@ async function PersonalHero() {
   const me = await getCurrentUser();
   const progress = me ? await getProgressMap(me.id) : {};
   const stats = me ? await getStats(me.id) : null;
-  const next = firstUnfinished(progress, !!me?.isPremium);
+  const start = me ? await getStartLesson(me.id) : null;
+  const next = firstUnfinished(progress, !!me?.isPremium, start);
   const completed = Object.values(progress).filter((p) => p.completedAt).length;
   const pct = (completed / allLessons.length) * 100;
 

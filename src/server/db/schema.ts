@@ -199,6 +199,8 @@ export const userStats = pgTable("user_stats", {
   remindEmail: boolean("remind_email").default(true).notNull(),
   /** Ngày (giờ VN) đã gửi nhắc gần nhất – để mỗi ngày gửi tối đa 1 lần */
   lastRemindedOn: date("last_reminded_on", { mode: "string" }),
+  /** Bài bắt đầu theo kết quả kiểm tra đầu vào: các bài trước đó được bỏ qua khi chọn "bài tiếp theo". null = học từ đầu */
+  startLesson: text("start_lesson"),
 });
 
 /** Kết quả bài kiểm tra cuối chặng */

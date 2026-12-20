@@ -4,7 +4,7 @@ import { siteUrl } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const pages = ["/", "/hoc", "/pinyin", "/luyen-thanh", "/tu-vung", "/thi-thu", "/truyen", "/bang-gia", "/dang-ky", "/dieu-khoan", "/chinh-sach-bao-mat"].map((p) => ({
+  const pages = ["/", "/hoc", "/pinyin", "/luyen-thanh", "/tu-vung", "/thi-thu", "/truyen", "/kiem-tra-dau-vao", "/bang-gia", "/dang-ky", "/dieu-khoan", "/chinh-sach-bao-mat"].map((p) => ({
     url: base + p,
     changeFrequency: "weekly" as const,
     priority: p === "/" ? 1 : 0.8,

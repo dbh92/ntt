@@ -62,6 +62,11 @@ export function levelWordPool(level: HskLevel): Word[] {
 
 const bySlug = new Map(allLessons.map((l) => [l.slug, l]));
 
+/** Bài đầu tiên của từng phần trong bài kiểm tra đầu vào (Pinyin, HSK 1–3) */
+export function firstLessonOf(stage: "pinyin" | HskLevel): Lesson {
+  return stage === "pinyin" ? pinyinLessons[0] : byLevel[stage][0];
+}
+
 export function getLesson(slug: string): Lesson | undefined {
   return bySlug.get(slug);
 }
