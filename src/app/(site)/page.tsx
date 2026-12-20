@@ -104,7 +104,7 @@ const FAQ = [
   },
   {
     q: "Học xong HSK 1 thì sao?",
-    a: "Bạn sẽ có 300 từ theo chuẩn HSK 3.0 mới (15 bài, khớp giáo trình 新HSK教程), giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 (15 bài, thêm gần 200 từ) ngay trên cùng lộ trình: đi lại, mua sắm, sở thích, so sánh, sức khoẻ, ăn Tết. HSK 3 (18 bài) đang ra mắt dần. Gói Premium mở cả HSK 1, HSK 2 và HSK 3, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
+    a: "Bạn sẽ có 300 từ theo chuẩn HSK 3.0 mới (15 bài, khớp giáo trình 新HSK教程), giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 (15 bài, thêm gần 200 từ) ngay trên cùng lộ trình: đi lại, mua sắm, sở thích, so sánh, sức khoẻ, ăn Tết. Tiếp theo là HSK 3 (18 bài, thêm hơn 400 từ): du lịch, đi làm, du học, ăn Tết ở Trung Quốc. Gói Premium mở cả HSK 1, HSK 2 và HSK 3, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
   },
   {
     q: "Có ứng dụng điện thoại không?",

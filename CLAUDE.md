@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Nghiền Tiếng Trung": a Chinese-learning web app (Pinyin, HSK 1–2) for Vietnamese speakers, with a free tier and Premium. All UI text, code comments, route slugs (`/hoc`, `/on-tap`, `/dang-nhap`…) and docs are in Vietnamese. Keep new user-facing text and comments in Vietnamese to match. `README.md` is the operator's guide (admin workflows, env vars, cron, offline) and is in Vietnamese.
+"Nghiền Tiếng Trung": a Chinese-learning web app (Pinyin, HSK 1–3) for Vietnamese speakers, with a free tier and Premium. All UI text, code comments, route slugs (`/hoc`, `/on-tap`, `/dang-nhap`…) and docs are in Vietnamese. Keep new user-facing text and comments in Vietnamese to match. `README.md` is the operator's guide (admin workflows, env vars, cron, offline) and is in Vietnamese.
 
 Stack: Next.js 16.5 (App Router, `cacheComponents: true`), React 19.3, Tailwind 4 (via `@tailwindcss/turbopack` loader), Drizzle ORM on PostgreSQL/PGlite, Better Auth, ts-fsrs, hanzi-writer, pinyin-pro, motion. Next 16 differs from older versions: read `node_modules/next/dist/docs/` before using Next APIs (see AGENTS.md).
 
@@ -65,7 +65,7 @@ Route groups pick the layout: `(site)` marketing/legal pages, `(app)` the app sh
 - `src/lib/offline.ts` holds the client-side queue: `saveOrQueue(name, ...args)` calls the server action, or stores it in localStorage with the study time and replays it later. When adding a learning action that should work offline, register it in `ACTIONS`, `Args` and `ARITY` there, and give the server action a trailing `at?: string` parameter.
 
 ### Mock HSK exams (`/thi-thu`)
-- `src/lib/mock-exam.ts` generates HSK 1/2 mock exams from lesson content (words, dialogue Q→A pairs, example sentences): Listening L1–L3 and Reading R1–R3, each section scaled to 100, pass at 120/200 like the real test. `EXAMS` holds question counts and time limits.
+- `src/lib/mock-exam.ts` generates HSK 1/2/3 mock exams from lesson content (words, dialogue Q→A pairs, example sentences): Listening L1–L3 and Reading R1–R3, each section scaled to 100, pass at 120/200 like the real test. `EXAMS` holds question counts and time limits. The real HSK 2/3 (3.0) also have a Writing section, not generated yet.
 - Fill-in-the-blank (R3) avoids ambiguous answers heuristically: distractors must differ in part of speech from the answer and exclude loose categories (`LOOSE_POS`), and no blank at sentence start or before 们. It is not airtight; check new rules against sampled exams.
 - Exams are built on the server in `(focus)/thi-thu/[level]` (after `io()`, since they're random) and by the `newMockExam` action for retries. `saveMockExam` recomputes the score from per-section correct counts and stores every attempt in `mock_exams`. Premium-only via `canAccessExam`.
 

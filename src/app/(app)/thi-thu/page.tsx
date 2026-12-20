@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, BookOpen, Crown, Headphones, Lock } from "lucide-react";
 import { Suspense } from "react";
-import { EXAM_LEVELS, EXAMS, MAX_SCORE, PASS_TOTAL, sectionSize, type ExamLevel } from "@/lib/mock-exam";
+import { EXAM_LEVELS, EXAM_NUMERAL, EXAMS, MAX_SCORE, PASS_TOTAL, sectionSize, type ExamLevel } from "@/lib/mock-exam";
 import { formatDateVi } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { canAccessExam, getCurrentUser, getMockExams, type MockExamEntry } from "@/server/data";
@@ -12,7 +12,7 @@ import { Hanzi } from "@/components/chinese/pinyin";
 
 export const metadata: Metadata = {
   title: "Thi thử HSK",
-  description: "Đề thi thử HSK 1 và HSK 2 theo cấu trúc đề thật: phần Nghe và Đọc, chấm trên thang 200 điểm, có phân tích phần còn yếu.",
+  description: "Đề thi thử HSK 1, HSK 2 và HSK 3 theo cấu trúc đề thật: phần Nghe và Đọc, chấm trên thang 200 điểm, có phân tích phần còn yếu.",
 };
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -25,7 +25,7 @@ export default function MockExamsPage() {
         title="Thi thử HSK"
         desc={`Đề theo cấu trúc HSK thật: phần Nghe và phần Đọc, mỗi phần 100 điểm, đạt từ ${PASS_TOTAL}/${MAX_SCORE}. Mỗi lần thi là một đề mới.`}
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {EXAM_LEVELS.map((level) => (
           <Suspense key={level} fallback={<ExamCardView level={level} state={{ kind: "loading" }} />}>
             <ExamCard level={level} />
@@ -37,7 +37,7 @@ export default function MockExamsPage() {
       </Suspense>
       <p className="mt-8 text-sm text-ink-faint">
         Đề được tạo tự động từ từ vựng, hội thoại và câu ví dụ trong các bài của cấp đó. Đề HSK thật có câu hỏi bằng tranh; ở đây các câu đó được thay bằng dạng chọn
-        nghĩa tương đương.
+        nghĩa tương đương. Đề HSK 3 thật còn 10 câu Viết; bản thi thử chưa có phần này.
       </p>
     </>
   );
@@ -99,7 +99,7 @@ function ExamCardView({ level, state }: { level: ExamLevel; state: CardState }) 
         )}
       </div>
       {state.kind === "open" && state.attempts > 0 && <p className="mt-3 text-xs text-ink-faint">Đã thi {state.attempts} lần</p>}
-      <Hanzi className="pointer-events-none absolute -right-3 -bottom-8 text-[8rem] leading-none text-indigo opacity-[0.07]">{level === "hsk1" ? "一" : "二"}</Hanzi>
+      <Hanzi className="pointer-events-none absolute -right-3 -bottom-8 text-[8rem] leading-none text-indigo opacity-[0.07]">{EXAM_NUMERAL[level]}</Hanzi>
     </Card>
   );
 }

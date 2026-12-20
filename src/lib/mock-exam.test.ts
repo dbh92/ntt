@@ -25,6 +25,8 @@ describe("scoreExam", () => {
     assert.equal(sectionSize("hsk1", "reading"), 20);
     assert.equal(sectionSize("hsk2", "listening"), 35);
     assert.equal(sectionSize("hsk2", "reading"), 25);
+    assert.equal(sectionSize("hsk3", "listening"), 35);
+    assert.equal(sectionSize("hsk3", "reading"), 25);
   });
 });
 
@@ -38,7 +40,7 @@ describe("blankPinyin", () => {
   });
 });
 
-for (const level of ["hsk1", "hsk2"] as const) {
+for (const level of ["hsk1", "hsk2", "hsk3"] as const) {
   describe(`buildMockExam(${level})`, () => {
     const { lessons, pool } = sources(level);
     // Đề ngẫu nhiên: sinh nhiều lần để bắt trường hợp hiếm

@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Headphones, ListChecks, RotateCcw, Sparkles, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { EXAMS, MAX_PLAYS, MAX_SCORE, PASS_TOTAL, partResults, scoreExam, type ExamItem, type ExamLevel, type ExamOption, type PartResult } from "@/lib/mock-exam";
+import { EXAM_NUMERAL, EXAMS, MAX_PLAYS, MAX_SCORE, PASS_TOTAL, partResults, scoreExam, type ExamItem, type ExamLevel, type ExamOption, type PartResult } from "@/lib/mock-exam";
 import { speak, stopSpeaking } from "@/lib/audio";
 import { playFx } from "@/lib/fx";
 import { saveOrQueue } from "@/lib/offline";
@@ -93,7 +93,7 @@ export function MockExamPlayer({ level, initialItems, prev }: { level: ExamLevel
       {phase === "intro" && (
         <main className="mx-auto max-w-xl px-4 pt-6 pb-24 text-center sm:px-6 sm:pt-10">
           <div className="mx-auto grid size-28 -rotate-6 place-items-center rounded-[2rem] border-4 border-indigo bg-card">
-            <Hanzi className="text-5xl leading-none font-bold text-indigo">{level === "hsk1" ? "一级" : "二级"}</Hanzi>
+            <Hanzi className="text-5xl leading-none font-bold text-indigo">{EXAM_NUMERAL[level]}级</Hanzi>
           </div>
           <p className="mt-6 text-sm font-bold tracking-wide text-indigo uppercase">Thi thử</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{spec.title.replace("Thi thử ", "")}</h1>

@@ -10,6 +10,8 @@ export type AchievementInput = {
   hskTotal: number;
   hsk2Completed: number;
   hsk2Total: number;
+  hsk3Completed: number;
+  hsk3Total: number;
   testsPassed: number;
   testsTotal: number;
   perfectTest: boolean;
@@ -55,12 +57,14 @@ const DEFS: Def[] = [
   { id: "all-tests", char: "冠", hv: "quán", title: "Toàn thắng", desc: "Đạt mọi bài kiểm tra chặng", target: 0, tone: "gold", value: (i) => i.testsPassed },
   { id: "hsk1", char: "成", hv: "thành", title: "Tốt nghiệp HSK 1", desc: "Hoàn thành mọi bài HSK 1", target: 0, tone: "brand", value: (i) => i.hskCompleted },
   { id: "hsk2", char: "登", hv: "đăng", title: "Tốt nghiệp HSK 2", desc: "Hoàn thành mọi bài HSK 2", target: 0, tone: "indigo", value: (i) => i.hsk2Completed },
+  { id: "hsk3", char: "达", hv: "đạt", title: "Tốt nghiệp HSK 3", desc: "Hoàn thành mọi bài HSK 3", target: 0, tone: "gold", value: (i) => i.hsk3Completed },
 ];
 
 export function computeAchievements(input: AchievementInput): Achievement[] {
   return DEFS.map(({ value, ...d }) => {
     // target 0 = phụ thuộc số lượng nội dung khoá học
-    const target = d.target || (d.id === "all-tests" ? input.testsTotal : d.id === "hsk2" ? input.hsk2Total : input.hskTotal);
+    const totals: Record<string, number> = { "all-tests": input.testsTotal, hsk2: input.hsk2Total, hsk3: input.hsk3Total };
+    const target = d.target || (totals[d.id] ?? input.hskTotal);
     const current = Math.min(value(input), target);
     return { ...d, target, current, done: current >= target };
   });

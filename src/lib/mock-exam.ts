@@ -1,5 +1,5 @@
 /**
- * Đề thi thử HSK 1 / HSK 2.
+ * Đề thi thử HSK 1 / HSK 2 / HSK 3.
  *
  * Bám cấu trúc đề thật: hai phần Nghe và Đọc, mỗi phần quy về 100 điểm, tổng 200, đạt từ 120.
  * Đề thật có câu hỏi bằng tranh; nội dung chưa có tranh nên thay bằng dạng tương đương (chọn nghĩa).
@@ -9,7 +9,7 @@ import type { Dialogue, HskLesson, Sentence, Word } from "@/content/types";
 import { syllablesOf } from "./pinyin";
 import { shuffle } from "./utils";
 
-export type ExamLevel = "hsk1" | "hsk2";
+export type ExamLevel = "hsk1" | "hsk2" | "hsk3";
 export type ExamSection = "listening" | "reading";
 export type ExamPartId = "L1" | "L2" | "L3" | "R1" | "R2" | "R3";
 
@@ -77,11 +77,19 @@ function parts(l: [number, number, number], r: [number, number, number]): ExamPa
   ];
 }
 
-/** Số câu và thời gian theo đề thật: HSK 1 có 40 câu (20 nghe, 20 đọc), HSK 2 có 60 câu (35 nghe, 25 đọc). */
+/**
+ * Số câu và thời gian theo đề thật: HSK 1 có 40 câu (20 nghe, 20 đọc), HSK 2 có 60 câu (35 nghe, 25 đọc).
+ * HSK 3 mới có 70 câu: Nghe 35, Đọc 25, Viết 10. Phần Viết (viết chữ theo pinyin, đặt câu theo tranh) chưa làm được,
+ * nên đề thi thử HSK 3 chỉ gồm Nghe và Đọc; thời gian 65 phút là ước lượng cho hai phần này.
+ */
 export const EXAMS: Record<ExamLevel, ExamSpec> = {
   hsk1: { level: "hsk1", title: "Thi thử HSK 1", minutes: 35, parts: parts([7, 7, 6], [6, 7, 7]) },
   hsk2: { level: "hsk2", title: "Thi thử HSK 2", minutes: 50, parts: parts([10, 13, 12], [5, 10, 10]) },
+  hsk3: { level: "hsk3", title: "Thi thử HSK 3", minutes: 65, parts: parts([10, 13, 12], [5, 10, 10]) },
 };
+
+/** Chữ số Hán của từng cấp, dùng làm biểu tượng đề */
+export const EXAM_NUMERAL: Record<ExamLevel, string> = { hsk1: "一", hsk2: "二", hsk3: "三" };
 
 export const EXAM_LEVELS = Object.keys(EXAMS) as ExamLevel[];
 

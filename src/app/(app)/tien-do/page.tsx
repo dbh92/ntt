@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BookOpenCheck, Check, Flame, Layers, Lock, Snowflake, Sparkles, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { hsk1Lessons, hsk2Lessons, units, lessonLabel, type Lesson, type Unit } from "@/content";
+import { hsk1Lessons, hsk2Lessons, hsk3Lessons, units, lessonLabel, type Lesson, type Unit } from "@/content";
 import {
   canAccess,
   canAccessUnit,
@@ -65,6 +65,8 @@ async function ProgressContent() {
     hskTotal: hsk1Lessons.length,
     hsk2Completed: hsk2Lessons.filter((l) => progress[l.slug]?.completedAt).length,
     hsk2Total: hsk2Lessons.length,
+    hsk3Completed: hsk3Lessons.filter((l) => progress[l.slug]?.completedAt).length,
+    hsk3Total: hsk3Lessons.length,
     testsPassed: passedTests.length,
     testsTotal: units.length,
     perfectTest: Object.values(tests).some((t) => t.bestScore >= 100),

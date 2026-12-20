@@ -19,11 +19,11 @@ export const FREE_HSK_LESSONS = 3;
 
 /*
  * Nội dung HSK theo chuẩn HSK 3.0 (giáo trình 《新HSK教程》, xem docs/hsk-3.0/).
- * HSK 1, HSK 2: mỗi cấp 15 bài, 3 chặng × 5 bài; bài số N của file khớp bài N của giáo trình cùng cấp.
+ * HSK 1, HSK 2: mỗi cấp 15 bài, 3 chặng × 5 bài; HSK 3: 18 bài, 3 chặng × 6 bài.
+ * Bài có hsk3: { level, lesson } khớp bài cùng số của giáo trình cùng cấp.
  */
 const hsk1 = [...hsk1Chang1, ...hsk1Chang2, ...hsk1Chang3];
 const hsk2 = [...hsk2Chang1, ...hsk2Chang2, ...hsk2Chang3];
-// HSK 3: 18 bài, 3 chặng × 6 bài (đang viết dần)
 const hsk3 = [...hsk3Chang1, ...hsk3Chang2, ...hsk3Chang3];
 
 export const units: Unit[] = [
@@ -46,14 +46,18 @@ export const hsk1Lessons: HskLesson[] = hsk1;
 export const hsk2Lessons: HskLesson[] = hsk2;
 export const hsk3Lessons: HskLesson[] = hsk3;
 
+type HskLevel = "hsk1" | "hsk2" | "hsk3";
+const byLevel: Record<HskLevel, HskLesson[]> = { hsk1, hsk2, hsk3 };
+
 /** Bài của một cấp HSK (nguồn câu hỏi thi thử) */
-export function levelLessons(level: "hsk1" | "hsk2"): HskLesson[] {
-  return level === "hsk1" ? hsk1 : hsk2;
+export function levelLessons(level: HskLevel): HskLesson[] {
+  return byLevel[level];
 }
 
-/** Từ làm phương án nhiễu khi thi thử: HSK 2 gồm cả từ HSK 1 */
-export function levelWordPool(level: "hsk1" | "hsk2"): Word[] {
-  return (level === "hsk1" ? hsk1 : [...hsk1, ...hsk2]).flatMap((l) => l.words);
+/** Từ làm phương án nhiễu khi thi thử: mỗi cấp gồm cả từ của các cấp dưới */
+export function levelWordPool(level: HskLevel): Word[] {
+  const upTo = { hsk1: [hsk1], hsk2: [hsk1, hsk2], hsk3: [hsk1, hsk2, hsk3] }[level];
+  return upTo.flat().flatMap((l) => l.words);
 }
 
 const bySlug = new Map(allLessons.map((l) => [l.slug, l]));

@@ -36,7 +36,7 @@ export default function LearnPage() {
           <GraduationCap className="size-6" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-extrabold">Thi thử HSK 1 và HSK 2</p>
+          <p className="font-extrabold">Thi thử HSK 1, HSK 2 và HSK 3</p>
           <p className="text-sm text-ink-soft">Đề theo cấu trúc thật: Nghe và Đọc, chấm trên 200 điểm, chỉ ra phần còn yếu.</p>
         </div>
         <LinkButton href="/thi-thu" variant="secondary">
@@ -102,7 +102,7 @@ async function PersonalHero() {
             "Mở khoá toàn bộ lộ trình"
           )}
         </h1>
-        <p className="mt-1 text-ink-soft">{next ? `${lessonLabel(next)} · ${next.description}` : "Nâng cấp Premium để học tiếp các bài HSK 1 và HSK 2 còn lại."}</p>
+        <p className="mt-1 text-ink-soft">{next ? `${lessonLabel(next)} · ${next.description}` : "Nâng cấp Premium để học tiếp các bài HSK 1, HSK 2 và HSK 3 còn lại."}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           {next ? (
             <LinkButton href={`/hoc/${next.slug}`} size="lg">

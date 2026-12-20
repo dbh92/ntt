@@ -4,7 +4,7 @@ import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { levelLessons, levelWordPool } from "@/content";
-import { buildMockExam, EXAM_LEVELS, EXAMS, isExamLevel } from "@/lib/mock-exam";
+import { buildMockExam, EXAM_LEVELS, EXAM_NUMERAL, EXAMS, isExamLevel } from "@/lib/mock-exam";
 import { canAccessExam, getCurrentUser, getMockExams } from "@/server/data";
 import { MockExamPlayer } from "@/components/exam/mock-exam-player";
 import { LinkButton } from "@/components/ui/button";
@@ -47,7 +47,7 @@ async function MockExamGate({ params }: { params: Promise<{ level: string }> }) 
       <main className="mx-auto grid min-h-dvh max-w-lg place-items-center px-4 text-center">
         <div>
           <div className="relative mx-auto grid size-24 -rotate-6 place-items-center rounded-[2rem] bg-paper-2">
-            <Hanzi className="text-4xl text-ink-faint">{level === "hsk1" ? "一级" : "二级"}</Hanzi>
+            <Hanzi className="text-4xl text-ink-faint">{EXAM_NUMERAL[level]}级</Hanzi>
             <span className="absolute -right-2 -bottom-2 grid size-9 place-items-center rounded-full border-4 border-paper bg-gold text-white">
               <Lock className="size-4" />
             </span>

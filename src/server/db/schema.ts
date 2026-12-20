@@ -252,7 +252,7 @@ export const mockExams = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
-    /** "hsk1" | "hsk2" */
+    /** "hsk1" | "hsk2" | "hsk3" */
     level: text("level").notNull(),
     /** Điểm theo thang đề thật: mỗi phần 0–100, tổng 0–200 */
     listening: integer("listening").notNull(),

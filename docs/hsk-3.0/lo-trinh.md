@@ -29,8 +29,8 @@ lộ trình, nên hội thoại HSK 3 chỉ viết được khi HSK 1–2 đã �
 |---|---|---|
 | A. HSK 1 | **Xong** (15 bài, 299/299 từ chuẩn). Bài cũ đã xoá | 15 |
 | B. HSK 2 | Viết lại 15 bài theo sách HSK 2 (`hsk2-chang-*.ts`, số 16–30 trên lộ trình), tái dùng thẻ từ HSK 2 cũ khi khớp; bỏ hẳn bài cũ. **Xong** (15 bài, đủ từ chuẩn); bài HSK 2 cũ đã xoá. Thẻ nghĩa thứ hai của một chữ dùng mã riêng: 过 guò `w-过-qua`, 点 (gọi món) `w-点-goi-mon`. Thẻ 过 (guo, trợ từ) ở bài 4 giữ mã `w-过` | 15 |
-| C. HSK 3 | 18 bài mới, chia 3 chặng × 6 bài (`hsk3-chang-*.ts`, số 31–48 trên lộ trình). Bài 1–6 (Chặng 7) **xong**, bài 7–12 (Chặng 8) **xong**, bài 13–18 (Chặng 9) **xong**: đủ 435/435 từ chuẩn, mỗi chặng có một truyện (Truyện 7, 8, 9). Nghĩa mới của chữ đã học dùng mã riêng: 长 zhǎng `w-长-zhang`, 只 zhǐ `w-只-chi`, 还 huán `w-还-huan`, 干 gàn `w-干-gan`, 得 děi `w-得-dei`, 回 (lượng từ) `w-回-luong-tu`, 为 wèi `w-为-wei`, 把 (lượng từ) `w-把-luong-tu`, 张 (mở ra) `w-张-mo`; `content:check` chấp nhận các âm đọc phụ mà chuẩn liệt kê (`sense`). Còn lại: thành tích “Tốt nghiệp HSK 3” (`src/lib/achievements.ts`, trang Tiến độ) và đề thi thử HSK 3 | 18 |
-| D. Thi thử | Đề dạng mới cho từng cấp (xem mục 4) | — |
+| C. HSK 3 | 18 bài mới, chia 3 chặng × 6 bài (`hsk3-chang-*.ts`, số 31–48 trên lộ trình). Bài 1–6 (Chặng 7) **xong**, bài 7–12 (Chặng 8) **xong**, bài 13–18 (Chặng 9) **xong**: đủ 435/435 từ chuẩn, mỗi chặng có một truyện (Truyện 7, 8, 9). Nghĩa mới của chữ đã học dùng mã riêng: 长 zhǎng `w-长-zhang`, 只 zhǐ `w-只-chi`, 还 huán `w-还-huan`, 干 gàn `w-干-gan`, 得 děi `w-得-dei`, 回 (lượng từ) `w-回-luong-tu`, 为 wèi `w-为-wei`, 把 (lượng từ) `w-把-luong-tu`, 张 (mở ra) `w-张-mo`; `content:check` chấp nhận các âm đọc phụ mà chuẩn liệt kê (`sense`). Đã có thành tích “Tốt nghiệp HSK 3” và đề thi thử HSK 3 dạng cũ (Nghe 35 + Đọc 25, chưa có 10 câu Viết) | 18 |
+| D. Thi thử | Đề dạng mới cho từng cấp (xem mục 4), gồm phần Viết của HSK 2 và HSK 3 | — |
 
 Mỗi bài HSK 3 dày gấp rưỡi bài HSK 1, nên một đợt HSK 3 nên là 3 bài thay vì 5.
 
