@@ -14,6 +14,7 @@ import { ProgressRing } from "@/components/ui/primitives";
 import { Hanzi, Pinyin } from "@/components/chinese/pinyin";
 import { SpeakButton } from "@/components/chinese/speak-button";
 import { QuizRunner, type QuizResult } from "./quiz-runner";
+import { pathHref, testAnchor } from "@/lib/path-anchor";
 
 type Prev = { bestScore: number; attempts: number; passedAt: string | null } | null;
 type NextUnit = { id: string; title: string; firstLesson: string; locked: boolean } | null;
@@ -47,7 +48,7 @@ export function UnitTestPlayer({ unit, extraWords, loggedIn, prev, next }: { uni
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link href="/hoc" className="grid size-10 shrink-0 place-items-center rounded-xl text-ink-soft hover:bg-paper-2 hover:text-ink" aria-label="Về lộ trình">
+          <Link href={pathHref(testAnchor(unit.id))} className="grid size-10 shrink-0 place-items-center rounded-xl text-ink-soft hover:bg-paper-2 hover:text-ink" aria-label="Về lộ trình">
             <X className="size-5" />
           </Link>
           <p className="min-w-0 flex-1 truncate text-sm font-bold">
@@ -287,7 +288,7 @@ function Result({
               Ôn flashcard
             </LinkButton>
           )}
-          <LinkButton href="/hoc" variant="secondary" size="lg">
+          <LinkButton href={pathHref(testAnchor(unit.id))} variant="secondary" size="lg">
             <Map /> Lộ trình
           </LinkButton>
         </div>

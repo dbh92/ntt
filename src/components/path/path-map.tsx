@@ -5,6 +5,8 @@ import { isFreeLesson, lessonLabel, storiesAfter, storyLabel, units, type Lesson
 import type { ProgressEntry, StoryEntry, UnitTestEntry } from "@/server/data";
 import { stepsFor } from "@/lib/lesson-steps";
 import { cn } from "@/lib/utils";
+import { lessonAnchor, storyAnchor, testAnchor } from "@/lib/path-anchor";
+import { PathFocus } from "./path-focus";
 import { Badge } from "@/components/ui/primitives";
 
 const UNIT_STYLES: Record<Unit["color"], { band: string; ring: string; text: string; soft: string }> = {
@@ -41,10 +43,13 @@ export function PathMap({
   tests = {},
   stories = {},
   start,
+  focus = false,
 }: {
   progress: Record<string, ProgressEntry>;
   isPremium: boolean;
   start?: string | null;
+  /** Cuộn tới bài vừa học / bài tiếp theo (tắt ở bản giữ chỗ khi đang tải) */
+  focus?: boolean;
   tests?: Record<string, UnitTestEntry>;
   stories?: Record<string, StoryEntry>;
 }) {
@@ -52,6 +57,7 @@ export function PathMap({
   let index = 0;
   return (
     <div className="space-y-12">
+      {focus && <PathFocus current={current ? lessonAnchor(current.slug) : undefined} />}
       {units.map((unit) => {
         const style = UNIT_STYLES[unit.color];
         const done = unit.lessons.filter((l) => progress[l.slug]?.completedAt).length;
@@ -83,18 +89,18 @@ export function PathMap({
                 const offset = OFFSETS[index++ % OFFSETS.length];
                 return (
                   <Fragment key={lesson.slug}>
-                    <li style={{ transform: `translateX(${offset}px)` }} className="animate-fade-up">
+                    <li id={focus ? lessonAnchor(lesson.slug) : undefined} style={{ transform: `translateX(${offset}px)` }} className="animate-fade-up">
                       <PathNode lesson={lesson} state={state} pct={pct} ring={style.ring} score={p?.bestScore} />
                     </li>
                     {storiesAfter(lesson.slug).map((story) => (
-                      <li key={story.slug} style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
+                      <li key={story.slug} id={focus ? storyAnchor(story.slug) : undefined} style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
                         <StoryNode story={story} read={stories[story.slug]} locked={locked} ready={!!p?.completedAt} />
                       </li>
                     ))}
                   </Fragment>
                 );
               })}
-              <li style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
+              <li id={focus ? testAnchor(unit.id) : undefined} style={{ transform: `translateX(${OFFSETS[index++ % OFFSETS.length]}px)` }} className="animate-fade-up">
                 <CheckpointNode
                   unit={unit}
                   test={tests[unit.id]}
@@ -131,7 +137,7 @@ function PathNode({ lesson, state, pct, ring, score }: { lesson: Lesson; state: 
         </svg>
         <div
           className={cn(
-            "relative m-[9px] grid size-[66px] place-items-center rounded-full font-kai text-[32px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95",
+            "path-dot relative m-[9px] grid size-[66px] place-items-center rounded-full font-kai text-[32px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95",
             state === "done" && "bg-jade text-white shadow-[0_5px_0_color-mix(in_oklab,var(--jade)_65%,black)]",
             state === "current" && "animate-pulse-ring bg-brand text-white shadow-[0_5px_0_var(--brand-strong)]",
             state === "open" && "border-2 border-line-strong bg-card text-ink shadow-[0_5px_0_var(--line-strong)]",
@@ -177,7 +183,7 @@ function StoryNode({ story, read, locked, ready }: { story: Story; read?: StoryE
         )}
         <div
           className={cn(
-            "relative grid size-[64px] -rotate-6 place-items-center rounded-2xl font-kai text-[28px] transition-transform duration-200 group-hover:rotate-0 group-hover:scale-105 group-active:scale-95",
+            "path-dot relative grid size-[64px] -rotate-6 place-items-center rounded-2xl font-kai text-[28px] transition-transform duration-200 group-hover:rotate-0 group-hover:scale-105 group-active:scale-95",
             read && "bg-indigo text-white shadow-[0_5px_0_color-mix(in_oklab,var(--indigo)_65%,black)]",
             !read && !locked && "border-2 border-indigo/50 bg-indigo-soft text-indigo shadow-[0_5px_0_color-mix(in_oklab,var(--indigo)_40%,transparent)]",
             locked && "bg-paper-2 text-ink-faint shadow-[0_5px_0_var(--line)]",
@@ -216,7 +222,7 @@ function CheckpointNode({ unit, test, locked, ready }: { unit: Unit; test?: Unit
         )}
         <div
           className={cn(
-            "relative grid size-[76px] rotate-45 place-items-center rounded-[22px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95",
+            "path-dot relative grid size-[76px] rotate-45 place-items-center rounded-[22px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95",
             passed && "bg-gold text-white shadow-[0_5px_0_color-mix(in_oklab,var(--gold)_65%,black)]",
             !passed && !locked && "border-2 border-gold/60 bg-gold-soft text-gold shadow-[0_5px_0_color-mix(in_oklab,var(--gold)_45%,transparent)]",
             locked && "bg-paper-2 text-ink-faint shadow-[0_5px_0_var(--line)]",

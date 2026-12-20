@@ -199,3 +199,17 @@
     display: none;
   }
 }
+
+/* Lộ trình: vòng sáng xanh quanh nút vừa học (PathFocus), nhấp nháy 3 lần rồi tắt */
+@keyframes path-focus {
+  0% { outline-color: transparent; outline-offset: 16px; }
+  35%, 65% { outline-color: var(--jade); outline-offset: 5px; }
+  100% { outline-color: transparent; outline-offset: 5px; }
+}
+.path-focus .path-dot {
+  outline: 4px solid transparent;
+  animation: path-focus 1.3s ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .path-focus .path-dot { animation: none; outline-color: var(--jade); outline-offset: 5px; }
+}

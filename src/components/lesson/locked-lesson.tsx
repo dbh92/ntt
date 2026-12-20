@@ -5,6 +5,7 @@ import { pricing, premiumFeatures } from "@/config/site";
 import { formatVnd } from "@/lib/dates";
 import { LinkButton } from "@/components/ui/button";
 import { Hanzi, Pinyin } from "@/components/chinese/pinyin";
+import { lessonAnchor, pathHref } from "@/lib/path-anchor";
 
 /** Màn xem trước bài Premium: cho thấy giá trị của bài, nhưng không gửi nội dung bài xuống trình duyệt. */
 export function LockedLesson({ lesson, label, loggedIn }: { lesson: Lesson; label: string; loggedIn: boolean }) {
@@ -14,7 +15,7 @@ export function LockedLesson({ lesson, label, loggedIn }: { lesson: Lesson; labe
     <div className="min-h-dvh">
       <header className="border-b border-line bg-paper/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link href="/hoc" className="flex items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-ink-soft hover:bg-paper-2 hover:text-ink">
+          <Link href={pathHref(lessonAnchor(lesson.slug))} className="flex items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-ink-soft hover:bg-paper-2 hover:text-ink">
             <ArrowLeft className="size-4" /> Lộ trình
           </Link>
         </div>

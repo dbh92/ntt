@@ -28,6 +28,7 @@ import { DialogueStep } from "./dialogue-step";
 import { GrammarStep } from "./grammar-step";
 import { HanziStep } from "./hanzi-step";
 import { PinyinBlocks, type ToneChars } from "./pinyin-blocks";
+import { lessonAnchor, pathHref } from "@/lib/path-anchor";
 
 type NextInfo = {
   slug: string;
@@ -108,7 +109,7 @@ export function LessonPlayer({
       <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
           <Link
-            href="/hoc"
+            href={pathHref(lessonAnchor(lesson.slug))}
             className="grid size-10 shrink-0 place-items-center rounded-xl text-ink-soft hover:bg-paper-2 hover:text-ink"
             aria-label="Về lộ trình"
           >
@@ -543,7 +544,7 @@ function Complete({
               <BookOpen /> Bảng pinyin
             </LinkButton>
           )}
-          <LinkButton href="/hoc" variant="secondary" size="lg">
+          <LinkButton href={pathHref(lessonAnchor(lesson.slug))} variant="secondary" size="lg">
             <Map /> Lộ trình
           </LinkButton>
         </div>

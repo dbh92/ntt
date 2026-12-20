@@ -16,6 +16,7 @@ import { ProgressRing } from "@/components/ui/primitives";
 import { Hanzi, HanViet, Pinyin } from "@/components/chinese/pinyin";
 import { SpeakButton } from "@/components/chinese/speak-button";
 import { QuizRunner, type QuizResult } from "@/components/lesson/quiz-runner";
+import { pathHref, storyAnchor } from "@/lib/path-anchor";
 
 type Prev = { bestCorrect: number; total: number; reads: number } | null;
 type NextStory = { slug: string; title: string; label: string; locked: boolean } | null;
@@ -504,7 +505,7 @@ function Result({
           <Button variant="secondary" size="lg" onClick={onReread}>
             <RotateCcw /> Đọc lại
           </Button>
-          <LinkButton href="/hoc" variant="secondary" size="lg">
+          <LinkButton href={pathHref(storyAnchor(story.slug))} variant="secondary" size="lg">
             <Map /> Lộ trình
           </LinkButton>
         </div>

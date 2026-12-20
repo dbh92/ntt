@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { getUnit, nextUnit, units, type Unit, type Word } from "@/content";
 import { canAccess, canAccessUnit, getCurrentUser, getUnitTestMap } from "@/server/data";
 import { UnitTestPlayer } from "@/components/lesson/unit-test-player";
+import { pathHref, testAnchor } from "@/lib/path-anchor";
 import { LinkButton } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/primitives";
 import { Hanzi } from "@/components/chinese/pinyin";
@@ -64,7 +65,7 @@ async function UnitTestGate({ params }: { params: Promise<{ unit: string }> }) {
             <LinkButton href={user ? "/nang-cap" : "/dang-ky?next=/nang-cap"} variant="gold" size="lg">
               <Crown /> Nâng cấp Premium
             </LinkButton>
-            <LinkButton href="/hoc" variant="secondary" size="lg">
+            <LinkButton href={pathHref(testAnchor(unit.id))} variant="secondary" size="lg">
               Lộ trình
             </LinkButton>
           </div>

@@ -68,7 +68,7 @@ async function PersonalPath() {
   const [progress, tests, stories, start] = me
     ? await Promise.all([getProgressMap(me.id), getUnitTestMap(me.id), getStoryMap(me.id), getStartLesson(me.id)])
     : [{}, {}, {}, null];
-  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} stories={stories} start={start} />;
+  return <PathMap progress={progress} isPremium={!!me?.isPremium} tests={tests} stories={stories} start={start} focus />;
 }
 
 /** Các trang ôn luyện lưu kèm khi tải bài về máy */
