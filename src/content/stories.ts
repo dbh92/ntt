@@ -299,4 +299,45 @@ export const stories: Story[] = [
       { q: "Nguyệt khen tàu cao tốc thế nào?", options: ["Vừa nhanh vừa yên tĩnh", "Rẻ và đông người", "Chậm nhưng sạch", "Ồn nhưng tiện"], answer: 0 },
     ],
   },
+
+  /* ============================== TRUYỆN 8 ============================== */
+  {
+    slug: "truyen-8-o-lai-bac-kinh",
+    number: 8,
+    title: "Ở lại Bắc Kinh",
+    titleZh: "我决定留在北京",
+    titlePinyin: "Wǒ juédìng liú zài Běijīng",
+    summary: "Lan kể về một năm nhiều chuyện: đám cưới cô Lý, Minh nằm viện, hội thao, thực tập và quyết định ở lại Bắc Kinh.",
+    icon: "秋",
+    afterLesson: "hsk3-bai-12-bon-mua",
+    glossary: [MINH, g("小李", "Xiǎo Lǐ", "Tiểu Lý", "Tiểu Lý (tên người)"), g("留", "liú", "lưu", "ở lại")],
+    paragraphs: [
+      [
+        s("在北京的这一年，有好多事。", "Zài Běijīng de zhè yì nián, yǒu hǎoduō shì.", "Một năm ở Bắc Kinh có rất nhiều chuyện."),
+        s("春天，我们的老师结婚了。", "Chūntiān, wǒmen de lǎoshī jiéhūn le.", "Mùa xuân, cô giáo của chúng tôi kết hôn."),
+        s("我和妹妹把一条黄色的裙子送给了她，她穿上好看极了。", "Wǒ hé mèimei bǎ yì tiáo huángsè de qúnzi sòng gěi le tā, tā chuān shang hǎokàn jí le.", "Tôi và em gái tặng cô một chiếc váy màu vàng, cô mặc vào đẹp cực."),
+      ],
+      [
+        s("夏天，王明打羽毛球的时候腿突然很疼，在医院住了五天。", "Xiàtiān, Wáng Míng dǎ yǔmáoqiú de shíhou tuǐ tūrán hěn téng, zài yīyuàn zhù le wǔ tiān.", "Mùa hè, Vương Minh đang đánh cầu lông thì chân đột nhiên đau, phải nằm viện năm ngày."),
+        s("出院以后，他每天下课后都去跑步，身体越来越健康。", "Chūyuàn yǐhòu, tā měi tiān xià kè hòu dōu qù pǎobù, shēntǐ yuè lái yuè jiànkāng.", "Ra viện xong, ngày nào tan học anh ấy cũng đi chạy, cơ thể càng ngày càng khoẻ."),
+        s("在校园运动会上，小李打网球，越打越好。", "Zài xiàoyuán yùndònghuì shang, Xiǎo Lǐ dǎ wǎngqiú, yuè dǎ yuè hǎo.", "Ở hội thao của trường, Tiểu Lý đánh quần vợt, càng đánh càng hay."),
+      ],
+      [
+        s("秋天，我在一家公司工作。", "Qiūtiān, wǒ zài yì jiā gōngsī gōngzuò.", "Mùa thu, tôi làm việc ở một công ty."),
+        s("经理问我愿意不愿意去上海。", "Jīnglǐ wèn wǒ yuànyì bu yuànyì qù Shànghǎi.", "Giám đốc hỏi tôi có muốn đi Thượng Hải không."),
+        s("对我来说，这是一个好机会，但是我不想离开我的朋友们。", "Duì wǒ lái shuō, zhè shì yí ge hǎo jīhuì, dànshì wǒ bù xiǎng líkāi wǒ de péngyoumen.", "Với tôi đây là một cơ hội tốt, nhưng tôi không muốn xa bạn bè."),
+        s("我想了很久，最后决定留在北京。", "Wǒ xiǎng le hěn jiǔ, zuìhòu juédìng liú zài Běijīng.", "Tôi nghĩ rất lâu, cuối cùng quyết định ở lại Bắc Kinh."),
+      ],
+      [
+        s("现在天气凉快了，叶子都变成了红色。", "Xiànzài tiānqì liángkuai le, yèzi dōu biànchéng le hóngsè.", "Bây giờ trời đã mát, lá cây đều chuyển màu đỏ."),
+        s("这一年住下来，我越来越喜欢这个城市了。", "Zhè yì nián zhù xiàlai, wǒ yuè lái yuè xǐhuan zhège chéngshì le.", "Sống qua một năm nay, tôi càng ngày càng thích thành phố này."),
+      ],
+    ],
+    questions: [
+      { q: "Lan và em gái tặng cô giáo quà gì?", options: ["Một chiếc váy màu vàng", "Một chiếc điện thoại", "Một quả dưa hấu", "Một chiếc ô"], answer: 0 },
+      { q: "Vì sao Minh phải nằm viện?", options: ["Đang đánh cầu lông thì đau chân", "Bị cảm, sốt cao", "Ngã xe đạp", "Đau tai sau khi bơi"], answer: 0 },
+      { q: "Giám đốc hỏi Lan chuyện gì?", options: ["Có muốn đi Thượng Hải không", "Có muốn nghỉ phép không", "Có muốn đổi phòng họp không", "Có muốn học thêm toán không"], answer: 0 },
+      { q: "Cuối cùng Lan quyết định thế nào?", options: ["Ở lại Bắc Kinh", "Đi Thượng Hải", "Về Việt Nam", "Chưa quyết định"], answer: 0 },
+    ],
+  },
 ];

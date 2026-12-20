@@ -66,7 +66,7 @@ Bài học là file TypeScript trong `src/content/`:
 - `hsk1-chang-1.ts`, `hsk1-chang-2.ts`, `hsk1-chang-3.ts`: 15 bài HSK 1 theo chuẩn HSK 3.0 (Chặng 1–3, mỗi chặng 5 bài). Bài số N khớp bài N của giáo trình 《新HSK教程 1》 và có trường `hsk3`.
 - `hsk2-chang-1.ts`, `hsk2-chang-2.ts`, `hsk2-chang-3.ts`: 15 bài HSK 2 theo chuẩn HSK 3.0 (Chặng 4–6, số 16–30 trên lộ trình), khớp bài 1–15 của 《新HSK教程 2》.
 - `hsk3-chang-1.ts`: HSK 3 theo chuẩn HSK 3.0, Chặng 7 (bài 1–6 của 《新HSK教程 3》, số 31–36 trên lộ trình). HSK 3 có 18 bài, mỗi chặng 6 bài.
-- `hsk3-chang-2.ts`: HSK 3, Chặng 8 (đang viết: bài 7–9 của 《新HSK教程 3》, số 37–39 trên lộ trình).
+- `hsk3-chang-2.ts`: HSK 3, Chặng 8 (bài 7–12 của 《新HSK教程 3》, số 37–42 trên lộ trình).
 - Một chữ có nghĩa thứ hai thì thẻ thứ hai đặt mã riêng (`{ ...w(...), id: "w-过-qua" }`) để không trùng thẻ ôn tập.
 - Bài HSK 1–2 cũ (chuẩn HSK 2.0, `hsk1-part*.ts`, `hsk2-part*.ts`) đã xoá; cần tham khảo thì lấy từ git (commit `5f533e1`).
 

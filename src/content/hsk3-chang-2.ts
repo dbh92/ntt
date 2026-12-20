@@ -729,4 +729,752 @@ export const hsk3Chang2: HskLesson[] = [
         "Năm 1932, vận động viên điền kinh 刘长春 (Lưu Trường Xuân) là người Trung Quốc đầu tiên dự 奥运会 (Thế vận hội), ở Los Angeles. Ông thi chạy 100 m và 200 m nhưng không vào vòng sau. 76 năm sau, năm 2008, Bắc Kinh tổ chức Thế vận hội. Ở các trường đại học Trung Quốc, hội thao mùa thu (校园运动会) là dịp cả lớp cùng ra sân cổ vũ.",
     },
   },
+
+  /* ============================== BÀI 10 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-10-muon-vo",
+    number: 40,
+    hsk3: { level: 3, lesson: 10 },
+    title: "Mượn vở ghi",
+    titleZh: "把笔记给我看看",
+    titlePinyin: "Bǎ bǐjì gěi wǒ kànkan",
+    description: "Ôn thi và học cách học: câu chữ 把 để nói đặt vật ở đâu (把书放在桌子上) và đưa vật cho ai (把书还给我), cùng 在……上 / 中 / 下 (về mặt…, trong…, dưới sự…).",
+    goals: ["Đặt vào đâu: 把名字写在这儿", "Đưa cho ai: 你明天再把笔记还给我", "Về mặt / trong / nhờ: 在学习上, 在老师的帮助下"],
+    icon: "把",
+    words: [
+      w("把", "bǎ", "bả", "(giới từ đưa tân ngữ lên trước động từ)", {
+        pos: "giới từ",
+        note: "把 + vật + động từ + chỗ / người: xử lý vật đó thế nào. 把书放在桌子上 = đặt sách lên bàn.",
+        example: s("请把书放在桌子上。", "Qǐng bǎ shū fàng zài zhuōzi shang.", "Hãy đặt sách lên bàn."),
+      }),
+      w("复习", "fùxí", "phục tập", "ôn tập", {
+        pos: "động từ",
+        note: "复 = lại, 习 = học: học lại.",
+        example: s("明天考试，今天得复习。", "Míngtiān kǎoshì, jīntiān děi fùxí.", "Mai thi, hôm nay phải ôn bài."),
+      }),
+      w("笔记", "bǐjì", "bút ký", "ghi chép, vở ghi", {
+        pos: "danh từ",
+        note: "“Bút ký” – ghi chép. 记笔记 = ghi bài.",
+        example: s("上课的时候你记笔记吗？", "Shàng kè de shíhou nǐ jì bǐjì ma?", "Lúc học bạn có ghi chép không?"),
+      }),
+      w("作业", "zuòyè", "tác nghiệp", "bài tập về nhà", {
+        pos: "danh từ",
+        note: "写作业 = làm bài tập.",
+        example: s("今天的作业很多。", "Jīntiān de zuòyè hěn duō.", "Bài tập hôm nay nhiều lắm."),
+      }),
+      w("黑板", "hēibǎn", "hắc bản", "bảng đen", {
+        pos: "danh từ",
+        note: "黑 = đen, 板 = tấm ván.",
+        example: s("老师把题写在黑板上。", "Lǎoshī bǎ tí xiě zài hēibǎn shang.", "Cô viết đề bài lên bảng."),
+      }),
+      w("讲", "jiǎng", "giảng", "giảng, nói, kể", {
+        pos: "động từ",
+        note: "“Giảng” như “giảng bài”. 讲故事 = kể chuyện.",
+        example: s("老师讲得很清楚。", "Lǎoshī jiǎng de hěn qīngchu.", "Thầy giảng rất rõ."),
+      }),
+      w("清楚", "qīngchu", "thanh sở", "rõ ràng", {
+        pos: "tính từ",
+        note: "听清楚 = nghe rõ, 写清楚 = viết rõ.",
+        example: s("我没听清楚，请再说一遍。", "Wǒ méi tīng qīngchu, qǐng zài shuō yí biàn.", "Tôi nghe không rõ, nói lại lần nữa nhé."),
+      }),
+      w("明白", "míngbai", "minh bạch", "hiểu, rõ", {
+        pos: "động từ / tính từ",
+        note: "Bẫy: không phải “minh bạch” (trong sạch). 明白了 = hiểu rồi.",
+        example: s("这个问题我明白了。", "Zhège wèntí wǒ míngbai le.", "Vấn đề này tôi hiểu rồi."),
+      }),
+      w("遍", "biàn", "biến", "lượt, lần (từ đầu đến cuối)", {
+        pos: "lượng từ",
+        note: "Khác 次: 遍 nhấn mạnh làm trọn vẹn một lượt. 看了两遍 = đọc hai lượt.",
+        example: s("这本书我看了三遍。", "Zhè běn shū wǒ kàn le sān biàn.", "Quyển sách này tôi đọc ba lượt."),
+      }),
+      w("页", "yè", "hiệt", "trang", {
+        pos: "lượng từ",
+        note: "第十页 = trang 10.",
+        example: s("请看第二十页。", "Qǐng kàn dì èrshí yè.", "Mời xem trang 20."),
+      }),
+      w("句子", "jùzi", "cú tử", "câu", {
+        pos: "danh từ",
+        note: "“Cú” như “cú pháp”.",
+        example: s("这个句子很难。", "Zhège jùzi hěn nán.", "Câu này khó lắm."),
+      }),
+      w("句", "jù", "cú", "câu (lượng từ)", {
+        pos: "lượng từ",
+        note: "说几句话 = nói vài câu.",
+        example: s("我想说几句话。", "Wǒ xiǎng shuō jǐ jù huà.", "Tôi muốn nói vài câu."),
+      }),
+      w("对话", "duìhuà", "đối thoại", "hội thoại, đối thoại", {
+        pos: "danh từ / động từ",
+        note: "“Đối thoại” – giống tiếng Việt.",
+        example: s("我们练习一下这个对话吧。", "Wǒmen liànxí yíxià zhège duìhuà ba.", "Mình luyện đoạn hội thoại này nhé."),
+      }),
+      w("难", "nán", "nan", "khó", {
+        pos: "tính từ",
+        note: "Đã gặp trong 难过, 难看. Trái nghĩa với 容易.",
+        example: s("这个题太难了。", "Zhège tí tài nán le.", "Bài này khó quá."),
+      }),
+      w("差", "chà", "sai", "kém; thiếu", {
+        pos: "tính từ / động từ",
+        note: "成绩很差 = điểm kém. 差五分八点 = tám giờ kém năm.",
+        example: s("我的数学成绩很差。", "Wǒ de shùxué chéngjì hěn chà.", "Điểm toán của tôi kém lắm."),
+      }),
+      w("数学", "shùxué", "số học", "toán", {
+        pos: "danh từ",
+        note: "Bẫy: 数学 là môn TOÁN nói chung, không chỉ “số học”.",
+        example: s("他的数学很好。", "Tā de shùxué hěn hǎo.", "Anh ấy giỏi toán."),
+      }),
+      w("历史", "lìshǐ", "lịch sử", "lịch sử", {
+        pos: "danh từ",
+        note: "“Lịch sử” – giống hệt tiếng Việt.",
+        example: s("我对中国历史很感兴趣。", "Wǒ duì Zhōngguó lìshǐ hěn gǎn xìngqù.", "Tôi rất thích lịch sử Trung Quốc."),
+      }),
+      w("外语", "wàiyǔ", "ngoại ngữ", "ngoại ngữ", {
+        pos: "danh từ",
+        note: "“Ngoại ngữ” – giống hệt tiếng Việt.",
+        example: s("你会说几门外语？", "Nǐ huì shuō jǐ mén wàiyǔ?", "Bạn nói được mấy ngoại ngữ?"),
+      }),
+      w("年级", "niánjí", "niên cấp", "khối lớp, năm học", {
+        pos: "danh từ",
+        note: "大学二年级 = sinh viên năm hai.",
+        example: s("你上几年级？", "Nǐ shàng jǐ niánjí?", "Bạn học năm mấy?"),
+      }),
+      w("一般", "yìbān", "nhất ban", "thường, thông thường; bình thường", {
+        pos: "tính từ / phó từ",
+        note: "我一般七点起床 = tôi thường dậy lúc bảy giờ. 很一般 = cũng thường thôi.",
+        example: s("我一般晚上复习。", "Wǒ yìbān wǎnshang fùxí.", "Tôi thường ôn bài buổi tối."),
+      }),
+      w("认真", "rènzhēn", "nhận chân", "chăm chỉ, nghiêm túc", {
+        pos: "tính từ",
+        note: "认真学习 = học hành nghiêm túc.",
+        example: s("她学习很认真。", "Tā xuéxí hěn rènzhēn.", "Cô ấy học rất chăm."),
+      }),
+      w("努力", "nǔlì", "nỗ lực", "cố gắng, nỗ lực", {
+        pos: "tính từ / động từ",
+        note: "“Nỗ lực” – giống hệt tiếng Việt.",
+        example: s("你很努力，一定能考好。", "Nǐ hěn nǔlì, yídìng néng kǎo hǎo.", "Bạn rất cố gắng, nhất định thi tốt."),
+      }),
+      w("提高", "tígāo", "đề cao", "nâng cao", {
+        pos: "động từ",
+        note: "Bẫy: không phải “đề cao” (coi trọng). 提高水平 = nâng cao trình độ.",
+        example: s("我想提高我的中文水平。", "Wǒ xiǎng tígāo wǒ de Zhōngwén shuǐpíng.", "Tôi muốn nâng cao trình độ tiếng Trung."),
+      }),
+      w("要求", "yāoqiú", "yêu cầu", "yêu cầu", {
+        pos: "danh từ / động từ",
+        note: "“Yêu cầu” – giống hệt tiếng Việt.",
+        example: s("老师的要求很高。", "Lǎoshī de yāoqiú hěn gāo.", "Yêu cầu của cô rất cao."),
+      }),
+      w("遇到", "yùdào", "ngộ đáo", "gặp (phải)", {
+        pos: "động từ",
+        note: "遇到问题 = gặp vấn đề. 遇到老朋友 = tình cờ gặp bạn cũ.",
+        example: s("遇到不会的题，你怎么办？", "Yùdào bú huì de tí, nǐ zěnme bàn?", "Gặp bài không biết làm, bạn làm thế nào?"),
+      }),
+      w("当然", "dāngrán", "đương nhiên", "đương nhiên, tất nhiên", {
+        pos: "phó từ",
+        note: "“Đương nhiên” – giống hệt tiếng Việt.",
+        example: s("当然可以！", "Dāngrán kěyǐ!", "Đương nhiên được!"),
+      }),
+      w("办公室", "bàngōngshì", "biện công thất", "văn phòng", {
+        pos: "danh từ",
+        note: "办公 = làm việc công, 室 = phòng.",
+        example: s("李老师在办公室。", "Lǐ lǎoshī zài bàngōngshì.", "Cô Lý ở văn phòng."),
+      }),
+      w("后年", "hòunián", "hậu niên", "năm sau nữa", {
+        pos: "danh từ",
+        note: "今年 → 明年 → 后年.",
+        example: s("我后年想去中国学习。", "Wǒ hòunián xiǎng qù Zhōngguó xuéxí.", "Năm sau nữa tôi muốn sang Trung Quốc học."),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Mượn vở",
+        scene: "Sắp thi, Lan tìm Minh ở thư viện.",
+        lines: [
+          l("Lan", "下个星期考试，我有好多问题还不明白。你上课记笔记了吗？", "Xià ge xīngqī kǎoshì, wǒ yǒu hǎoduō wèntí hái bù míngbai. Nǐ shàng kè jì bǐjì le ma?", "Tuần sau thi rồi, mình còn nhiều chỗ chưa hiểu. Cậu có ghi bài không?"),
+          l("Minh", "当然记了。老师把重要的题都写在黑板上，我都记在本子上了。", "Dāngrán jì le. Lǎoshī bǎ zhòngyào de tí dōu xiě zài hēibǎn shang, wǒ dōu jì zài běnzi shang le.", "Ghi chứ. Cô viết hết các bài quan trọng lên bảng, mình chép cả vào vở rồi."),
+          l("Lan", "你能把笔记给我看看吗？", "Nǐ néng bǎ bǐjì gěi wǒ kànkan ma?", "Cậu cho mình xem vở được không?"),
+          l("Minh", "可以。你复习完了，明天再把笔记还给我吧。", "Kěyǐ. Nǐ fùxí wán le, míngtiān zài bǎ bǐjì huán gěi wǒ ba.", "Được. Ôn xong thì mai trả vở cho mình nhé."),
+          l("Lan", "好，我不会把它丢了的。", "Hǎo, wǒ bú huì bǎ tā diū le de.", "Ừ, mình sẽ không làm mất đâu."),
+        ],
+      },
+      {
+        title: "Cách học của Minh",
+        scene: "Ở thư viện, Lan hỏi Minh cách học.",
+        lines: [
+          l("Lan", "你的数学成绩为什么那么好？", "Nǐ de shùxué chéngjì wèishénme nàme hǎo?", "Sao điểm toán của cậu tốt thế?"),
+          l("Minh", "我上课很认真，老师讲的我都听清楚。遇到不会的题，我就去办公室问老师。", "Wǒ shàng kè hěn rènzhēn, lǎoshī jiǎng de wǒ dōu tīng qīngchu. Yùdào bú huì de tí, wǒ jiù qù bàngōngshì wèn lǎoshī.", "Mình học rất nghiêm túc, cô giảng gì mình cũng nghe cho rõ. Gặp bài không biết làm thì mình lên văn phòng hỏi cô."),
+          l("Lan", "我的历史成绩很差，我也得更努力。", "Wǒ de lìshǐ chéngjì hěn chà, wǒ yě děi gèng nǔlì.", "Điểm lịch sử của mình kém lắm, mình cũng phải cố gắng hơn."),
+          l("Minh", "在学习上，我可以帮助你。在你的帮助下，我的越南语也提高了不少！", "Zài xuéxí shang, wǒ kěyǐ bāngzhù nǐ. Zài nǐ de bāngzhù xià, wǒ de Yuènányǔ yě tígāo le bù shǎo!", "Về chuyện học, mình có thể giúp cậu. Nhờ cậu giúp mà tiếng Việt của mình cũng tiến bộ nhiều!"),
+        ],
+      },
+      {
+        title: "Học ngoại ngữ",
+        scene: "Tối về nhà, Nguyệt hỏi chị cách học ngoại ngữ.",
+        lines: [
+          l("Nguyệt", "姐姐，你上大学几年级了？", "Jiějie, nǐ shàng dàxué jǐ niánjí le?", "Chị ơi, chị học đại học năm mấy rồi?"),
+          l("Lan", "三年级。后年我就回越南工作了。", "Sān niánjí. Hòunián wǒ jiù huí Yuènán gōngzuò le.", "Năm ba. Năm sau nữa chị về Việt Nam đi làm rồi."),
+          l("Nguyệt", "学外语有什么好方法？我的中文老师要求很高。", "Xué wàiyǔ yǒu shénme hǎo fāngfǎ? Wǒ de Zhōngwén lǎoshī yāoqiú hěn gāo.", "Học ngoại ngữ có cách nào hay không ạ? Cô dạy tiếng Trung của em yêu cầu cao lắm."),
+          l("Lan", "我一般把每个对话听三遍，再把重要的句子写在本子上。每天看几页书，多说几句话。", "Wǒ yìbān bǎ měi ge duìhuà tīng sān biàn, zài bǎ zhòngyào de jùzi xiě zài běnzi shang. Měi tiān kàn jǐ yè shū, duō shuō jǐ jù huà.", "Chị thường nghe mỗi đoạn hội thoại ba lượt, rồi chép các câu quan trọng vào vở. Mỗi ngày đọc vài trang sách, nói thêm vài câu."),
+          l("Nguyệt", "不难啊！我明天就开始。", "Bù nán a! Wǒ míngtiān jiù kāishǐ.", "Không khó lắm! Mai em bắt đầu luôn."),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "Câu chữ 把 (1): đặt vật vào đâu",
+        pattern: "Chủ ngữ + (不 / 没 / 能…) + 把 + Vật + Động từ + 在 / 到 + Nơi chốn",
+        explanation:
+          "Câu chữ 把 nói một người làm gì với một vật ĐÃ XÁC ĐỊNH để nó chuyển chỗ: 把书放在桌子上 (đặt sách lên bàn). Phủ định 不 / 没 và động từ năng nguyện (能, 会, 要) đứng TRƯỚC 把.",
+        compareVi: "Tiếng Việt nói “đặt sách lên bàn”; tiếng Trung kéo vật lên trước động từ bằng 把: 把书 + 放 + 在桌子上.",
+        examples: [
+          s("我会把这些题都记在本子上。", "Wǒ huì bǎ zhèxiē tí dōu jì zài běnzi shang.", "Tôi sẽ ghi hết những bài này vào vở."),
+          s("老师把作业放到桌子上了。", "Lǎoshī bǎ zuòyè fàng dào zhuōzi shang le.", "Cô đặt bài tập lên bàn rồi."),
+          s("你不能把名字写在这里。", "Nǐ bù néng bǎ míngzi xiě zài zhèli.", "Bạn không được viết tên ở đây."),
+        ],
+      },
+      {
+        title: "在……上 / 中 / 下: về mặt…, trong…, dưới (sự)…",
+        pattern: "在 + Danh từ + 上 (về mặt) · 在 + … + 中 (trong lúc / trong) · 在 + … 的 + Động từ hai chữ + 下 (nhờ, dưới)",
+        explanation:
+          "在……上 nói phạm vi, phương diện: 在学习上 (về mặt học tập). 在……中 nói hoàn cảnh, quá trình: 在学习中 (trong quá trình học). 在……下 nói điều kiện, thường là 在 + ai + 的帮助 / 要求 + 下: 在老师的帮助下 (nhờ thầy giúp đỡ).",
+        compareVi: "Giống “về mặt…”, “trong…”, “dưới sự… / nhờ…” trong tiếng Việt.",
+        examples: [
+          s("在学习上，他帮了我很多。", "Zài xuéxí shang, tā bāng le wǒ hěn duō.", "Về mặt học tập, anh ấy giúp tôi rất nhiều."),
+          s("在比赛中，他越打越好。", "Zài bǐsài zhōng, tā yuè dǎ yuè hǎo.", "Trong trận đấu, anh ấy càng đánh càng hay."),
+          s("在老师的帮助下，我的成绩提高了。", "Zài lǎoshī de bāngzhù xià, wǒ de chéngjì tígāo le.", "Nhờ thầy giúp đỡ, điểm của tôi đã tiến bộ."),
+        ],
+      },
+      {
+        title: "Câu chữ 把 (2): đưa vật cho ai",
+        pattern: "Chủ ngữ + 把 + Vật + Động từ + 给 + Người",
+        explanation:
+          "Câu chữ 把 còn nói một vật xác định được chuyển sang tay người khác: 把书还给我 (trả sách cho tôi), 把礼物送给她 (tặng quà cho cô ấy). Động từ hay gặp: 还, 送, 借, 带, 交.",
+        compareVi: "Giống “đưa / trả / tặng … cho ai”. Vật đứng sau 把, người đứng sau 给.",
+        examples: [
+          s("你明天再把书还给我。", "Nǐ míngtiān zài bǎ shū huán gěi wǒ.", "Mai bạn trả sách cho tôi nhé."),
+          s("我把礼物送给她了。", "Wǒ bǎ lǐwù sòng gěi tā le.", "Tôi tặng quà cho cô ấy rồi."),
+          s("请你把这本书带给老师。", "Qǐng nǐ bǎ zhè běn shū dài gěi lǎoshī.", "Nhờ bạn mang quyển sách này cho thầy."),
+        ],
+      },
+    ],
+    characters: [
+      c("把", "bǎ", "bả", "cầm; (giới từ 把)", "Bàn tay (扌) nắm chặt – cầm lấy vật mà xử lý.", "扌 (thủ – tay) + 巴 (ba)"),
+      c("复", "fù", "phục", "lại, lặp lại", "Người đi (夂) rồi quay lại – lặp lại.", "𠂉 + 日 + 夂 (truy – đi chậm)"),
+      c("讲", "jiǎng", "giảng", "giảng, nói", "Lời nói (讠) trình bày ngay ngắn (井).", "讠 (ngôn – lời nói) + 井 (tỉnh)"),
+      c("清", "qīng", "thanh", "trong, rõ", "Nước (氵) xanh (青) – trong veo.", "氵 (thuỷ) + 青 (thanh – xanh)"),
+      c("努", "nǔ", "nỗ", "cố sức", "Dùng sức (力) như người nô (奴) làm việc.", "奴 (nô) + 力 (lực – sức)"),
+    ],
+    arrange: [
+      { vi: "Hãy đặt sách lên bàn.", tokens: ["请", "把书", "放", "在桌子上"], pinyin: "Qǐng bǎ shū fàng zài zhuōzi shang." },
+      { vi: "Mai bạn trả sách cho tôi nhé.", tokens: ["你", "明天", "再", "把书", "还给我"], pinyin: "Nǐ míngtiān zài bǎ shū huán gěi wǒ." },
+      { vi: "Nhờ thầy giúp đỡ, điểm của tôi đã tiến bộ.", tokens: ["在老师的", "帮助下，", "我的成绩", "提高了"], pinyin: "Zài lǎoshī de bāngzhù xià, wǒ de chéngjì tígāo le." },
+    ],
+    culture: {
+      title: "Học sinh Trung Quốc học thế nào?",
+      body:
+        "Học sinh Trung Quốc chịu áp lực thi cử rất lớn, nhất là kỳ thi đại học 高考 cuối cấp ba. Nhiều em học từ sáng sớm đến tối muộn, cuối tuần đi học thêm. Ở đại học, thư viện luôn đông người tự học, mùa thi phải xếp hàng giữ chỗ từ sáng. Mượn vở ghi (借笔记) của bạn học chăm chỉ là chuyện rất phổ biến.",
+    },
+  },
+
+  /* ============================== BÀI 11 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-11-thuc-tap",
+    number: 41,
+    hsk3: { level: 3, lesson: 11 },
+    title: "Đi thực tập",
+    titleZh: "对我来说，生活也很重要",
+    titlePinyin: "Duì wǒ lái shuō, shēnghuó yě hěn zhòngyào",
+    description: "Đi làm ở công ty: họp, gửi email, xin nghỉ, chọn công việc. Phân biệt 还是 (hỏi) và 或者 (kể), đoán với 看来, câu chữ 把 với bổ ngữ kết quả (把工作做完), nói quan điểm với 对……来说.",
+    goals: ["Hỏi hay kể: 今天还是明天？/ 今天或者明天都行", "Xem ra: 看来他今天不来了", "Làm xong việc: 把工作做完, 把电脑接好"],
+    icon: "会",
+    words: [
+      w("经理", "jīnglǐ", "kinh lý", "giám đốc, quản lý", {
+        pos: "danh từ",
+        note: "Người quản lý một bộ phận hay công ty. 张经理 = giám đốc Trương.",
+        example: s("经理在办公室吗？", "Jīnglǐ zài bàngōngshì ma?", "Giám đốc có ở văn phòng không?"),
+      }),
+      w("同事", "tóngshì", "đồng sự", "đồng nghiệp", {
+        pos: "danh từ",
+        note: "“Đồng sự” – người cùng làm việc.",
+        example: s("他是我的同事。", "Tā shì wǒ de tóngshì.", "Anh ấy là đồng nghiệp của tôi."),
+      }),
+      w("开会", "kāihuì", "khai hội", "họp", {
+        pos: "động từ",
+        note: "Từ ly hợp: 开了两个小时会.",
+        example: s("下午三点开会。", "Xiàwǔ sān diǎn kāihuì.", "Ba giờ chiều họp."),
+      }),
+      w("会议", "huìyì", "hội nghị", "cuộc họp, hội nghị", {
+        pos: "danh từ",
+        note: "“Hội nghị” – dùng cho cả cuộc họp nhỏ trong công ty.",
+        example: s("明天的会议很重要。", "Míngtiān de huìyì hěn zhòngyào.", "Cuộc họp ngày mai rất quan trọng."),
+      }),
+      w("室", "shì", "thất", "phòng", {
+        pos: "danh từ",
+        note: "Thường đứng cuối từ ghép: 会议室 (phòng họp), 办公室, 教室.",
+        example: s("我们在会议室开会。", "Wǒmen zài huìyìshì kāihuì.", "Chúng tôi họp ở phòng họp."),
+      }),
+      w("地点", "dìdiǎn", "địa điểm", "địa điểm", {
+        pos: "danh từ",
+        note: "“Địa điểm” – giống hệt tiếng Việt.",
+        example: s("会议的时间和地点换了。", "Huìyì de shíjiān hé dìdiǎn huàn le.", "Thời gian và địa điểm họp đổi rồi."),
+      }),
+      w("后天", "hòutiān", "hậu thiên", "ngày kia", {
+        pos: "danh từ",
+        note: "今天 → 明天 → 后天.",
+        example: s("会议换到后天了。", "Huìyì huàn dào hòutiān le.", "Cuộc họp dời sang ngày kia rồi."),
+      }),
+      w("发", "fā", "phát", "gửi, phát", {
+        pos: "động từ",
+        note: "发邮件 = gửi email, 发短信 = nhắn tin.",
+        example: s("我给你发了一个邮件。", "Wǒ gěi nǐ fā le yí ge yóujiàn.", "Tôi gửi bạn một email rồi."),
+      }),
+      w("邮箱", "yóuxiāng", "bưu tương", "hộp thư, địa chỉ email", {
+        pos: "danh từ",
+        note: "邮 = bưu, 箱 = hộp.",
+        example: s("你的邮箱是什么？", "Nǐ de yóuxiāng shì shénme?", "Email của bạn là gì?"),
+      }),
+      w("笔记本", "bǐjìběn", "bút ký bản", "vở ghi; máy tính xách tay", {
+        pos: "danh từ",
+        note: "笔记本电脑 = laptop, nói gọn là 笔记本.",
+        example: s("我用笔记本电脑工作。", "Wǒ yòng bǐjìběn diànnǎo gōngzuò.", "Tôi làm việc bằng laptop."),
+      }),
+      w("或者", "huòzhě", "hoặc giả", "hoặc", {
+        pos: "liên từ",
+        note: "Dùng trong câu kể. Câu hỏi lựa chọn dùng 还是.",
+        example: s("今天或者明天都可以。", "Jīntiān huòzhě míngtiān dōu kěyǐ.", "Hôm nay hoặc mai đều được."),
+      }),
+      w("或", "huò", "hoặc", "hoặc", {
+        pos: "liên từ",
+        note: "Như 或者, hay dùng trong văn viết.",
+        example: s("你可以坐地铁或打车去。", "Nǐ kěyǐ zuò dìtiě huò dǎchē qù.", "Bạn có thể đi tàu điện ngầm hoặc taxi."),
+      }),
+      w("看来", "kànlái", "khán lai", "xem ra, có vẻ", {
+        pos: "phó từ",
+        note: "Đưa ra kết luận sau khi quan sát.",
+        example: s("看来他今天不会来了。", "Kànlái tā jīntiān bú huì lái le.", "Xem ra hôm nay anh ấy không đến rồi."),
+      }),
+      w("办法", "bànfǎ", "biện pháp", "cách, biện pháp", {
+        pos: "danh từ",
+        note: "没办法 = hết cách, đành chịu.",
+        example: s("我们想想办法吧。", "Wǒmen xiǎngxiang bànfǎ ba.", "Mình nghĩ cách đi."),
+      }),
+      w("解决", "jiějué", "giải quyết", "giải quyết", {
+        pos: "động từ",
+        note: "“Giải quyết” – giống hệt tiếng Việt.",
+        example: s("这个问题解决了。", "Zhège wèntí jiějué le.", "Vấn đề này giải quyết xong rồi."),
+      }),
+      w("只能", "zhǐ néng", "chỉ năng", "chỉ có thể, đành", {
+        pos: "cụm từ",
+        note: "只 = chỉ, 能 = có thể.",
+        example: s("电梯坏了，我们只能走上去。", "Diàntī huài le, wǒmen zhǐ néng zǒu shàngqu.", "Thang máy hỏng, mình đành đi bộ lên."),
+      }),
+      w("请假", "qǐngjià", "thỉnh giả", "xin nghỉ", {
+        pos: "động từ",
+        note: "Từ ly hợp: 请两天假 = xin nghỉ hai ngày.",
+        example: s("我想请两天假。", "Wǒ xiǎng qǐng liǎng tiān jià.", "Tôi muốn xin nghỉ hai ngày."),
+      }),
+      w("休假", "xiūjià", "hưu giả", "nghỉ phép", {
+        pos: "động từ",
+        note: "Nghỉ theo chế độ, thường dài ngày.",
+        example: s("经理下个月休假。", "Jīnglǐ xià ge yuè xiūjià.", "Tháng sau giám đốc nghỉ phép."),
+      }),
+      w("机会", "jīhuì", "cơ hội", "cơ hội", {
+        pos: "danh từ",
+        note: "“Cơ hội” – giống hệt tiếng Việt.",
+        example: s("这是一个好机会。", "Zhè shì yí ge hǎo jīhuì.", "Đây là một cơ hội tốt."),
+      }),
+      w("城市", "chéngshì", "thành thị", "thành phố", {
+        pos: "danh từ",
+        note: "“Thành thị” – thành phố.",
+        example: s("北京这个城市很大。", "Běijīng zhège chéngshì hěn dà.", "Thành phố Bắc Kinh rất rộng lớn."),
+      }),
+      w("离开", "líkāi", "ly khai", "rời khỏi, rời xa", {
+        pos: "động từ",
+        note: "离开 + nơi / người: 离开北京.",
+        example: s("我不想离开北京。", "Wǒ bù xiǎng líkāi Běijīng.", "Tôi không muốn rời Bắc Kinh."),
+      }),
+      w("生活", "shēnghuó", "sinh hoạt", "cuộc sống; sống", {
+        pos: "danh từ / động từ",
+        note: "Bẫy: 生活 thường là CUỘC SỐNG, không chỉ “sinh hoạt” hằng ngày.",
+        example: s("我很喜欢在这儿的生活。", "Wǒ hěn xǐhuan zài zhèr de shēnghuó.", "Tôi rất thích cuộc sống ở đây."),
+      }),
+      w("愿意", "yuànyì", "nguyện ý", "muốn, sẵn lòng", {
+        pos: "động từ năng nguyện",
+        note: "“Nguyện ý” – sẵn lòng làm.",
+        example: s("你愿意去上海工作吗？", "Nǐ yuànyì qù Shànghǎi gōngzuò ma?", "Bạn có muốn đi Thượng Hải làm việc không?"),
+      }),
+      w("怕", "pà", "phạ", "sợ", {
+        pos: "động từ",
+        note: "怕 + điều gì: 我怕冷 = tôi sợ lạnh.",
+        example: s("我怕一个人生活。", "Wǒ pà yí ge rén shēnghuó.", "Tôi sợ sống một mình."),
+      }),
+      { ...w("为", "wèi", "vị", "vì, cho", {
+        pos: "giới từ",
+        note: "为 + ai / việc gì = vì… Đã gặp trong 为什么, 为了.",
+        example: s("我不愿意为工作离开家人。", "Wǒ bú yuànyì wèi gōngzuò líkāi jiārén.", "Tôi không muốn vì công việc mà xa gia đình."),
+      }), id: "w-为-wei" },
+      w("别人", "biérén", "biệt nhân", "người khác", {
+        pos: "đại từ",
+        note: "别人 = người khác (ngoài mình ra). 别的 + danh từ = cái khác.",
+        example: s("别人怎么说，我不关心。", "Biérén zěnme shuō, wǒ bù guānxīn.", "Người khác nói gì, tôi không quan tâm."),
+      }),
+      w("声音", "shēngyīn", "thanh âm", "tiếng, âm thanh", {
+        pos: "danh từ",
+        note: "“Thanh âm” – tiếng, giọng.",
+        example: s("你的声音太小了，我听不清楚。", "Nǐ de shēngyīn tài xiǎo le, wǒ tīng bu qīngchu.", "Giọng bạn nhỏ quá, tôi nghe không rõ."),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Cuộc họp đổi giờ",
+        scene: "Lan đang thực tập ở một công ty. Sáng nay, đồng nghiệp Lão Trương ghé bàn Lan.",
+        lines: [
+          l("Lão Trương", "阮兰，今天下午不开会了。经理说会议换到后天了。", "Ruǎn Lán, jīntiān xiàwǔ bù kāihuì le. Jīnglǐ shuō huìyì huàn dào hòutiān le.", "Lan à, chiều nay không họp nữa. Giám đốc bảo cuộc họp dời sang ngày kia."),
+          l("Lan", "地点还在会议室吗？我用会议室的电脑还是自己的笔记本？", "Dìdiǎn hái zài huìyìshì ma? Wǒ yòng huìyìshì de diànnǎo háishi zìjǐ de bǐjìběn?", "Địa điểm vẫn ở phòng họp chứ ạ? Em dùng máy của phòng họp hay laptop của mình?"),
+          l("Lão Trương", "会议室的电脑或者你的笔记本都可以。你给大家发个邮件吧，说一声。", "Huìyìshì de diànnǎo huòzhě nǐ de bǐjìběn dōu kěyǐ. Nǐ gěi dàjiā fā ge yóujiàn ba, shuō yì shēng.", "Máy phòng họp hay laptop của em đều được. Em gửi email báo mọi người một tiếng nhé."),
+          l("Lan", "好的。我先把这些工作做完，再发邮件。", "Hǎo de. Wǒ xiān bǎ zhèxiē gōngzuò zuò wán, zài fā yóujiàn.", "Vâng ạ. Em làm xong mấy việc này trước rồi gửi email."),
+        ],
+      },
+      {
+        title: "Máy tính hỏng",
+        scene: "Chiều hôm đó, Lan gặp sự cố.",
+        lines: [
+          l("Lan", "张老师，我的电脑开不了机了，邮件也发不出去。", "Zhāng lǎoshī, wǒ de diànnǎo kāi bu liǎo jī le, yóujiàn yě fā bu chūqu.", "Anh Trương ơi, máy tính em không bật lên được, email cũng không gửi đi được."),
+          l("Lão Trương", "我看看……看来我也没办法解决这个问题。", "Wǒ kànkan…… Kànlái wǒ yě méi bànfǎ jiějué zhège wèntí.", "Để anh xem… Xem ra anh cũng không giải quyết được vụ này."),
+          l("Lan", "那怎么办？大家的邮箱我都有。", "Nà zěnme bàn? Dàjiā de yóuxiāng wǒ dōu yǒu.", "Vậy làm sao bây giờ? Email mọi người em có cả rồi."),
+          l("Lão Trương", "你只能先用我的电脑了。明天我请同事把这个问题解决好。", "Nǐ zhǐ néng xiān yòng wǒ de diànnǎo le. Míngtiān wǒ qǐng tóngshì bǎ zhège wèntí jiějué hǎo.", "Em đành dùng tạm máy anh vậy. Mai anh nhờ đồng nghiệp xử lý vụ này cho xong."),
+        ],
+      },
+      {
+        title: "Đi hay ở?",
+        scene: "Cuối tuần, Lan kể với Minh.",
+        lines: [
+          l("Lan", "经理问我愿意不愿意明年去上海工作。这是一个好机会。", "Jīnglǐ wèn wǒ yuànyì bu yuànyì míngnián qù Shànghǎi gōngzuò. Zhè shì yí ge hǎo jīhuì.", "Giám đốc hỏi mình có muốn sang năm đi Thượng Hải làm không. Đây là một cơ hội tốt."),
+          l("Minh", "上海这个城市很大，机会多。可是你愿意离开北京吗？", "Shànghǎi zhège chéngshì hěn dà, jīhuì duō. Kěshì nǐ yuànyì líkāi Běijīng ma?", "Thượng Hải là thành phố lớn, nhiều cơ hội. Nhưng bạn có muốn rời Bắc Kinh không?"),
+          l("Lan", "对我来说，生活也很重要。我怕一个人在新的城市生活。", "Duì wǒ lái shuō, shēnghuó yě hěn zhòngyào. Wǒ pà yí ge rén zài xīn de chéngshì shēnghuó.", "Với mình, cuộc sống cũng quan trọng. Mình sợ sống một mình ở thành phố mới."),
+          l("Minh", "别人的想法不重要，你应该为自己选择。", "Biérén de xiǎngfǎ bú zhòngyào, nǐ yīnggāi wèi zìjǐ xuǎnzé.", "Người khác nghĩ gì không quan trọng, bạn nên chọn vì bản thân."),
+          l("Lan", "对。我先请两天假，好好想想。", "Duì. Wǒ xiān qǐng liǎng tiān jià, hǎohāo xiǎngxiang.", "Đúng. Mình xin nghỉ hai hôm trước đã, nghĩ cho kỹ."),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "Phân biệt 还是 và 或者",
+        pattern: "A 还是 B？(câu hỏi) · A 或者 B (câu kể)",
+        explanation:
+          "Cả hai đều là “hay / hoặc”. 还是 dùng trong CÂU HỎI, mong người nghe chọn một: 今天去还是明天去？ 或者 chỉ dùng trong CÂU KỂ: 今天或者明天都可以 (hôm nay hoặc mai đều được).",
+        compareVi: "Tiếng Việt dùng “hay” cho cả hai trường hợp. Mẹo: có dấu hỏi → 还是; không có → 或者.",
+        examples: [
+          s("我们用会议室的电脑还是自己的笔记本？", "Wǒmen yòng huìyìshì de diànnǎo háishi zìjǐ de bǐjìběn?", "Mình dùng máy phòng họp hay laptop của mình?"),
+          s("会议室的电脑或者自己的电脑都可以。", "Huìyìshì de diànnǎo huòzhě zìjǐ de diànnǎo dōu kěyǐ.", "Máy phòng họp hoặc máy của mình đều được."),
+          s("你可以坐地铁或者打车去。", "Nǐ kěyǐ zuò dìtiě huòzhě dǎchē qù.", "Bạn có thể đi tàu điện ngầm hoặc taxi."),
+        ],
+      },
+      {
+        title: "看来: xem ra",
+        pattern: "(Tình huống)，看来 + Kết luận",
+        explanation:
+          "看来 đứng trước một kết luận người nói rút ra sau khi quan sát, suy nghĩ: 这么晚了，看来他今天不会来了 (muộn thế này, xem ra hôm nay anh ấy không đến rồi).",
+        compareVi: "Giống “xem ra”, “có vẻ như”, “chắc là”.",
+        examples: [
+          s("看来我没办法解决这个问题。", "Kànlái wǒ méi bànfǎ jiějué zhège wèntí.", "Xem ra tôi không giải quyết được vấn đề này."),
+          s("这么晚了，看来他今天不会来了。", "Zhème wǎn le, kànlái tā jīntiān bú huì lái le.", "Muộn thế này rồi, xem ra hôm nay anh ấy không đến."),
+          s("电梯坏了，看来咱们只能走下去了。", "Diàntī huài le, kànlái zánmen zhǐ néng zǒu xiàqu le.", "Thang máy hỏng rồi, xem ra mình đành đi bộ xuống."),
+        ],
+      },
+      {
+        title: "Câu chữ 把 (3): làm cho vật có kết quả",
+        pattern: "Chủ ngữ + 把 + Vật + Động từ + Bổ ngữ kết quả (+ 了)",
+        explanation:
+          "Câu chữ 把 nói hành động tạo ra kết quả trên một vật xác định: 把工作做完 (làm xong việc), 把衣服洗干净 (giặt sạch quần áo), 把作业写完 (làm xong bài tập). Sau động từ phải có thành phần khác, không đứng trơ trọi.",
+        compareVi: "Giống “làm … xong / sạch / tốt” trong tiếng Việt, nhưng vật đứng sau 把, trước động từ.",
+        examples: [
+          s("我先把这些工作做完。", "Wǒ xiān bǎ zhèxiē gōngzuò zuò wán.", "Tôi làm xong mấy việc này trước đã."),
+          s("妈妈把衣服洗干净了。", "Māma bǎ yīfu xǐ gānjìng le.", "Mẹ giặt sạch quần áo rồi."),
+          s("他还没把作业写完呢。", "Tā hái méi bǎ zuòyè xiě wán ne.", "Nó vẫn chưa làm xong bài tập."),
+        ],
+      },
+      {
+        title: "对……来说: đối với…",
+        pattern: "对 + Người + 来说，+ Nhận xét",
+        explanation:
+          "Nêu rõ quan điểm, cảm nhận hay tình huống là của ai: 对我来说，生活也很重要 (đối với tôi, cuộc sống cũng quan trọng).",
+        compareVi: "Giống “đối với…”, “với…” đứng đầu câu.",
+        examples: [
+          s("对我来说，生活也很重要。", "Duì wǒ lái shuō, shēnghuó yě hěn zhòngyào.", "Đối với tôi, cuộc sống cũng rất quan trọng."),
+          s("对她来说，学中文很有意思。", "Duì tā lái shuō, xué Zhōngwén hěn yǒu yìsi.", "Đối với cô ấy, học tiếng Trung rất thú vị."),
+          s("对孩子来说，玩也是学习。", "Duì háizi lái shuō, wán yě shì xuéxí.", "Đối với trẻ con, chơi cũng là học."),
+        ],
+      },
+    ],
+    characters: [
+      c("经", "jīng", "kinh", "trải qua; quản lý", "Sợi (纟) dọc trên khung cửi – đường chính, quản lý.", "纟 (mịch – sợi) + 圣"),
+      c("议", "yì", "nghị", "bàn bạc", "Lời nói (讠) đúng nghĩa (义) – bàn bạc.", "讠 (ngôn) + 义 (nghĩa)"),
+      c("解", "jiě", "giải", "cởi, giải", "Dùng dao (刀) xẻ sừng (角) trâu (牛) – tách ra, giải quyết.", "角 (giác – sừng) + 刀 (đao) + 牛 (ngưu)"),
+      c("怕", "pà", "phạ", "sợ", "Lòng (忄) trắng bệch (白) – sợ hãi.", "忄 (tâm – lòng) + 白 (bạch – trắng)"),
+      c("城", "chéng", "thành", "thành, thành phố", "Đất (土) đắp thành (成) tường bao – thành trì.", "土 (thổ – đất) + 成 (thành)"),
+    ],
+    arrange: [
+      { vi: "Hôm nay hoặc mai đều được.", tokens: ["今天", "或者", "明天", "都可以"], pinyin: "Jīntiān huòzhě míngtiān dōu kěyǐ." },
+      { vi: "Xem ra hôm nay anh ấy không đến rồi.", tokens: ["看来", "他", "今天", "不会来了"], pinyin: "Kànlái tā jīntiān bú huì lái le." },
+      { vi: "Tôi làm xong mấy việc này trước đã.", tokens: ["我", "先", "把这些工作", "做完"], pinyin: "Wǒ xiān bǎ zhèxiē gōngzuò zuò wán." },
+    ],
+    culture: {
+      title: "Văn hoá công sở Trung Quốc",
+      body:
+        "Ở công ty Trung Quốc, đồng nghiệp lớn tuổi hơn thường được gọi thân mật là 老 + họ (老张, 老王), người trẻ là 小 + họ (小李). Cấp trên gọi theo họ + chức vụ: 张经理, 王老师. Mọi trao đổi công việc gần như đều qua WeChat; email dùng cho việc trang trọng hơn. Nhiều công ty trẻ có văn hoá làm thêm giờ, nhưng gần đây người trẻ ngày càng coi trọng cân bằng giữa công việc và cuộc sống.",
+    },
+  },
+
+  /* ============================== BÀI 12 ============================== */
+  {
+    kind: "hsk",
+    slug: "hsk3-bai-12-bon-mua",
+    number: 42,
+    hsk3: { level: 3, lesson: 12 },
+    title: "Bốn mùa ở Bắc Kinh",
+    titleZh: "北京的四季",
+    titlePinyin: "Běijīng de sìjì",
+    description: "Thời tiết và mùa trong năm: chọn giữa các khả năng với 或者……或者……, “bắt đầu…” với 起来 (下起雨来), “chỉ” và “riêng” với 就, “trải qua được” với 下来 (住下来, 跑下来).",
+    goals: ["Hoặc… hoặc…: 或者去公园，或者在家", "Bắt đầu: 下起雨来了, 热起来了", "Chỉ / riêng: 就下了一次, 就今天没带伞"],
+    icon: "季",
+    words: [
+      w("季节", "jìjié", "quý tiết", "mùa", {
+        pos: "danh từ",
+        note: "Bẫy: 季节 là MÙA, không phải “quý” hay “tiết”.",
+        example: s("你最喜欢哪个季节？", "Nǐ zuì xǐhuan nǎge jìjié?", "Bạn thích mùa nào nhất?"),
+      }),
+      w("四季", "sìjì", "tứ quý", "bốn mùa", {
+        pos: "danh từ",
+        note: "“Tứ quý” – bốn mùa.",
+        example: s("北京四季很清楚。", "Běijīng sìjì hěn qīngchu.", "Bắc Kinh bốn mùa rõ rệt."),
+      }),
+      w("春天", "chūntiān", "xuân thiên", "mùa xuân", {
+        pos: "danh từ",
+        note: "春 xuân, 天 = trời, mùa.",
+        example: s("春天到了，花都开了。", "Chūntiān dào le, huā dōu kāi le.", "Xuân đến rồi, hoa nở cả rồi."),
+      }),
+      w("夏天", "xiàtiān", "hạ thiên", "mùa hè", {
+        pos: "danh từ",
+        note: "夏 hạ = mùa hè.",
+        example: s("北京的夏天很热。", "Běijīng de xiàtiān hěn rè.", "Mùa hè Bắc Kinh rất nóng."),
+      }),
+      w("秋天", "qiūtiān", "thu thiên", "mùa thu", {
+        pos: "danh từ",
+        note: "秋 thu = mùa thu.",
+        example: s("秋天是北京最好的季节。", "Qiūtiān shì Běijīng zuì hǎo de jìjié.", "Mùa thu là mùa đẹp nhất ở Bắc Kinh."),
+      }),
+      w("冬天", "dōngtiān", "đông thiên", "mùa đông", {
+        pos: "danh từ",
+        note: "冬 đông = mùa đông.",
+        example: s("冬天你得多穿衣服。", "Dōngtiān nǐ děi duō chuān yīfu.", "Mùa đông bạn phải mặc nhiều áo vào."),
+      }),
+      w("凉快", "liángkuai", "lương khoái", "mát mẻ", {
+        pos: "tính từ",
+        note: "凉 lương = mát.",
+        example: s("今天很凉快。", "Jīntiān hěn liángkuai.", "Hôm nay mát mẻ quá."),
+      }),
+      w("风", "fēng", "phong", "gió", {
+        pos: "danh từ",
+        note: "“Phong” như “phong ba”. 刮风 = nổi gió.",
+        example: s("今天风很大。", "Jīntiān fēng hěn dà.", "Hôm nay gió to lắm."),
+      }),
+      w("刮", "guā", "quát", "thổi (gió); cạo", {
+        pos: "động từ",
+        note: "刮风 = gió thổi.",
+        example: s("外面刮风了。", "Wàimian guā fēng le.", "Bên ngoài nổi gió rồi."),
+      }),
+      w("变", "biàn", "biến", "thay đổi, biến", {
+        pos: "động từ",
+        note: "天变了 = trời đổi rồi.",
+        example: s("天气变了。", "Tiānqì biàn le.", "Thời tiết thay đổi rồi."),
+      }),
+      w("变化", "biànhuà", "biến hoá", "thay đổi, biến đổi", {
+        pos: "danh từ / động từ",
+        note: "“Biến hoá” – sự thay đổi.",
+        example: s("这个季节天气变化很快。", "Zhège jìjié tiānqì biànhuà hěn kuài.", "Mùa này thời tiết thay đổi rất nhanh."),
+      }),
+      w("变成", "biànchéng", "biến thành", "biến thành, trở thành", {
+        pos: "động từ",
+        note: "A 变成 B = A biến thành B.",
+        example: s("叶子变成了红色。", "Yèzi biànchéng le hóngsè.", "Lá đã chuyển sang màu đỏ."),
+      }),
+      w("叶子", "yèzi", "diệp tử", "lá cây", {
+        pos: "danh từ",
+        note: "“Diệp” như “diệp lục”. Từ vượt chuẩn HSK 3.",
+        example: s("秋天的叶子很好看。", "Qiūtiān de yèzi hěn hǎokàn.", "Lá mùa thu rất đẹp."),
+      }),
+      w("开花", "kāihuā", "khai hoa", "nở hoa", {
+        pos: "động từ",
+        note: "Từ ly hợp: 开了很多花.",
+        example: s("公园里的树都开花了。", "Gōngyuán li de shù dōu kāihuā le.", "Cây trong công viên đều nở hoa rồi."),
+      }),
+      w("公园", "gōngyuán", "công viên", "công viên", {
+        pos: "danh từ",
+        note: "“Công viên” – giống hệt tiếng Việt.",
+        example: s("我们去公园走走吧。", "Wǒmen qù gōngyuán zǒuzou ba.", "Mình ra công viên đi dạo nhé."),
+      }),
+      w("船", "chuán", "thuyền", "thuyền", {
+        pos: "danh từ",
+        note: "坐船 = đi thuyền.",
+        example: s("我们在公园里坐船吧。", "Wǒmen zài gōngyuán li zuò chuán ba.", "Mình đi thuyền trong công viên nhé."),
+      }),
+      w("街", "jiē", "nhai", "phố, đường phố", {
+        pos: "danh từ",
+        note: "逛街 = dạo phố. 街上 = ngoài phố.",
+        example: s("这条街很安静。", "Zhè tiáo jiē hěn ānjìng.", "Con phố này rất yên tĩnh."),
+      }),
+      w("地方", "dìfang", "địa phương", "nơi, chỗ", {
+        pos: "danh từ",
+        note: "Bẫy: 地方 thường chỉ là NƠI, CHỖ, không phải “địa phương” (vùng).",
+        example: s("这个地方很漂亮。", "Zhège dìfang hěn piàoliang.", "Chỗ này rất đẹp."),
+      }),
+      w("伞", "sǎn", "tản", "ô, dù", {
+        pos: "danh từ",
+        note: "Chữ trông như chiếc ô đang mở. 雨伞 = ô che mưa.",
+        example: s("下雨了，你带伞了吗？", "Xià yǔ le, nǐ dài sǎn le ma?", "Mưa rồi, bạn có mang ô không?"),
+      }),
+      { ...w("把", "bǎ", "bả", "cái, chiếc (lượng từ cho vật có cán, có tay cầm)", {
+        pos: "lượng từ",
+        note: "一把伞 (một chiếc ô), 一把椅子 (một cái ghế). Khác 把 giới từ ở bài 40.",
+        example: s("我买了一把新伞。", "Wǒ mǎi le yì bǎ xīn sǎn.", "Tôi mua một chiếc ô mới."),
+      }), id: "w-把-luong-tu" },
+      w("雨衣", "yǔyī", "vũ y", "áo mưa", {
+        pos: "danh từ",
+        note: "雨 = mưa, 衣 = áo.",
+        example: s("骑自行车的时候要穿雨衣。", "Qí zìxíngchē de shíhou yào chuān yǔyī.", "Lúc đạp xe phải mặc áo mưa."),
+      }),
+      w("借", "jiè", "tá", "mượn; cho mượn", {
+        pos: "động từ",
+        note: "借给 + ai = cho ai mượn; 跟 + ai + 借 = mượn của ai.",
+        example: s("你能把伞借给我吗？", "Nǐ néng bǎ sǎn jiè gěi wǒ ma?", "Bạn cho mình mượn ô được không?"),
+      }),
+      w("刚才", "gāngcái", "cương tài", "vừa nãy, lúc nãy", {
+        pos: "danh từ",
+        note: "Chỉ một lúc trước, ngay trong ngày.",
+        example: s("刚才还是晴天，现在下雨了。", "Gāngcái hái shì qíngtiān, xiànzài xià yǔ le.", "Vừa nãy còn nắng, giờ mưa rồi."),
+      }),
+      w("常常", "chángcháng", "thường thường", "thường, hay", {
+        pos: "phó từ",
+        note: "Như 常, 经常.",
+        example: s("春天北京常常刮风。", "Chūntiān Běijīng chángcháng guā fēng.", "Mùa xuân Bắc Kinh hay có gió."),
+      }),
+      w("新闻", "xīnwén", "tân văn", "tin tức, thời sự", {
+        pos: "danh từ",
+        note: "Bẫy: không phải “tân văn”. 看新闻 = xem thời sự.",
+        example: s("你看今天的新闻了吗？", "Nǐ kàn jīntiān de xīnwén le ma?", "Bạn xem thời sự hôm nay chưa?"),
+      }),
+      w("关注", "guānzhù", "quan chú", "quan tâm theo dõi", {
+        pos: "động từ",
+        note: "Trên mạng: 关注 = theo dõi (follow).",
+        example: s("我很关注天气的变化。", "Wǒ hěn guānzhù tiānqì de biànhuà.", "Tôi rất để ý thời tiết thay đổi."),
+      }),
+      w("工作日", "gōngzuòrì", "công tác nhật", "ngày làm việc", {
+        pos: "danh từ",
+        note: "Từ thứ Hai đến thứ Sáu. Ngược lại: 周末.",
+        example: s("工作日公园里人不多。", "Gōngzuòrì gōngyuán li rén bù duō.", "Ngày thường công viên ít người."),
+      }),
+    ],
+    dialogues: [
+      {
+        title: "Đi đâu cuối tuần?",
+        scene: "Thứ Sáu, Lan và Nguyệt bàn kế hoạch.",
+        lines: [
+          l("Nguyệt", "姐姐，公园里的花都开了，我们明天去公园坐船吧！", "Jiějie, gōngyuán li de huā dōu kāi le, wǒmen míngtiān qù gōngyuán zuò chuán ba!", "Chị ơi, hoa trong công viên nở hết rồi, mai mình đi công viên đi thuyền đi!"),
+          l("Lan", "我刚才看了新闻，明天刮大风。", "Wǒ gāngcái kàn le xīnwén, míngtiān guā dà fēng.", "Lúc nãy chị xem thời sự, mai gió to đấy."),
+          l("Nguyệt", "那我们或者后天去，或者在家看电影。", "Nà wǒmen huòzhě hòutiān qù, huòzhě zài jiā kàn diànyǐng.", "Vậy mình hoặc ngày kia đi, hoặc ở nhà xem phim."),
+          l("Lan", "后天是工作日，公园里人不多，就后天去吧。", "Hòutiān shì gōngzuòrì, gōngyuán li rén bù duō, jiù hòutiān qù ba.", "Ngày kia là ngày thường, công viên ít người, đi ngày kia đi."),
+        ],
+      },
+      {
+        title: "Mưa bất chợt",
+        scene: "Hai chị em đang đi dạo trên phố thì trời đổi.",
+        lines: [
+          l("Nguyệt", "刚才还是晴天，怎么突然刮起风来了？", "Gāngcái hái shì qíngtiān, zěnme tūrán guā qǐ fēng lái le?", "Vừa nãy còn nắng, sao tự dưng nổi gió thế?"),
+          l("Lan", "你看，下起雨来了！这个季节天气变化很快。", "Nǐ kàn, xià qǐ yǔ lái le! Zhège jìjié tiānqì biànhuà hěn kuài.", "Nhìn kìa, mưa rồi! Mùa này thời tiết thay đổi nhanh lắm."),
+          l("Nguyệt", "我每天都带着伞，就今天没带。", "Wǒ měi tiān dōu dài zhe sǎn, jiù jīntiān méi dài.", "Ngày nào em cũng mang ô, chỉ riêng hôm nay không mang."),
+          l("Lan", "我就带了一把伞。你穿我的雨衣吧。", "Wǒ jiù dài le yì bǎ sǎn. Nǐ chuān wǒ de yǔyī ba.", "Chị chỉ mang có một chiếc ô. Em mặc áo mưa của chị đi."),
+          l("Nguyệt", "前面的商店也可以借伞，我们去那个地方看看。", "Qiánmian de shāngdiàn yě kěyǐ jiè sǎn, wǒmen qù nàge dìfang kànkan.", "Cửa hàng phía trước cũng cho mượn ô, mình ra chỗ đó xem thử."),
+        ],
+      },
+      {
+        title: "Mùa nào đẹp nhất?",
+        scene: "Tối, Lan gọi điện cho Minh.",
+        lines: [
+          l("Minh", "你决定去上海了吗？", "Nǐ juédìng qù Shànghǎi le ma?", "Bạn quyết định đi Thượng Hải chưa?"),
+          l("Lan", "我决定不去了。在北京这一年住下来，我还是更喜欢北京的四季。", "Wǒ juédìng bú qù le. Zài Běijīng zhè yì nián zhù xiàlai, wǒ háishi gèng xǐhuan Běijīng de sìjì.", "Mình quyết định không đi nữa. Sống ở Bắc Kinh một năm nay, mình vẫn thích bốn mùa ở Bắc Kinh hơn."),
+          l("Minh", "你最喜欢哪个季节？", "Nǐ zuì xǐhuan nǎge jìjié?", "Bạn thích mùa nào nhất?"),
+          l("Lan", "秋天。天气凉快，叶子变成红色，好看极了。春天常常刮风，夏天太热，冬天太冷。", "Qiūtiān. Tiānqì liángkuai, yèzi biànchéng hóngsè, hǎokàn jí le. Chūntiān chángcháng guā fēng, xiàtiān tài rè, dōngtiān tài lěng.", "Mùa thu. Trời mát mẻ, lá chuyển sang màu đỏ, đẹp cực. Mùa xuân hay có gió, mùa hè nóng quá, mùa đông lạnh quá."),
+          l("Minh", "哈哈，我也很关注北京的天气变化！", "Hāha, wǒ yě hěn guānzhù Běijīng de tiānqì biànhuà!", "Ha ha, mình cũng rất để ý thời tiết Bắc Kinh thay đổi!"),
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: "或者……，或者……: hoặc… hoặc…",
+        pattern: "或者 A，或者 B (，或者 C)",
+        explanation:
+          "Đưa ra hai hay nhiều khả năng để chọn một, dùng trong câu kể: 或者明天去，或者后天去 (hoặc mai đi, hoặc ngày kia đi). Không dùng trong câu hỏi (câu hỏi dùng 还是).",
+        compareVi: "Giống hệt “hoặc… hoặc…” trong tiếng Việt.",
+        examples: [
+          s("或者明天去，或者后天去，我给你打电话。", "Huòzhě míngtiān qù, huòzhě hòutiān qù, wǒ gěi nǐ dǎ diànhuà.", "Hoặc mai đi, hoặc ngày kia đi, mình sẽ gọi cho bạn."),
+          s("我们或者去公园，或者在家看电影。", "Wǒmen huòzhě qù gōngyuán, huòzhě zài jiā kàn diànyǐng.", "Chúng ta hoặc ra công viên, hoặc ở nhà xem phim."),
+          s("晚饭你自己选，或者吃面，或者吃米饭。", "Wǎnfàn nǐ zìjǐ xuǎn, huòzhě chī miàn, huòzhě chī mǐfàn.", "Bữa tối bạn tự chọn, hoặc ăn mì, hoặc ăn cơm."),
+        ],
+      },
+      {
+        title: "Nghĩa mở rộng của bổ ngữ xu hướng (2): 起来 = bắt đầu",
+        pattern: "Động từ / Tính từ + 起来 · Động từ + 起 + Tân ngữ + 来",
+        explanation:
+          "起来 sau động từ, tính từ cho biết hành động bắt đầu hoặc chuyển sang trạng thái mới: 热起来了 (bắt đầu nóng lên). Nếu động từ có tân ngữ, tân ngữ đứng GIỮA 起 và 来: 下起雨来 (bắt đầu mưa), 刮起风来 (nổi gió).",
+        compareVi: "Giống “… lên”, “bắt đầu…”, “đổ…” trong tiếng Việt: trời nóng lên, đổ mưa.",
+        examples: [
+          s("雨已经下起来了。", "Yǔ yǐjīng xià qǐlai le.", "Mưa đã bắt đầu rơi rồi."),
+          s("最近天气热起来了。", "Zuìjìn tiānqì rè qǐlai le.", "Dạo này trời bắt đầu nóng lên rồi."),
+          s("怎么突然刮起风来了？", "Zěnme tūrán guā qǐ fēng lái le?", "Sao tự dưng nổi gió thế?"),
+        ],
+      },
+      {
+        title: "Phó từ phạm vi 就: chỉ; riêng",
+        pattern: "就 + Động từ + Số lượng (chỉ…) · 就 + Danh từ / Chủ ngữ (riêng…)",
+        explanation:
+          "就 trước động từ có số lượng: người nói thấy ít, ngắn: 今年就下了一次雪 (năm nay chỉ có một trận tuyết). 就 trước danh từ hay chủ ngữ: nói ngoại lệ: 每天都带伞，就今天没带 (ngày nào cũng mang ô, riêng hôm nay không mang).",
+        compareVi: "Giống “chỉ…” và “riêng…, mỗi…” trong tiếng Việt.",
+        examples: [
+          s("他昨天就看了十分钟书。", "Tā zuótiān jiù kàn le shí fēnzhōng shū.", "Hôm qua anh ấy chỉ đọc sách có mười phút."),
+          s("我每天都带着伞，就今天没带。", "Wǒ měi tiān dōu dài zhe sǎn, jiù jīntiān méi dài.", "Ngày nào tôi cũng mang ô, riêng hôm nay không mang."),
+          s("大家都来了，就他没来。", "Dàjiā dōu lái le, jiù tā méi lái.", "Mọi người đến cả rồi, mỗi anh ấy chưa đến."),
+        ],
+      },
+      {
+        title: "Nghĩa mở rộng của bổ ngữ xu hướng (3): 下来 = trải qua được",
+        pattern: "(Khoảng thời gian) + Động từ + 下来",
+        explanation:
+          "下来 sau động từ cho biết đã làm xong một việc tốn thời gian, công sức hoặc khó khăn: 住下来 (sống qua), 练下来 (tập qua), 跑下来 (chạy hết). Hay đi kèm khoảng thời gian: 这一年住下来 (sống qua một năm nay).",
+        compareVi: "Giống “… được”, “… hết”, “… qua” trong tiếng Việt: chạy hết được 5000 mét.",
+        examples: [
+          s("在北京这一年住下来，我还是更喜欢北京的四季。", "Zài Běijīng zhè yì nián zhù xiàlai, wǒ háishi gèng xǐhuan Běijīng de sìjì.", "Sống ở Bắc Kinh một năm nay, tôi vẫn thích bốn mùa Bắc Kinh hơn."),
+          s("这半年练下来，他的水平提高了不少。", "Zhè bàn nián liàn xiàlai, tā de shuǐpíng tígāo le bù shǎo.", "Tập luyện nửa năm nay, trình độ anh ấy tiến bộ nhiều."),
+          s("五千米的比赛，我跑下来了！", "Wǔqiān mǐ de bǐsài, wǒ pǎo xiàlai le!", "Cuộc thi 5000 mét, tôi chạy hết được rồi!"),
+        ],
+      },
+    ],
+    characters: [
+      c("季", "jì", "quý", "mùa", "Cây lúa (禾) và đứa con (子) – mỗi mùa một vụ.", "禾 (hoà – lúa) + 子 (tử – con)"),
+      c("春", "chūn", "xuân", "mùa xuân", "Mặt trời (日) sưởi ấm, cây cỏ nhú mầm – mùa xuân.", "𡗗 + 日 (nhật)"),
+      c("秋", "qiū", "thu", "mùa thu", "Lúa (禾) chín vàng như lửa (火) – mùa thu hoạch.", "禾 (hoà – lúa) + 火 (hoả – lửa)"),
+      c("冬", "dōng", "đông", "mùa đông", "Bước chân (夂) trên hai giọt băng (⺀) – mùa đông.", "夂 (truy) + ⺀ (băng)"),
+      c("伞", "sǎn", "tản", "ô, dù", "Hình chiếc ô đang mở, có cán ở giữa."),
+    ],
+    arrange: [
+      { vi: "Hoặc mai đi, hoặc ngày kia đi.", tokens: ["或者", "明天去，", "或者", "后天去"], pinyin: "Huòzhě míngtiān qù, huòzhě hòutiān qù." },
+      { vi: "Sao tự dưng nổi gió thế?", tokens: ["怎么", "突然", "刮起", "风", "来了"], pinyin: "Zěnme tūrán guā qǐ fēng lái le?" },
+      { vi: "Ngày nào tôi cũng mang ô, riêng hôm nay không mang.", tokens: ["我每天", "都带着伞，", "就", "今天", "没带"], pinyin: "Wǒ měi tiān dōu dài zhe sǎn, jiù jīntiān méi dài." },
+    ],
+    culture: {
+      title: "Bốn mùa ở Bắc Kinh",
+      body:
+        "Bắc Kinh có bốn mùa rất rõ. Mùa xuân ngắn, hay có gió và bão cát. Mùa hè nóng, mưa nhiều vào tháng 7–8. Mùa thu (tháng 9–10) trời trong, mát, lá đỏ lá vàng khắp nơi – được xem là mùa đẹp nhất. Mùa đông lạnh và khô, có thể xuống −10 °C, nhưng trong nhà có hệ thống sưởi chung nên rất ấm.",
+    },
+  },
 ];
