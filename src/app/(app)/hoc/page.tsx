@@ -24,6 +24,9 @@ import { Hanzi } from "@/components/chinese/pinyin";
 
 export const metadata: Metadata = { title: "Lộ trình học" };
 
+/** Số thẻ đến hạn tối thiểu để nút "Ôn thẻ" thành nút chính trên Lộ trình */
+const REVIEW_FIRST_MIN = 5;
+
 export default function LearnPage() {
   return (
     <div className="space-y-10">
@@ -103,13 +106,21 @@ async function PersonalHero() {
   const next = firstUnfinished(progress, !!me?.isPremium, start);
   const completed = Object.values(progress).filter((p) => p.completedAt).length;
   const pct = (completed / allLessons.length) * 100;
+  const due = stats?.dueCount ?? 0;
+  // Từ REVIEW_FIRST_MIN thẻ đến hạn: gợi ý ôn trước rồi mới học bài mới (khớp trang Cách học)
+  const reviewFirst = due >= REVIEW_FIRST_MIN;
+  const reviewMinutes = Math.max(1, Math.round((due * 10) / 60)); // ~10 giây một thẻ
 
   return (
     <div className="grid gap-4 md:grid-cols-[1fr_auto]">
       <Card className="relative overflow-hidden p-6 sm:p-7">
         <p className="text-sm font-semibold text-ink-soft">{me ? `Chào ${me.name.split(" ").at(-1)} 👋` : "Chào bạn 👋"}</p>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
-          {next ? (
+          {reviewFirst ? (
+            <>
+              Hôm nay: ôn <span className="text-brand">{due} thẻ</span> trước
+            </>
+          ) : next ? (
             <>
               Tiếp theo: <span className="text-brand">{next.title}</span>
             </>
@@ -119,20 +130,33 @@ async function PersonalHero() {
             "Mở khoá toàn bộ lộ trình"
           )}
         </h1>
-        <p className="mt-1 text-ink-soft">{next ? `${lessonLabel(next)} · ${next.description}` : "Nâng cấp Premium để học tiếp các bài HSK 1, HSK 2 và HSK 3 còn lại."}</p>
+        <p className="mt-1 text-ink-soft">
+          {reviewFirst
+            ? `Khoảng ${reviewMinutes} phút${next ? ` · rồi học tiếp ${lessonLabel(next)}: ${next.title}` : ". Ôn đúng hạn để không quên từ đã học."}`
+            : next
+              ? `${lessonLabel(next)} · ${next.description}`
+              : "Nâng cấp Premium để học tiếp các bài HSK 1, HSK 2 và HSK 3 còn lại."}
+        </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          {next ? (
-            <LinkButton href={`/hoc/${next.slug}`} size="lg">
-              {progress[next.slug] ? "Học tiếp" : "Bắt đầu học"} <ArrowRight />
-            </LinkButton>
-          ) : (
-            <LinkButton href="/nang-cap" size="lg" variant="gold">
-              <Crown /> Nâng cấp Premium
+          {reviewFirst && (
+            <LinkButton href="/on-tap" size="lg">
+              <Layers /> Ôn {due} thẻ <ArrowRight />
             </LinkButton>
           )}
-          {stats && stats.dueCount > 0 && (
+          {next ? (
+            <LinkButton href={`/hoc/${next.slug}`} size="lg" variant={reviewFirst ? "secondary" : "primary"}>
+              {progress[next.slug] ? "Học tiếp" : "Bắt đầu học"} {!reviewFirst && <ArrowRight />}
+            </LinkButton>
+          ) : (
+            completed < allLessons.length && (
+              <LinkButton href="/nang-cap" size="lg" variant="gold">
+                <Crown /> Nâng cấp Premium
+              </LinkButton>
+            )
+          )}
+          {!reviewFirst && due > 0 && (
             <LinkButton href="/on-tap" size="lg" variant="secondary">
-              <Layers /> Ôn {stats.dueCount} thẻ
+              <Layers /> Ôn {due} thẻ
             </LinkButton>
           )}
         </div>
@@ -141,7 +165,7 @@ async function PersonalHero() {
             <Lightbulb className="size-4 text-gold" /> Mới bắt đầu? Xem cách học hiệu quả trong 5 phút
           </Link>
         )}
-        <Hanzi className="pointer-events-none absolute -right-4 -bottom-10 text-[10rem] leading-none text-brand opacity-[0.07]">{next?.icon ?? "学"}</Hanzi>
+        <Hanzi className="pointer-events-none absolute -right-4 -bottom-10 text-[10rem] leading-none text-brand opacity-[0.07]">{reviewFirst ? "复" : (next?.icon ?? "学")}</Hanzi>
       </Card>
       <Card className="flex items-center gap-5 p-6 md:flex-col md:justify-center md:px-8">
         <ProgressRing value={pct} size={104} stroke={9}>
