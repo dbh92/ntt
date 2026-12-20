@@ -340,4 +340,59 @@ export const stories: Story[] = [
       { q: "Cuối cùng Lan quyết định thế nào?", options: ["Ở lại Bắc Kinh", "Đi Thượng Hải", "Về Việt Nam", "Chưa quyết định"], answer: 0 },
     ],
   },
+  /* ============================== TRUYỆN 9 ============================== */
+  {
+    slug: "truyen-9-nam-moi",
+    number: 9,
+    title: "Năm mới của Minh",
+    titleZh: "新的一年",
+    titlePinyin: "Xīn de yì nián",
+    summary: "Minh kể về mùa đông vừa qua: hàng xóm người Anh, tiết mục năm mới, chuyến đi Nam Kinh, gấu trúc, và cái Tết đầu tiên của Lan ở Trung Quốc.",
+    icon: "春",
+    afterLesson: "hsk3-bai-18-an-tet",
+    glossary: [
+      LAN,
+      g("阮月", "Ruǎn Yuè", "Nguyễn Nguyệt", "Nguyễn Nguyệt (tên người)"),
+      g("英国", "Yīngguó", "Anh quốc", "nước Anh"),
+      g("南京", "Nánjīng", "Nam Kinh", "Nam Kinh (thành phố)"),
+      g("春节", "Chūnjié", "Xuân tiết", "Tết Nguyên đán"),
+      g("春晚", "Chūnwǎn", "Xuân vãn", "chương trình đón giao thừa trên truyền hình"),
+      g("红包", "hóngbāo", "hồng bao", "bao lì xì"),
+    ],
+    paragraphs: [
+      [
+        s("今年冬天，我家旁边搬来了两个英国人。", "Jīnnián dōngtiān, wǒ jiā pángbiān bān lái le liǎng ge Yīngguó rén.", "Mùa đông năm nay, cạnh nhà tôi có hai người Anh chuyển đến."),
+        s("他们很喜欢中国菜，阮兰常常请他们来家里吃饭。", "Tāmen hěn xǐhuan Zhōngguó cài, Ruǎn Lán chángcháng qǐng tāmen lái jiā li chī fàn.", "Họ rất thích món Trung Quốc, Nguyễn Lan hay mời họ đến nhà ăn cơm."),
+      ],
+      [
+        s("新年晚会上，我要在校长面前讲一个故事。", "Xīnnián wǎnhuì shang, wǒ yào zài xiàozhǎng miànqián jiǎng yí ge gùshi.", "Ở buổi tiệc năm mới, tôi phải kể một câu chuyện trước mặt hiệu trưởng."),
+        s("我紧张极了，阮兰笑着说：“你紧张什么啊？”", "Wǒ jǐnzhāng jí le, Ruǎn Lán xiàozhe shuō: “Nǐ jǐnzhāng shénme a?”", "Tôi căng thẳng vô cùng, Nguyễn Lan cười bảo: “Cậu căng thẳng cái gì chứ?”"),
+        s("最后我讲得很好，大家都说有意思。", "Zuìhòu wǒ jiǎng de hěn hǎo, dàjiā dōu shuō yǒu yìsi.", "Cuối cùng tôi kể rất tốt, ai cũng bảo thú vị."),
+      ],
+      [
+        s("放假以后，我带阮兰去了南京，那是我妈妈出生的地方。", "Fàngjià yǐhòu, wǒ dài Ruǎn Lán qù le Nánjīng, nà shì wǒ māma chūshēng de dìfang.", "Được nghỉ rồi, tôi dẫn Nguyễn Lan đi Nam Kinh, nơi mẹ tôi sinh ra."),
+        s("回北京以后，我们又去动物园看了大熊猫。", "Huí Běijīng yǐhòu, wǒmen yòu qù dòngwùyuán kàn le dà xióngmāo.", "Về Bắc Kinh, chúng tôi lại đi sở thú xem gấu trúc."),
+        s("它们一会儿吃东西，一会儿睡觉，可爱极了。", "Tāmen yíhuìr chī dōngxi, yíhuìr shuìjiào, kě'ài jí le.", "Chúng lúc thì ăn, lúc thì ngủ, đáng yêu cực kỳ."),
+      ],
+      [
+        s("阮兰的妹妹阮月也想来中国留学，可她妈妈还没同意。", "Ruǎn Lán de mèimei Ruǎn Yuè yě xiǎng lái Zhōngguó liúxué, kě tā māma hái méi tóngyì.", "Em gái Nguyễn Lan là Nguyễn Nguyệt cũng muốn sang Trung Quốc du học, nhưng mẹ cô bé chưa đồng ý."),
+        s("我认为她很聪明，只要坚持学下去，就一定能来。", "Wǒ rènwéi tā hěn cōngming, zhǐyào jiānchí xué xiàqu, jiù yídìng néng lái.", "Tôi cho rằng cô bé rất thông minh, chỉ cần kiên trì học tiếp là nhất định sẽ sang được."),
+      ],
+      [
+        s("春节的时候，我们去叔叔阿姨家过节。", "Chūnjié de shíhou, wǒmen qù shūshu āyí jiā guòjié.", "Dịp Tết Nguyên đán, chúng tôi đến nhà chú thím ăn Tết."),
+        s("大家一起包饺子、看春晚，叔叔还给了我们红包。", "Dàjiā yìqǐ bāo jiǎozi, kàn Chūnwǎn, shūshu hái gěi le wǒmen hóngbāo.", "Cả nhà cùng gói sủi cảo, xem Xuân vãn, chú còn lì xì cho chúng tôi."),
+        s("这是阮兰在中国过的第一个春节，她说她不会忘记这一天。", "Zhè shì Ruǎn Lán zài Zhōngguó guò de dì yī ge Chūnjié, tā shuō tā bú huì wàngjì zhè yì tiān.", "Đây là cái Tết đầu tiên Nguyễn Lan đón ở Trung Quốc, cô ấy bảo sẽ không quên ngày này."),
+      ],
+      [
+        s("从新年起，我的目标是每天跑步半个小时。", "Cóng xīnnián qǐ, wǒ de mùbiāo shì měi tiān pǎobù bàn ge xiǎoshí.", "Từ năm mới trở đi, mục tiêu của tôi là mỗi ngày chạy bộ nửa tiếng."),
+        s("你呢？你新年的目标是什么？", "Nǐ ne? Nǐ xīnnián de mùbiāo shì shénme?", "Còn bạn? Mục tiêu năm mới của bạn là gì?"),
+      ],
+    ],
+    questions: [
+      { q: "Ai chuyển đến cạnh nhà Minh?", options: ["Hai người Anh", "Chú thím của Minh", "Cô giáo Lý", "Em gái của Lan"], answer: 0 },
+      { q: "Ở tiệc năm mới, Minh phải làm gì?", options: ["Kể chuyện trước hiệu trưởng", "Hát một bài", "Nấu sủi cảo", "Đánh quần vợt"], answer: 0 },
+      { q: "Nam Kinh là nơi thế nào với Minh?", options: ["Nơi mẹ Minh sinh ra", "Nơi Minh học đại học", "Nơi chú thím Minh sống", "Nơi Minh làm việc"], answer: 0 },
+      { q: "Mục tiêu năm mới của Minh là gì?", options: ["Mỗi ngày chạy bộ nửa tiếng", "Đi du học Anh", "Đọc xong năm quyển sách", "Học nấu món Việt"], answer: 0 },
+    ],
+  },
 ];
