@@ -63,10 +63,13 @@ Web có sẵn manifest và biểu tượng app. Trên điện thoại: Chrome �
 Bài học là file TypeScript trong `src/content/`:
 
 - `pinyin-course.ts`: 4 bài Pinyin.
-- `hsk1-part1.ts`, `hsk1-part2.ts`: 12 bài HSK 1 (Chặng 1–3).
-- `hsk2-part1.ts`, `hsk2-part2.ts`, `hsk2-part3.ts`: 12 bài HSK 2 (Chặng 4–6).
+- `hsk1-chang-1.ts`, `hsk1-chang-2.ts`, `hsk1-chang-3.ts`: 15 bài HSK 1 theo chuẩn HSK 3.0 (Chặng 1–3, mỗi chặng 5 bài). Bài số N khớp bài N của giáo trình 《新HSK教程 1》 và có trường `hsk3`.
+- `hsk2-part1.ts`, `hsk2-part2.ts`, `hsk2-part3.ts`: bài HSK 2 cũ (chuẩn HSK 2.0), đang chờ viết lại theo chuẩn mới. `index.ts` tự bỏ những từ đã chuyển sang HSK 1 mới.
+- `hsk1-part1.ts`, `hsk1-part2.ts`: bài HSK 1 cũ, không còn hiện trên lộ trình (mọi bài đều bị bỏ vì từ đã chuyển hết sang bài mới). Giữ lại đến khi xong HSK 2 rồi xoá.
 
-Thêm chặng mới: soạn bài theo mẫu có sẵn, rồi khai báo trong `units` ở `src/content/index.ts` (mỗi chặng 4 bài, có `level` để hiện nhãn cấp độ trên lộ trình).
+Kế hoạch và danh sách từ chuẩn nằm ở `docs/hsk-3.0/` (`lo-trinh.md` là lộ trình HSK 1 → 3). Với bài có trường `hsk3`, `npm run content:check` đòi đủ thẻ cho từ chuẩn của bài và báo lỗi khi câu dùng chữ chưa học.
+
+Thêm chặng mới: soạn bài theo mẫu có sẵn, rồi khai báo trong `units` ở `src/content/index.ts` (có `level` để hiện nhãn cấp độ trên lộ trình).
 
 Mỗi chặng (`units` trong `src/content/index.ts`) có một **bài kiểm tra cuối chặng** 20 câu, tự sinh từ từ vựng và hội thoại của các bài trong chặng; đạt từ 80% (`PASS_SCORE` trong `src/lib/quiz.ts`) thì được huy hiệu trên lộ trình. Chặng có bài Premium thì chỉ tài khoản Premium mới làm được bài kiểm tra. **Sổ từ vựng** (`/tu-vung`) và **Luyện tập nhanh** (`/luyen-tap`, 10 câu từ các từ đã học, ưu tiên từ hay quên) tự lấy từ trong bài, không cần khai báo thêm. **Nghe chép** (`/nghe-chep`) đọc từ đã học và câu hội thoại ngắn (tối đa 7 âm tiết) của các bài đã học phần Hội thoại; học viên gõ pinyin bằng số thanh (`ni3 hao3`) hoặc có dấu. Cách chấm nằm ở `src/lib/dictation.ts`: chấp nhận biến điệu thanh 3 và 不/一, không tính lỗi thanh nhẹ. **Luyện tai thanh điệu** (`/luyen-thanh`, mở cho cả khách) có 2 cấp: nghe một âm tiết chọn thanh (dùng 77 âm tiết có đủ 4 chữ thông dụng trong bảng pinyin), và nghe từ hai âm tiết chọn cặp thanh (từ HSK 1 – HSK 2, bỏ từ có thanh nhẹ, 3+3, 不, 一). Thống kê nhầm lẫn lưu trên trình duyệt của học viên; thanh hay nhầm được hỏi nhiều hơn. Mẹo phân biệt từng cặp thanh nằm ở `src/lib/tone-drill.ts`. Danh sách thành tích trên trang Tiến độ (17 thành tích, gồm 3 thành tích luyện nghe: *Thính tai*, *Tai chuẩn*, *Chép chuẩn*, và *Ham đọc* khi đọc xong 3 truyện) nằm ở `src/lib/achievements.ts`.
 

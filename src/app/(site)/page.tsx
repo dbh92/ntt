@@ -104,7 +104,7 @@ const FAQ = [
   },
   {
     q: "Học xong HSK 1 thì sao?",
-    a: "Bạn sẽ có khoảng 150 từ, giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 ngay trên cùng lộ trình: thói quen hằng ngày, hỏi đường, mua sắm, sức khoẻ, du lịch. Gói Premium mở cả HSK 1 lẫn HSK 2, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
+    a: "Bạn sẽ có 300 từ theo chuẩn HSK 3.0 mới (15 bài, khớp giáo trình 新HSK教程), giao tiếp được các tình huống cơ bản và đủ sức thi HSK 1. Sau đó học tiếp HSK 2 ngay trên cùng lộ trình: thói quen hằng ngày, hỏi đường, mua sắm, sức khoẻ, du lịch. Gói Premium mở cả HSK 1 lẫn HSK 2, gói trọn đời bao gồm luôn các bài mới khi ra mắt.",
   },
   {
     q: "Có ứng dụng điện thoại không?",

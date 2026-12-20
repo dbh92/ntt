@@ -57,23 +57,23 @@ export const stories: Story[] = [
     titlePinyin: "Māma de shēngrì",
     summary: "Cả nhà Lan chờ ngày sinh nhật mẹ.",
     icon: "家",
-    afterLesson: "bai-8-gio-giac",
-    glossary: [LAN],
+    afterLesson: "bai-10-di-cho",
+    glossary: [LAN, g("生日", "shēngrì", "sinh nhật", "sinh nhật")],
     paragraphs: [
       [
-        s("我叫阮兰。我家有五口人：爸爸、妈妈、哥哥、妹妹和我。", "Wǒ jiào Ruǎn Lán. Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.", "Tôi tên là Nguyễn Lan. Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi."),
+        s("我叫阮兰。我家有五口人：爸爸、妈妈、姐姐、妹妹和我。", "Wǒ jiào Ruǎn Lán. Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, jiějie, mèimei hé wǒ.", "Tôi tên là Nguyễn Lan. Nhà tôi có năm người: bố, mẹ, chị gái, em gái và tôi."),
         s("爸爸是医生，妈妈是老师。", "Bàba shì yīshēng, māma shì lǎoshī.", "Bố là bác sĩ, mẹ là giáo viên."),
-        s("哥哥今年二十岁，他去北京学习中文。", "Gēge jīnnián èrshí suì, tā qù Běijīng xuéxí Zhōngwén.", "Anh trai năm nay hai mươi tuổi, anh ấy đi Bắc Kinh học tiếng Trung."),
+        s("姐姐今年二十岁，她是学生，不在家。", "Jiějie jīnnián èrshí suì, tā shì xuésheng, bú zài jiā.", "Chị gái năm nay hai mươi tuổi, chị là sinh viên, không ở nhà."),
         s("妹妹七岁。", "Mèimei qī suì.", "Em gái bảy tuổi."),
       ],
       [
         s("明天是十月九号，星期六。", "Míngtiān shì shí yuè jiǔ hào, xīngqīliù.", "Ngày mai là ngày 9 tháng 10, thứ Bảy."),
         s("十月九号是妈妈的生日！", "Shí yuè jiǔ hào shì māma de shēngrì!", "Ngày 9 tháng 10 là sinh nhật mẹ!"),
-        s("哥哥明天上午回家。", "Gēge míngtiān shàngwǔ huí jiā.", "Sáng mai anh trai về nhà."),
+        s("姐姐明天上午到家。", "Jiějie míngtiān shàngwǔ dào jiā.", "Sáng mai chị gái về đến nhà."),
         s("爸爸明天不工作。", "Bàba míngtiān bù gōngzuò.", "Ngày mai bố không đi làm."),
       ],
       [
-        s("星期六中午，我们五个人吃饭。", "Xīngqīliù zhōngwǔ, wǒmen wǔ ge rén chī fàn.", "Trưa thứ Bảy, năm người chúng tôi cùng ăn cơm."),
+        s("星期六晚上，我们五个人吃饭。", "Xīngqīliù wǎnshang, wǒmen wǔ ge rén chī fàn.", "Tối thứ Bảy, năm người chúng tôi cùng ăn cơm."),
         s("妈妈今年四十五岁。", "Māma jīnnián sìshíwǔ suì.", "Mẹ năm nay bốn mươi lăm tuổi."),
         s("她很高兴：“谢谢你们！”", "Tā hěn gāoxìng: “Xièxie nǐmen!”", "Mẹ rất vui: “Cảm ơn các con!”"),
       ],
@@ -95,7 +95,7 @@ export const stories: Story[] = [
     titlePinyin: "Jīntiān xià yǔ",
     summary: "Trời mưa lạnh, Vương Minh ra cửa hàng mua táo.",
     icon: "雨",
-    afterLesson: "bai-12-thoi-tiet",
+    afterLesson: "bai-13-goi-mon",
     glossary: [MINH],
     paragraphs: [
       [
@@ -104,7 +104,7 @@ export const stories: Story[] = [
         s("他想吃苹果。家里没有苹果。", "Tā xiǎng chī píngguǒ. Jiā li méiyǒu píngguǒ.", "Cậu ấy muốn ăn táo. Trong nhà không có táo."),
       ],
       [
-        s("商店在他家后面。", "Shāngdiàn zài tā jiā hòumiàn.", "Cửa hàng ở phía sau nhà cậu ấy."),
+        s("他家前边有一个商店。", "Tā jiā qiánbian yǒu yí ge shāngdiàn.", "Phía trước nhà cậu ấy có một cửa hàng."),
         s("他去商店买苹果。", "Tā qù shāngdiàn mǎi píngguǒ.", "Cậu ấy đi đến cửa hàng mua táo."),
         s("“苹果多少钱？”", "“Píngguǒ duōshao qián?”", "“Táo bao nhiêu tiền ạ?”"),
         s("“这个苹果三块，那个苹果两块。”", "“Zhège píngguǒ sān kuài, nàge píngguǒ liǎng kuài.”", "“Loại táo này ba tệ, loại kia hai tệ.”"),
@@ -119,7 +119,7 @@ export const stories: Story[] = [
     ],
     questions: [
       { q: "Hôm nay thời tiết thế nào?", options: ["Lạnh và có mưa", "Nóng và nắng", "Lạnh nhưng không mưa", "Rất đẹp"], answer: 0 },
-      { q: "Cửa hàng ở đâu?", options: ["Phía sau nhà Vương Minh", "Phía trước trường học", "Cạnh bệnh viện", "Trong ga tàu"], answer: 0 },
+      { q: "Cửa hàng ở đâu?", options: ["Phía trước nhà Vương Minh", "Phía sau trường học", "Cạnh bệnh viện", "Trong ga tàu"], answer: 0 },
       { q: "Vương Minh mua mấy quả táo, hết bao nhiêu tiền?", options: ["5 quả, 10 tệ", "5 quả, 15 tệ", "3 quả, 10 tệ", "2 quả, 5 tệ"], answer: 0 },
       { q: "Ngoài táo, Vương Minh còn mua gì?", options: ["Một ít trà", "Quần áo", "Cơm", "Nước"], answer: 0 },
     ],
@@ -179,7 +179,7 @@ export const stories: Story[] = [
     summary: "Vương Minh lần đầu đi máy bay, và mang về một món quà.",
     icon: "飞",
     afterLesson: "bai-20-qua-tang-loi-chuc",
-    glossary: [LAN, MINH, g("礼物", "lǐwù", "lễ vật", "quà, món quà")],
+    glossary: [LAN, MINH, g("礼物", "lǐwù", "lễ vật", "quà, món quà"), g("生日", "shēngrì", "sinh nhật", "sinh nhật")],
     paragraphs: [
       [
         s("去年十二月，王明第一次坐飞机去上海旅游。", "Qùnián shí'èr yuè, Wáng Míng dì yī cì zuò fēijī qù Shànghǎi lǚyóu.", "Tháng 12 năm ngoái, Vương Minh lần đầu tiên đi máy bay đến Thượng Hải du lịch."),

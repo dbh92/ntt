@@ -1,5 +1,6 @@
 import { hsk1Chang1 } from "./hsk1-chang-1";
 import { hsk1Chang2 } from "./hsk1-chang-2";
+import { hsk1Chang3 } from "./hsk1-chang-3";
 import { hsk1Part1 } from "./hsk1-part1";
 import { hsk1Part2 } from "./hsk1-part2";
 import { hsk2Part1 } from "./hsk2-part1";
@@ -20,7 +21,7 @@ export const FREE_HSK_LESSONS = 3;
  * Bài mới (hsk1-chang-*.ts) đứng trước. Bài cũ tạm giữ nhưng bỏ những từ đã chuyển sang bài mới;
  * bài cũ còn dưới 4 từ thì bỏ hẳn. Xoá phần "bài cũ" khi đã làm xong HSK 1 và HSK 2 theo chuẩn mới.
  */
-const hsk1New = [...hsk1Chang1, ...hsk1Chang2];
+const hsk1New = [...hsk1Chang1, ...hsk1Chang2, ...hsk1Chang3];
 const moved = new Set(hsk1New.flatMap((l) => l.words.map((w) => w.id)));
 const trimmed = (lessons: HskLesson[]) =>
   lessons.map((l) => ({ ...l, words: l.words.filter((w) => !moved.has(w.id)) })).filter((l) => l.words.length >= 4);
@@ -50,6 +51,7 @@ export const units: Unit[] = [
   { id: "pinyin", level: "Khởi động", title: "Nhập môn Pinyin", subtitle: "Phát âm chuẩn ngay từ đầu", color: "vermilion", lessons: pinyinLessons },
   { id: "hsk1-1", level: "HSK 1", title: "Chặng 1 · Làm quen", subtitle: "Chào hỏi, tên tuổi, quốc tịch, gia đình, ngày nghỉ", color: "jade", lessons: hsk1New.slice(0, 5) },
   { id: "hsk1-2", level: "HSK 1", title: "Chặng 2 · Cuộc sống hằng ngày", subtitle: "Điện thoại, giờ giấc, nơi làm việc, lịch học, mua sắm", color: "indigo", lessons: hsk1New.slice(5, 10) },
+  { id: "hsk1-3", level: "HSK 1", title: "Chặng 3 · Bạn bè & đi lại", subtitle: "Đại học, thời tiết, gọi món, cuối tuần, đón người thân", color: "vermilion", lessons: hsk1New.slice(10, 15) },
   ...legacyUnits,
 ];
 
