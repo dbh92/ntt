@@ -1,4 +1,4 @@
-# Nghiền Tiếng Trung
+# Nghiện Tiếng Trung
 
 Web học tiếng Trung sơ cấp (Pinyin + HSK 1) dành cho người Việt, có gói miễn phí và Premium.
 

@@ -1,6 +1,6 @@
 export const site = {
-  name: "Nghiền Tiếng Trung",
-  shortName: "Nghiền",
+  name: "Nghiện Tiếng Trung",
+  shortName: "Nghiện Trung",
   tagline: "Tiếng Trung sơ cấp – học như người Việt",
   description:
     "Học tiếng Trung HSK 1 – HSK 3 dành riêng cho người Việt: âm Hán Việt làm đường tắt, thanh điệu giải thích bằng dấu tiếng Việt, luyện viết chữ Hán từng nét, ôn tập thông minh.",

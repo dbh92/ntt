@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Nghiền Tiếng Trung": a Chinese-learning web app (Pinyin, HSK 1–3) for Vietnamese speakers, with a free tier and Premium. All UI text, code comments, route slugs (`/hoc`, `/on-tap`, `/dang-nhap`…) and docs are in Vietnamese. Keep new user-facing text and comments in Vietnamese to match. `README.md` is the operator's guide (admin workflows, env vars, cron, offline) and is in Vietnamese.
+"Nghiện Tiếng Trung": a Chinese-learning web app (Pinyin, HSK 1–3) for Vietnamese speakers, with a free tier and Premium. All UI text, code comments, route slugs (`/hoc`, `/on-tap`, `/dang-nhap`…) and docs are in Vietnamese. Keep new user-facing text and comments in Vietnamese to match. `README.md` is the operator's guide (admin workflows, env vars, cron, offline) and is in Vietnamese.
 
 Stack: Next.js 16.5 (App Router, `cacheComponents: true`), React 19.3, Tailwind 4 (via `@tailwindcss/turbopack` loader), Drizzle ORM on PostgreSQL/PGlite, Better Auth, ts-fsrs, hanzi-writer, pinyin-pro, motion. Next 16 differs from older versions: read `node_modules/next/dist/docs/` before using Next APIs (see AGENTS.md).
 

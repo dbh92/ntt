@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <Hanzi className="pointer-events-none absolute -right-24 -bottom-24 text-[34rem] leading-none text-brand opacity-25 select-none">学</Hanzi>
         <div className="flex items-center gap-2.5">
           <Seal size={40} />
-          <span className="text-lg font-extrabold">Nghiền Tiếng Trung</span>
+          <span className="text-lg font-extrabold">Nghiện Tiếng Trung</span>
         </div>
         <div className="relative mt-auto max-w-md">
           <p className="font-kai text-4xl leading-snug">千里之行，始于足下。</p>

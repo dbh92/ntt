@@ -25,7 +25,7 @@ export function OfflineLibrary({ tools, lessons }: { tools: Record<string, strin
     <main className="mx-auto min-h-dvh max-w-2xl px-4 py-10 sm:py-16">
       <div className="flex items-center gap-3">
         <Seal size={40} />
-        <span className="text-lg font-extrabold tracking-tight">Nghiền Tiếng Trung</span>
+        <span className="text-lg font-extrabold tracking-tight">Nghiện Tiếng Trung</span>
       </div>
 
       <div className="mt-8 rounded-3xl border border-line bg-card p-6 sm:p-8">
