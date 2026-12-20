@@ -39,7 +39,7 @@ Local login: `admin@nghientiengtrung.local` / `matkhau123` (admin because it is 
 - The DB holds only user data (accounts, progress, FSRS review cards, orders, membership, stats). **Lesson content is not in the DB.**
 
 ### Content (`src/content/`)
-- Lessons are typed TypeScript files (`pinyin-course.ts`, `hsk1-part*.ts`, `hsk2-part*.ts`; types in `types.ts`). `Lesson` is a union: `kind: "pinyin"` (blocks) or `kind: "hsk"` (words, dialogues, grammar, characters, exercises).
+- Lessons are typed TypeScript files (`pinyin-course.ts`, `hsk1-chang-*.ts`, `hsk2-chang-*.ts`; types in `types.ts`). `Lesson` is a union: `kind: "pinyin"` (blocks) or `kind: "hsk"` (words, dialogues, grammar, characters, exercises).
 - `index.ts` is the registry: `units` (4 lessons per unit, each with a `level` label), `allLessons`, `getLesson`, `getWord`, and the paywall rule `isFreeLesson` (pinyin lessons are always free; HSK lessons with `number <= FREE_HSK_LESSONS`).
 - Word `id`s must be unique across the whole course: review cards and stats are keyed by them.
 - Vocabulary book, quick practice, dictation, unit tests, and tone drills derive their items from lesson content automatically. Nothing extra to register.

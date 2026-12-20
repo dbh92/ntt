@@ -113,9 +113,9 @@ Sau mỗi đợt đều chạy `content:check`, `npm test`, `typecheck`, `lint`,
 | 1 | Bài 1–5 (Chặng 1) | Xong |
 | 2 | Bài 6–10 (Chặng 2) | Xong |
 | 3 | Bài 11–15 (Chặng 3). Đưa lại thẻ 弟弟, 卖, 这个, 都, 汉语, 北京 | Xong: 299/299 từ chuẩn có thẻ đúng bài |
-| 4 | Dọn HSK 2 cũ, truyện, trang chủ, README; kiểm tra toàn bộ rồi commit | Truyện 1–3, trang chủ, README đã cập nhật. HSK 2 cũ dọn khi viết lại HSK 2. |
+| 4 | Dọn HSK 2 cũ, truyện, trang chủ, README; kiểm tra toàn bộ rồi commit | Xong cùng HSK 2: bài cũ đã xoá, truyện 1–6 đặt sau bài mới. |
 
-Thẻ đang tạm mất (bài cũ chứa chúng đã bị bỏ, sẽ có lại khi viết HSK 2 / HSK 3): 进, 着 (HSK 2 bài 11), 希望 (bài 13), 姓, 前面, 眼睛 (bài 14), 路 (bài 15) (HSK 2); 客气, 宾馆, 欢迎 (HSK 3); 多大, 吃饭, 火车站, 公共汽车, 铅笔, 出 (ngoài chuẩn 3.0, không làm lại thẻ). 生日, 后面, 从 đã có lại ở HSK 2 bài 6, 10, 7.
+Thẻ của bài cũ không còn trong khoá học: 客气, 帮助 (HSK 3 bài 1–2), 菜单, 宾馆, 欢迎 (bài 2, 4), 西瓜 (bài 7), 同事 (bài 11), 报纸 (bài 14), 回答 (bài 17) sẽ có lại khi viết HSK 3, giữ nguyên mã `w-<chữ>` nên thẻ ôn tập cũ dùng lại được. Ngoài chuẩn 3.0, không làm lại: 多大, 吃饭, 火车站, 踢足球, 打篮球, 唱歌, 公共汽车, 红, 白, 黑, 上海, 第一, 羊肉, 铅笔, 出, 男人, 女人 (phần lớn học qua từ khác: 红色, 公交车, 踢 + 足球…).
 
 ## 7. Rủi ro và lưu ý
 

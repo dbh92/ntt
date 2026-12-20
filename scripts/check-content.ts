@@ -157,7 +157,9 @@ for (const level of [1, 2, 3] as const) {
       return l.kind === "hsk" && tag?.level === level ? l.words.map((w) => `${w.hanzi}@${tag.lesson}`) : [];
     }),
   );
-  const std = HSK3[level].words.filter((x) => !x.beyond);
+  // Từ đã có thẻ ở cấp dưới (给, 药…) không tính lại
+  const below = new Set(levelsBelow(level).flatMap((lv) => HSK3[lv].words.map((x) => x.hanzi)));
+  const std = HSK3[level].words.filter((x) => !x.beyond && !below.has(x.hanzi));
   const done = std.filter((x) => placed.has(`${x.hanzi}@${x.lessons[0]}`)).length;
   if (placed.size) console.log(`\nChuẩn HSK ${level} (3.0): ${done}/${std.length} từ đã có thẻ đúng bài`);
 }

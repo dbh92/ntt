@@ -27,8 +27,8 @@ lộ trình, nên hội thoại HSK 3 chỉ viết được khi HSK 1–2 đã �
 
 | Giai đoạn | Nội dung | Số bài mới |
 |---|---|---|
-| A. HSK 1 | Đợt 1 (bài 1–5) **xong**; Đợt 2 (bài 6–10) **xong**; Đợt 3 (bài 11–15) **xong**; Đợt 4 dọn bài cũ (làm cùng HSK 2) | 15 |
-| B. HSK 2 | Viết lại 15 bài theo sách HSK 2 (`hsk2-chang-*.ts`, số 16–30 trên lộ trình), tái dùng thẻ từ HSK 2 cũ khi khớp; bỏ hẳn bài cũ. Chặng 4 (bài 1–5) **xong**; chặng 5 (bài 6–10) **xong**; chặng 6 (bài 11–15) còn lại. Thẻ nghĩa thứ hai của một chữ dùng mã riêng: 过 guò `w-过-qua`, 点 (gọi món) `w-点-goi-mon`. Thẻ 过 (guo, trợ từ) ở bài 4 giữ mã `w-过` | 15 |
+| A. HSK 1 | **Xong** (15 bài, 299/299 từ chuẩn). Bài cũ đã xoá | 15 |
+| B. HSK 2 | Viết lại 15 bài theo sách HSK 2 (`hsk2-chang-*.ts`, số 16–30 trên lộ trình), tái dùng thẻ từ HSK 2 cũ khi khớp; bỏ hẳn bài cũ. **Xong** (15 bài, đủ từ chuẩn); bài HSK 2 cũ đã xoá. Thẻ nghĩa thứ hai của một chữ dùng mã riêng: 过 guò `w-过-qua`, 点 (gọi món) `w-点-goi-mon`. Thẻ 过 (guo, trợ từ) ở bài 4 giữ mã `w-过` | 15 |
 | C. HSK 3 | 18 bài mới, chia 3 chặng × 6 bài | 18 |
 | D. Thi thử | Đề dạng mới cho từng cấp (xem mục 4) | — |
 

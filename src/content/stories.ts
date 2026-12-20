@@ -217,13 +217,12 @@ export const stories: Story[] = [
     titlePinyin: "Xīn jiā",
     summary: "Lan chuyển nhà và mời đồng nghiệp đến ăn cơm.",
     icon: "门",
-    afterLesson: "bai-24-dong-nghiep",
+    afterLesson: "hsk2-bai-15-di-hoa-vien",
     glossary: [
       LAN,
-      // Từ của bài cũ đã bỏ, tạm khai báo đến khi viết HSK 2 chặng 6
+      g("同事", "tóngshì", "đồng sự", "đồng nghiệp"),
       g("欢迎", "huānyíng", "hoan nghênh", "chào mừng"),
-      g("进", "jìn", "tiến", "vào"),
-      g("着", "zhe", "trước", "(trợ từ: đang, vừa… vừa…)"),
+      g("西瓜", "xīguā", "tây qua", "dưa hấu"),
     ],
     paragraphs: [
       [
