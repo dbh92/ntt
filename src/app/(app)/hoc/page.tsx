@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers, Signpost } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Layers, Lightbulb, Signpost } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { allLessons, allStories, lessonLabel, totalWords, units } from "@/content";
 import { EXAM_LEVELS } from "@/lib/mock-exam";
@@ -135,6 +136,11 @@ async function PersonalHero() {
             </LinkButton>
           )}
         </div>
+        {completed < 3 && (
+          <Link href="/cach-hoc" className="relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-brand">
+            <Lightbulb className="size-4 text-gold" /> Mới bắt đầu? Xem cách học hiệu quả trong 5 phút
+          </Link>
+        )}
         <Hanzi className="pointer-events-none absolute -right-4 -bottom-10 text-[10rem] leading-none text-brand opacity-[0.07]">{next?.icon ?? "学"}</Hanzi>
       </Card>
       <Card className="flex items-center gap-5 p-6 md:flex-col md:justify-center md:px-8">

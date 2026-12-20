@@ -15,6 +15,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <Link href="/hoc" className="rounded-lg px-3 py-2 hover:bg-paper-2 hover:text-ink">
               Lộ trình
             </Link>
+            <Link href="/cach-hoc" className="rounded-lg px-3 py-2 hover:bg-paper-2 hover:text-ink">
+              Cách học
+            </Link>
             <Link href="/pinyin" className="rounded-lg px-3 py-2 hover:bg-paper-2 hover:text-ink">
               Bảng pinyin
             </Link>
@@ -42,6 +45,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               <li>
                 <Link href="/hoc" className="hover:text-ink">
                   Lộ trình HSK 1 – HSK 3
+                </Link>
+              </li>
+              <li>
+                <Link href="/cach-hoc" className="hover:text-ink">
+                  Cách học hiệu quả
                 </Link>
               </li>
               <li>

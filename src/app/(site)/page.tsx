@@ -234,6 +234,11 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-center">
+              <Link href="/cach-hoc" className="inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
+                Xem cách học hiệu quả mỗi ngày <ArrowRight className="size-4" />
+              </Link>
+            </p>
           </div>
         </div>
       </section>
